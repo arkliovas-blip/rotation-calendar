@@ -24,6 +24,9 @@ test('serves the application and license but rejects uploads and server files', 
   const artwork = await fetch(origin + '/offshore-hero.jpg');
   assert.equal(artwork.status, 200);
   assert.equal(artwork.headers.get('content-type'), 'image/jpeg');
+  const grid = await fetch(origin + '/offshore-grid.svg');
+  assert.equal(grid.status, 200);
+  assert.equal(grid.headers.get('content-type'), 'image/svg+xml');
   assert.equal((await fetch(origin + '/LICENSE')).status, 200);
   assert.equal((await fetch(origin + '/robots.txt')).status, 200);
   for (const path of ['/server.js', '/package.json', '/engine.test.js']) {
