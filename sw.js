@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'shift-calendar-static-v19';
+const CACHE = 'shift-calendar-static-v20';
 const assets = [
   './', './index.html', './en/', './lt/', './es/', './pt/', './da/', './nl/', './sv/', './styles.css', './theme.css', './preferences.css',
   './palettes.css', './print.css', './pdf.css', './borelytics-mark.svg', './offshore-clean.jpg',
