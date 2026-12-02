@@ -24,6 +24,8 @@ Spanish, European Portuguese, Danish, Dutch and Swedish are also available.
   Google Calendar on a computer. Neither option synchronizes later edits.
 - Installable PWA with an offline cache after the first successful online visit.
   Google export and native sharing require network or platform support.
+- In-app Help explains navigation, setup, saving, exports and installation in
+  every supported language.
 
 ## Screenshots
 

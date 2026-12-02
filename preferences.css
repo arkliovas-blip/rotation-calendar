@@ -42,6 +42,10 @@
 .google-import-guide ol { padding-left: 22px; }
 .google-import-guide li + li { margin-top: 5px; }
 .google-import-guide a { margin-top: 10px; text-decoration: none; }
+.help-content { padding: 24px; }
+.help-content h3 { margin: 20px 0 6px; font-size: 15px; }
+.help-content p { color: var(--ink); font-size: 14px; line-height: 1.65; }
+.help-content p + p { margin-top: 9px; }
 #share-link-area { margin-top: 16px; }
 #share-link-area input { max-width: 680px; }
 #share-link-area button { margin: 10px 6px 0 0; }

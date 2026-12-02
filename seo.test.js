@@ -30,8 +30,10 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.match(html, /Apple Calendar|Apple Kalender|Apple Agenda/);
     assert.match(html, /Google Calendar/);
     assert.match(html, /<details class="google-import-guide" id="google-import-guide">[\s\S]*?<ol>[\s\S]*?<\/ol>[\s\S]*?href="https:\/\/calendar\.google\.com\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[\s\S]*?<\/details>/);
+    assert.match(html, /id="open-help" aria-haspopup="dialog"/);
+    assert.match(html, /<dialog id="help-dialog" aria-labelledby="help-title">[\s\S]*?data-close="help-dialog"/);
     assert.match(html, /data-localized-content/);
-    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=8"`));
+    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=9"`));
     for (const alternate of [...languages, 'x-default']) {
       const alternateUrl = base + (alternate === 'nb' || alternate === 'x-default' ? '' : alternate + '/');
       assert.ok(html.includes(`hreflang="${alternate}" href="${alternateUrl}"`));

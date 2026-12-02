@@ -403,6 +403,7 @@
     loadImage(file, () => request === logoRequest, data => { companyLogo = data; applyPreferences(); savePreferences(); renderCalendar(); });
   });
   $('remove-company-logo').addEventListener('click', () => { logoRequest++; companyLogo = ''; applyPreferences(); savePreferences(); renderCalendar(); });
+  $('open-help').addEventListener('click', () => $('help-dialog').showModal());
   $('open-setup').addEventListener('click', openSetup); $('demo-setup').addEventListener('click', openSetup);
   $('rotation-nav').addEventListener('click', event => { event.preventDefault(); openSetup(); });
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => $(button.dataset.close).close()));

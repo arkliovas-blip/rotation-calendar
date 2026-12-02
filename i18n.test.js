@@ -83,6 +83,19 @@ test('Google Calendar import instructions are translated in all supported langua
   }
 });
 
+test('every help paragraph is translated in all supported languages', () => {
+  const { translate } = globalThis.SkiftkalenderI18n;
+  const html = fs.readFileSync(require.resolve('./index.html'), 'utf8');
+  const help = html.match(/<dialog id="help-dialog"[\s\S]*?<\/dialog>/);
+  assert.ok(help, 'Help dialog is missing');
+  const paragraphs = [...help[0].matchAll(/<p>([^<]+)<\/p>/g)].map(match => match[1]);
+  assert.ok(paragraphs.length > 0, 'Help instructions are missing');
+  for (const language of ['nb', 'lt', 'es', 'pt', 'da', 'nl', 'sv']) {
+    for (const paragraph of paragraphs) assert.notEqual(translate(language, paragraph), paragraph, `${language}: ${paragraph}`);
+    assert.notEqual(translate(language, 'Help'), 'Help', language);
+  }
+});
+
 test('Danish, Dutch and Swedish cover existing translation keys and preserve placeholders', () => {
   const context = {};
   const source = fs.readFileSync(require.resolve('./i18n.js'), 'utf8')
