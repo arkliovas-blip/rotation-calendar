@@ -1,6 +1,13 @@
 (function (root) {
   'use strict';
   const rows = [
+    ['How to import into Google Calendar', 'Slik importerer du til Google Kalender', 'Kaip importuoti į Google kalendorių'],
+    ['Choose the years and home-day option above, then download the ICS file.', 'Velg antall år og om fridager skal tas med ovenfor, og last ned ICS-filen.', 'Aukščiau pasirinkite metų skaičių ir ar įtraukti poilsio dienas, tada atsisiųskite ICS failą.'],
+    ['On a computer, open Google Calendar and sign in.', 'Åpne Google Kalender på en datamaskin og logg inn.', 'Kompiuteryje atidarykite Google kalendorių ir prisijunkite.'],
+    ['Open Settings, then Import & export.', 'Åpne Innstillinger og deretter Importer og eksporter.', 'Atidarykite Nustatymus, tada Importuoti ir eksportuoti.'],
+    ['Select the downloaded ICS file, choose a calendar, and click Import.', 'Velg den nedlastede ICS-filen og en kalender, og klikk på Importer.', 'Pasirinkite atsisiųstą ICS failą ir kalendorių, tada spauskite Importuoti.'],
+    ['This is a one-time import. Later changes are not synced automatically.', 'Dette er en engangsimport. Senere endringer synkroniseres ikke automatisk.', 'Tai vienkartinis importas. Vėlesni pakeitimai automatiškai nesinchronizuojami.'],
+    ['Open Google Calendar in a new tab', 'Åpne Google Kalender i en ny fane', 'Atidaryti Google kalendorių naujame skirtuke'],
     ['Download a PDF before sharing it. If file sharing is unavailable, the file will be downloaded to attach manually.', 'Last ned en PDF før du deler den. Hvis fildeling ikke er tilgjengelig, lastes filen ned slik at du kan legge den ved manuelt.', 'Prieš bendrindami atsisiųskite PDF. Jei failų bendrinti negalima, failas bus atsisiųstas, kad galėtumėte jį pridėti rankiniu būdu.'],
     ['File downloaded. Attach it in your email or messaging app.', 'Filen er lastet ned. Legg den ved i e-posten eller meldingsappen.', 'Failas atsisiųstas. Pridėkite jį prie el. laiško arba žinutės.'],
     ['Export and share', 'Eksporter og del', 'Eksportuoti ir bendrinti'],
@@ -30,7 +37,7 @@
     ['Sharing is unavailable. Download the file instead.', 'Deling er ikke tilgjengelig. Last ned filen i stedet.', 'Bendrinimas negalimas. Atsisiųskite failą.'],
     ['Could not share the file.', 'Kunne ikke dele filen.', 'Nepavyko bendrinti failo.'],
     ['Generate a new PDF before sharing.', 'Lag en ny PDF før du deler.', 'Prieš bendrindami sukurkite naują PDF.'],
-    ['Google Calendar is not configured. See the project README.', 'Google Kalender er ikke konfigurert. Se prosjektets README.', 'Google kalendorius nesukonfigūruotas. Žr. projekto README.'],
+    ['Direct Google Calendar export is not configured. Use the ICS import instructions.', 'Direkte eksport til Google Kalender er ikke konfigurert. Bruk veiledningen for ICS-import.', 'Tiesioginis eksportas į Google kalendorių nesukonfigūruotas. Naudokite ICS importo instrukciją.'],
     ['Could not load Google sign-in.', 'Kunne ikke laste Google-pålogging.', 'Nepavyko įkelti Google prisijungimo.'],
     ['Google Calendar access was not granted.', 'Tilgang til Google Kalender ble ikke gitt.', 'Prieiga prie Google kalendoriaus nesuteikta.'],
     ['Added {count} events; {existing} already existed. This is a one-time export, not live sync.', '{count} hendelser ble lagt til; {existing} fantes allerede. Dette er en engangseksport, ikke løpende synkronisering.', 'Pridėta įvykių: {count}; jau buvo: {existing}. Tai vienkartinis eksportas, ne nuolatinis sinchronizavimas.'],
@@ -190,6 +197,13 @@
     ['helicopter', 'helikopter', 'sraigtasparnis'], ['plane', 'fly', 'lėktuvas'], ['car', 'bil', 'automobilis'], ['vessel', 'fartøy', 'laivas'], ['bus', 'buss', 'autobusas'], ['train', 'tog', 'traukinys']
   ];
   const extraRows = [
+    ['How to import into Google Calendar', 'Cómo importar a Google Calendar', 'Como importar para o Google Calendar'],
+    ['Choose the years and home-day option above, then download the ICS file.', 'Elige arriba los años y si incluir los días libres, y descarga el archivo ICS.', 'Escolha acima os anos e se pretende incluir os dias de descanso e descarregue o ficheiro ICS.'],
+    ['On a computer, open Google Calendar and sign in.', 'En un ordenador, abre Google Calendar e inicia sesión.', 'Num computador, abra o Google Calendar e inicie sessão.'],
+    ['Open Settings, then Import & export.', 'Abre Ajustes y luego Importar y exportar.', 'Abra as Definições e depois Importar e exportar.'],
+    ['Select the downloaded ICS file, choose a calendar, and click Import.', 'Selecciona el archivo ICS descargado y un calendario, y haz clic en Importar.', 'Selecione o ficheiro ICS descarregado e um calendário e clique em Importar.'],
+    ['This is a one-time import. Later changes are not synced automatically.', 'Es una importación única. Los cambios posteriores no se sincronizan automáticamente.', 'Esta importação é pontual. As alterações posteriores não são sincronizadas automaticamente.'],
+    ['Open Google Calendar in a new tab', 'Abrir Google Calendar en una pestaña nueva', 'Abrir o Google Calendar num novo separador'],
     ['Download a PDF before sharing it. If file sharing is unavailable, the file will be downloaded to attach manually.', 'Descarga un PDF antes de compartirlo. Si no se pueden compartir archivos, se descargará para adjuntarlo manualmente.', 'Descarregue um PDF antes de o partilhar. Se não for possível partilhar ficheiros, será descarregado para o anexar manualmente.'],
     ['File downloaded. Attach it in your email or messaging app.', 'Archivo descargado. Adjútalo a tu correo o aplicación de mensajería.', 'Ficheiro descarregado. Anexe-o ao seu e-mail ou aplicação de mensagens.'],
     ['Export and share', 'Exportar y compartir', 'Exportar e partilhar'],
@@ -219,7 +233,7 @@
     ['Sharing is unavailable. Download the file instead.', 'No se puede compartir. Descarga el archivo.', 'A partilha não está disponível. Transfira o ficheiro.'],
     ['Could not share the file.', 'No se pudo compartir el archivo.', 'Não foi possível partilhar o ficheiro.'],
     ['Generate a new PDF before sharing.', 'Genera un nuevo PDF antes de compartirlo.', 'Gere um novo PDF antes de o partilhar.'],
-    ['Google Calendar is not configured. See the project README.', 'Google Calendar no está configurado. Consulta el README del proyecto.', 'O Google Calendar não está configurado. Consulte o README do projeto.'],
+    ['Direct Google Calendar export is not configured. Use the ICS import instructions.', 'La exportación directa a Google Calendar no está configurada. Sigue las instrucciones para importar el archivo ICS.', 'A exportação direta para o Google Calendar não está configurada. Siga as instruções de importação do ICS.'],
     ['Could not load Google sign-in.', 'No se pudo cargar el inicio de sesión de Google.', 'Não foi possível carregar o início de sessão Google.'],
     ['Google Calendar access was not granted.', 'No se concedió acceso a Google Calendar.', 'O acesso ao Google Calendar não foi concedido.'],
     ['Added {count} events; {existing} already existed. This is a one-time export, not live sync.', 'Se añadieron {count} eventos; {existing} ya existían. Es una exportación puntual, no una sincronización continua.', 'Foram adicionados {count} eventos; {existing} já existiam. É uma exportação pontual, não uma sincronização contínua.'],
@@ -378,6 +392,13 @@
     ['helicopter', 'helicóptero', 'helicóptero'], ['plane', 'avión', 'avião'], ['car', 'coche', 'carro'], ['vessel', 'barco', 'embarcação'], ['bus', 'autobús', 'autocarro'], ['train', 'tren', 'comboio']
   ];
   const northernRows = [
+    ['How to import into Google Calendar', 'Sådan importerer du til Google Kalender', 'Zo importeer je in Google Agenda', 'Så importerar du till Google Kalender'],
+    ['Choose the years and home-day option above, then download the ICS file.', 'Vælg antal år og om fridage skal medtages ovenfor, og hent ICS-filen.', 'Kies hierboven het aantal jaren en of vrije dagen worden meegenomen en download het ICS-bestand.', 'Välj antal år och om lediga dagar ska ingå ovan och ladda sedan ner ICS-filen.'],
+    ['On a computer, open Google Calendar and sign in.', 'Åbn Google Kalender på en computer, og log ind.', 'Open Google Agenda op een computer en log in.', 'Öppna Google Kalender på en dator och logga in.'],
+    ['Open Settings, then Import & export.', 'Åbn Indstillinger og derefter Importér og eksportér.', 'Open Instellingen en daarna Importeren en exporteren.', 'Öppna Inställningar och sedan Importera och exportera.'],
+    ['Select the downloaded ICS file, choose a calendar, and click Import.', 'Vælg den hentede ICS-fil og en kalender, og klik på Importér.', 'Selecteer het gedownloade ICS-bestand en een agenda en klik op Importeren.', 'Välj den nedladdade ICS-filen och en kalender och klicka på Importera.'],
+    ['This is a one-time import. Later changes are not synced automatically.', 'Dette er en engangsimport. Senere ændringer synkroniseres ikke automatisk.', 'Dit is een eenmalige import. Latere wijzigingen worden niet automatisch gesynchroniseerd.', 'Detta är en engångsimport. Senare ändringar synkroniseras inte automatiskt.'],
+    ['Open Google Calendar in a new tab', 'Åbn Google Kalender i en ny fane', 'Open Google Agenda in een nieuw tabblad', 'Öppna Google Kalender i en ny flik'],
     ['Download a PDF before sharing it. If file sharing is unavailable, the file will be downloaded to attach manually.', 'Hent en PDF, før du deler den. Hvis fildeling ikke er tilgængelig, hentes filen, så du kan vedhæfte den manuelt.', 'Download een PDF voordat je deze deelt. Als bestanden delen niet beschikbaar is, wordt het bestand gedownload om het zelf bij te voegen.', 'Ladda ner en PDF innan du delar den. Om fildelning inte är tillgänglig laddas filen ner så att du kan bifoga den manuellt.'],
     ['File downloaded. Attach it in your email or messaging app.', 'Filen er hentet. Vedhæft den i din e-mail eller beskedapp.', 'Bestand gedownload. Voeg het toe aan je e-mail of berichtenapp.', 'Filen har laddats ner. Bifoga den i e-post eller en meddelandeapp.'],
     ['Shift Calendar & Rotation Schedule', 'Skiftkalender og rotationsplan', 'Ploegendienstkalender en rotatierooster', 'Skiftkalender och rotationsschema'],
@@ -429,7 +450,7 @@
     ['Sharing is unavailable. Download the file instead.', 'Deling er ikke tilgængelig. Hent filen i stedet.', 'Delen is niet beschikbaar. Download het bestand.', 'Delning är inte tillgänglig. Ladda ner filen i stället.'],
     ['Could not share the file.', 'Filen kunne ikke deles.', 'Het bestand kon niet worden gedeeld.', 'Filen kunde inte delas.'],
     ['Generate a new PDF before sharing.', 'Opret en ny PDF, før du deler.', 'Maak een nieuwe PDF voordat je deelt.', 'Skapa en ny PDF innan du delar.'],
-    ['Google Calendar is not configured. See the project README.', 'Google Kalender er ikke konfigureret. Se projektets README.', 'Google Agenda is niet geconfigureerd. Zie de README van het project.', 'Google Kalender är inte konfigurerad. Se projektets README.'],
+    ['Direct Google Calendar export is not configured. Use the ICS import instructions.', 'Direkte eksport til Google Kalender er ikke konfigureret. Brug vejledningen til ICS-import.', 'Direct exporteren naar Google Agenda is niet geconfigureerd. Gebruik de instructies voor het importeren van ICS.', 'Direkt export till Google Kalender är inte konfigurerad. Följ instruktionerna för ICS-import.'],
     ['Could not load Google sign-in.', 'Google-login kunne ikke indlæses.', 'Google-aanmelding kon niet worden geladen.', 'Google-inloggning kunde inte läsas in.'],
     ['Google Calendar access was not granted.', 'Adgang til Google Kalender blev ikke givet.', 'Toegang tot Google Agenda is niet verleend.', 'Åtkomst till Google Kalender beviljades inte.'],
     ['Added {count} events; {existing} already existed. This is a one-time export, not live sync.', '{count} begivenheder blev tilføjet; {existing} fandtes allerede. Dette er en engangseksport, ikke løbende synkronisering.', '{count} afspraken toegevoegd; {existing} bestonden al. Dit is een eenmalige export, geen live synchronisatie.', '{count} händelser lades till; {existing} fanns redan. Detta är en engångsexport, inte löpande synkronisering.'],

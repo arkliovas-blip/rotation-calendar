@@ -589,7 +589,11 @@
   });
   let googleLibrary;
   $('google-calendar').addEventListener('click', async () => {
-    if (!window.GOOGLE_CALENDAR_CLIENT_ID) { exportStatus('Google Calendar is not configured. See the project README.'); return; }
+    if (!window.GOOGLE_CALENDAR_CLIENT_ID) {
+      $('google-import-guide').open = true;
+      exportStatus('Direct Google Calendar export is not configured. Use the ICS import instructions.');
+      return;
+    }
     if (!googleLibrary) {
       googleLibrary = new Promise((resolve, reject) => {
         const script = document.createElement('script');

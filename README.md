@@ -20,7 +20,8 @@ Spanish, European Portuguese, Danish, Dutch and Swedish are also available.
   Download the PDF before sharing it. If the browser cannot share files
   natively, the share button downloads the file for manual attachment instead.
 - Optional one-time export to Google Calendar after Google OAuth is configured.
-  This is not live synchronization: later edits are not pushed to Google.
+  Alternatively, follow the in-app instructions to import the ICS file into
+  Google Calendar on a computer. Neither option synchronizes later edits.
 - Installable PWA with an offline cache after the first successful online visit.
   Google export and native sharing require network or platform support.
 

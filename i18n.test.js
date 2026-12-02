@@ -66,6 +66,23 @@ test('export and sharing controls have translations in all supported languages',
   }
 });
 
+test('Google Calendar import instructions are translated in all supported languages', () => {
+  const { translate } = globalThis.SkiftkalenderI18n;
+  const instructions = [
+    'How to import into Google Calendar',
+    'Choose the years and home-day option above, then download the ICS file.',
+    'On a computer, open Google Calendar and sign in.',
+    'Open Settings, then Import & export.',
+    'Select the downloaded ICS file, choose a calendar, and click Import.',
+    'This is a one-time import. Later changes are not synced automatically.',
+    'Open Google Calendar in a new tab',
+    'Direct Google Calendar export is not configured. Use the ICS import instructions.'
+  ];
+  for (const language of ['nb', 'lt', 'es', 'pt', 'da', 'nl', 'sv']) {
+    for (const key of instructions) assert.notEqual(translate(language, key), key, `${language}: ${key}`);
+  }
+});
+
 test('Danish, Dutch and Swedish cover existing translation keys and preserve placeholders', () => {
   const context = {};
   const source = fs.readFileSync(require.resolve('./i18n.js'), 'utf8')

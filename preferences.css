@@ -36,6 +36,12 @@
 .export-fields .include-home { display: flex; align-items: center; gap: 7px; }
 .include-home input { width: 16px; height: 16px; min-height: 0; margin: 0; }
 .export-section .data-actions { margin: 14px 0; }
+.google-import-guide { margin-top: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; line-height: 1.6; }
+.google-import-guide summary { cursor: pointer; font-weight: 700; }
+.google-import-guide summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.google-import-guide ol { padding-left: 22px; }
+.google-import-guide li + li { margin-top: 5px; }
+.google-import-guide a { margin-top: 10px; text-decoration: none; }
 #share-link-area { margin-top: 16px; }
 #share-link-area input { max-width: 680px; }
 #share-link-area button { margin: 10px 6px 0 0; }
