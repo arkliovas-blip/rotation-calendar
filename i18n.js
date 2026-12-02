@@ -1,6 +1,12 @@
 (function (root) {
   'use strict';
   const rows = [
+    ['Local date and time', 'Lokal dato og tid', 'Vietinė data ir laikas'],
+    ['Device time zone', 'Enhetens tidssone', 'Įrenginio laiko juosta'],
+    ['Time zone: {zone}', 'Tidssone: {zone}', 'Laiko juosta: {zone}'],
+    ['Next clock change (local time after change): {date} · {from} → {to}', 'Neste tidsomstilling (lokal tid etter omstillingen): {date} · {from} → {to}', 'Kitas laiko persukimas (vietinis laikas po pakeitimo): {date} · {from} → {to}'],
+    ['No local clock change found in the next two years.', 'Ingen tidsomstilling funnet i løpet av de neste to årene.', 'Per artimiausius dvejus metus vietinio laiko persukimų nerasta.'],
+    ['Press Today to see the local date and time and the next clock change for eight seconds. The time zone comes from your device.', 'Trykk på I dag for å se lokal dato og tid og neste tidsomstilling i åtte sekunder. Tidssonen hentes fra enheten.', 'Paspauskite Šiandien, kad aštuonias sekundes matytumėte vietinę datą, laiką ir kitą laiko persukimą. Laiko juosta nustatoma pagal įrenginį.'],
     ['Help', 'Hjelp', 'Pagalba'],
     ['Getting started', 'Kom i gang', 'Nuo ko pradėti'],
     ['Navigation', 'Navigasjon', 'Navigacija'],
@@ -215,6 +221,12 @@
     ['helicopter', 'helikopter', 'sraigtasparnis'], ['plane', 'fly', 'lėktuvas'], ['car', 'bil', 'automobilis'], ['vessel', 'fartøy', 'laivas'], ['bus', 'buss', 'autobusas'], ['train', 'tog', 'traukinys']
   ];
   const extraRows = [
+    ['Local date and time', 'Fecha y hora locales', 'Data e hora locais'],
+    ['Device time zone', 'Zona horaria del dispositivo', 'Fuso horário do dispositivo'],
+    ['Time zone: {zone}', 'Zona horaria: {zone}', 'Fuso horário: {zone}'],
+    ['Next clock change (local time after change): {date} · {from} → {to}', 'Próximo cambio de hora (hora local tras el cambio): {date} · {from} → {to}', 'Próxima mudança de hora (hora local após a mudança): {date} · {from} → {to}'],
+    ['No local clock change found in the next two years.', 'No se ha encontrado ningún cambio de hora local en los próximos dos años.', 'Não foi encontrada nenhuma mudança de hora local nos próximos dois anos.'],
+    ['Press Today to see the local date and time and the next clock change for eight seconds. The time zone comes from your device.', 'Pulsa Hoy para ver durante ocho segundos la fecha y hora locales y el próximo cambio de hora. La zona horaria se obtiene del dispositivo.', 'Prima Hoje para ver durante oito segundos a data e hora locais e a próxima mudança de hora. O fuso horário é obtido a partir do dispositivo.'],
     ['Help', 'Ayuda', 'Ajuda'],
     ['Getting started', 'Primeros pasos', 'Primeiros passos'],
     ['Navigation', 'Navegación', 'Navegação'],
@@ -428,6 +440,12 @@
     ['helicopter', 'helicóptero', 'helicóptero'], ['plane', 'avión', 'avião'], ['car', 'coche', 'carro'], ['vessel', 'barco', 'embarcação'], ['bus', 'autobús', 'autocarro'], ['train', 'tren', 'comboio']
   ];
   const northernRows = [
+    ['Local date and time', 'Lokal dato og tid', 'Lokale datum en tijd', 'Lokalt datum och tid'],
+    ['Device time zone', 'Enhedens tidszone', 'Tijdzone van het apparaat', 'Enhetens tidszon'],
+    ['Time zone: {zone}', 'Tidszone: {zone}', 'Tijdzone: {zone}', 'Tidszon: {zone}'],
+    ['Next clock change (local time after change): {date} · {from} → {to}', 'Næste tidsomstilling (lokal tid efter skiftet): {date} · {from} → {to}', 'Volgende tijdswijziging (lokale tijd na de wijziging): {date} · {from} → {to}', 'Nästa tidsomställning (lokal tid efter ändringen): {date} · {from} → {to}'],
+    ['No local clock change found in the next two years.', 'Ingen lokal tidsomstilling fundet inden for de næste to år.', 'Geen lokale tijdswijziging gevonden in de komende twee jaar.', 'Ingen lokal tidsomställning hittades under de kommande två åren.'],
+    ['Press Today to see the local date and time and the next clock change for eight seconds. The time zone comes from your device.', 'Tryk på I dag for at se lokal dato og tid og næste tidsomstilling i otte sekunder. Tidszonen hentes fra enheden.', 'Druk op Vandaag om acht seconden de lokale datum, tijd en volgende tijdswijziging te zien. De tijdzone komt van je apparaat.', 'Tryck på I dag för att se lokalt datum och tid samt nästa tidsomställning i åtta sekunder. Tidszonen hämtas från enheten.'],
     ['Help', 'Hjælp', 'Hulp', 'Hjälp'],
     ['Getting started', 'Kom godt i gang', 'Aan de slag', 'Kom igång'],
     ['Navigation', 'Navigation', 'Navigatie', 'Navigering'],

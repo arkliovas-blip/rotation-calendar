@@ -83,6 +83,24 @@ test('Google Calendar import instructions are translated in all supported langua
   }
 });
 
+test('clock and time-change messages are translated with their values in every language', () => {
+  const { translate } = globalThis.SkiftkalenderI18n;
+  const keys = [
+    'Local date and time',
+    'Device time zone',
+    'Time zone: {zone}',
+    'Next clock change (local time after change): {date} · {from} → {to}',
+    'No local clock change found in the next two years.'
+  ];
+  for (const language of ['nb', 'lt', 'es', 'pt', 'da', 'nl', 'sv']) {
+    for (const key of keys) {
+      const result = translate(language, key);
+      assert.notEqual(result, key, `${language}: ${key}`);
+      assert.deepEqual((result.match(/\{\w+\}/g) || []).sort(), (key.match(/\{\w+\}/g) || []).sort(), `${language}: ${key}`);
+    }
+  }
+});
+
 test('every help paragraph is translated in all supported languages', () => {
   const { translate } = globalThis.SkiftkalenderI18n;
   const html = fs.readFileSync(require.resolve('./index.html'), 'utf8');

@@ -33,7 +33,8 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.match(html, /id="open-help" aria-haspopup="dialog"/);
     assert.match(html, /<dialog id="help-dialog" aria-labelledby="help-title">[\s\S]*?data-close="help-dialog"/);
     assert.match(html, /data-localized-content/);
-    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=9"`));
+    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=10"`));
+    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}local-time\\.js\\?v=10"`));
     for (const alternate of [...languages, 'x-default']) {
       const alternateUrl = base + (alternate === 'nb' || alternate === 'x-default' ? '' : alternate + '/');
       assert.ok(html.includes(`hreflang="${alternate}" href="${alternateUrl}"`));

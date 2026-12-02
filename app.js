@@ -4,6 +4,7 @@
   const KEY = 'borelytics.open-calendar.v1';
   const PREFERENCES_KEY = 'borelytics.open-calendar.preferences.v1';
   const languages = ['en', 'nb', 'lt', 'es', 'pt', 'da', 'nl', 'sv'];
+  const locales = { en: 'en-GB', nb: 'nb-NO', lt: 'lt-LT', es: 'es-ES', pt: 'pt-PT', da: 'da-DK', nl: 'nl-NL', sv: 'sv-SE' };
   const $ = id => document.getElementById(id);
   const palettes = ['classic', 'ocean', 'forest', 'sunset', 'violet'];
   const appRoot = new URL('./', document.currentScript.src);
@@ -74,7 +75,8 @@
     $('storage-warning').textContent = t('Preferences could not be loaded. Defaults are being used.');
   }
   applyPreferences();
-  const today = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / E.DAY);
+  function localDay(date) { return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / E.DAY); }
+  let today = localDay(new Date());
   const colorsDefault = { work: '#7c2937', home: '#0f6247', travel: '#efa934', training: '#67458f', leave: '#e5c149', sick: '#a44a70', day: '#ffe095', night: '#b5d8ff' };
   const labels = { work: 'Offshore', home: 'Home', day: 'Day shift', night: 'Night shift', 'travel-out': 'Travel offshore', 'travel-home': 'Travel home', mobilization: 'Mobilization', demobilization: 'Demobilization', training: 'Training', standby: 'Standby', 'on-call': 'On call', leave: 'Leave', sick: 'Sick', custom: 'Custom' };
   const icons = {
@@ -102,7 +104,7 @@
   };
   function icon(name) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (icons[name] || icons.info) + '</svg>'; }
   function esc(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
-  function formatted(day, options) { return new Intl.DateTimeFormat({ en: 'en-GB', nb: 'nb-NO', lt: 'lt-LT', es: 'es-ES', pt: 'pt-PT', da: 'da-DK', nl: 'nl-NL', sv: 'sv-SE' }[language], { timeZone: 'UTC', ...(options || { day: 'numeric', month: 'short', year: 'numeric' }) }).format(new Date(day * E.DAY)); }
+  function formatted(day, options) { return new Intl.DateTimeFormat(locales[language], { timeZone: 'UTC', ...(options || { day: 'numeric', month: 'short', year: 'numeric' }) }).format(new Date(day * E.DAY)); }
   function defaultData() {
     return { version: 1, rotation: { unit: 'weeks', blocks: [{ duration: 2, status: 'work', label: '' }, { duration: 4, status: 'home', label: '' }], anchor: E.iso(today - 5), shift: 'day', workLocation: 'offshore', workLabel: '', crew: '', transport: 'none', travelNotes: '' }, colors: { ...colorsDefault }, events: [], overrides: {}, partner: null };
   }
@@ -436,8 +438,55 @@
     viewed = new Date(Date.UTC(viewed.getUTCFullYear(), viewed.getUTCMonth() + delta * step, 1)); renderCalendar();
   }
   $('previous').addEventListener('click', () => move(-1)); $('next').addEventListener('click', () => move(1));
-  function goToday() { viewed = new Date(today * E.DAY); renderCalendar(); }
-  $('today-button').addEventListener('click', goToday); $('calendar-today').addEventListener('click', goToday);
+  function goToday() { today = localDay(new Date()); viewed = new Date(today * E.DAY); render(); }
+  let clockInterval, clockTimeout;
+  const clockButton = $('today-button');
+  clockButton.setAttribute('aria-controls', 'clock-panel');
+  clockButton.setAttribute('aria-expanded', 'false');
+  function hideClock() {
+    clearInterval(clockInterval); clearTimeout(clockTimeout);
+    if ($('clock-panel').contains(document.activeElement)) clockButton.focus();
+    $('clock-panel').hidden = true;
+    clockButton.setAttribute('aria-expanded', 'false');
+    $('clock-announcement').textContent = '';
+  }
+  function showClock() {
+    const now = new Date();
+    let zone, offset, change, message, dateFormat, timeFormat, changeFormat;
+    function updateClock() {
+      const current = new Date();
+      if (localDay(current) !== today) goToday();
+      const currentZone = Intl.DateTimeFormat().resolvedOptions().timeZone || t('Device time zone');
+      if (currentZone !== zone) {
+        dateFormat = new Intl.DateTimeFormat(locales[language], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        timeFormat = new Intl.DateTimeFormat(locales[language], { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+        changeFormat = new Intl.DateTimeFormat(locales[language], { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      }
+      if (currentZone !== zone || current.getTimezoneOffset() !== offset || (change && current >= change.at)) {
+        zone = currentZone;
+        offset = current.getTimezoneOffset();
+        change = LocalTime.nextClockChange(current);
+        message = change
+          ? t('Next clock change (local time after change): {date} · {from} → {to}', { date: changeFormat.format(change.at), from: LocalTime.formatOffset(change.from), to: LocalTime.formatOffset(change.to) })
+          : t('No local clock change found in the next two years.');
+        $('clock-zone').textContent = t('Time zone: {zone}', { zone });
+        $('clock-change').textContent = message;
+      }
+      $('clock-date').textContent = dateFormat.format(current);
+      $('clock-time').dateTime = current.toISOString();
+      $('clock-time').textContent = timeFormat.format(current);
+    }
+    hideClock();
+    updateClock();
+    $('clock-panel').hidden = false;
+    clockButton.setAttribute('aria-expanded', 'true');
+    $('clock-announcement').textContent = t('Local date and time') + ': ' + dateFormat.format(now) + ', ' + timeFormat.format(now) + '. ' + message;
+    clockInterval = setInterval(updateClock, 1000);
+    clockTimeout = setTimeout(hideClock, 8000);
+  }
+  clockButton.addEventListener('click', () => { goToday(); showClock(); });
+  $('clock-close').addEventListener('click', hideClock);
+  $('calendar-today').addEventListener('click', goToday);
   $('save-calendar').addEventListener('click', () => {
     if (demo) { openSetup(); return; }
     if (persist()) notify(t('Calendar saved for this tab.'));

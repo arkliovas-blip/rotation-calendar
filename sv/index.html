@@ -30,7 +30,7 @@
   <link rel="icon" type="image/svg+xml" href="../borelytics-mark.svg">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../theme.css" id="dark-theme">
-  <link rel="stylesheet" href="../preferences.css?v=9">
+  <link rel="stylesheet" href="../preferences.css?v=10">
   <link rel="stylesheet" href="../palettes.css">
   <link rel="stylesheet" href="../print.css">
   <link rel="stylesheet" href="../pdf.css">
@@ -39,12 +39,13 @@
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Skiftkalender och arbetsschema | Offshore rotation","description":"Planera ditt skiftschema offshore: 14/28, 14/21, 2/4 eller en egen rotation. Ladda ner kalendern som PDF eller ICS.","applicationCategory":"ProductivityApplication","operatingSystem":"Web","url":"https://arkliovas-blip.github.io/rotation-calendar/sv/","inLanguage":"sv","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
   </script>
   <script defer src="../engine.js"></script>
-  <script defer src="../i18n.js?v=9"></script>
+  <script defer src="../local-time.js?v=10"></script>
+  <script defer src="../i18n.js?v=10"></script>
   <script defer src="../calendar-export.js"></script>
   <script defer src="../google-config.js"></script>
   <script defer src="../vendor/html2canvas.min.js"></script>
   <script defer src="../vendor/jspdf.umd.min.js"></script>
-  <script defer src="../app.js?v=9"></script>
+  <script defer src="../app.js?v=10"></script>
   <script defer src="../pwa.js"></script>
 </head>
 <body>
@@ -160,6 +161,7 @@
       <p>Choose day, night, split, mixed or weekly day/night alternation, plus offshore, onshore or a custom work location. Crew, transport and travel notes are optional; transport marks changeover travel days.</p>
       <h3>Navigation</h3>
       <p>The overview shows your current status, next changes, timeline and statistics. Use Month, 2 Months, 6 Months or Year and the arrows to browse; Today returns to the current period. The sidebar links to each section on larger screens; on a phone, scroll through the page.</p>
+      <p>Press Today to see the local date and time and the next clock change for eight seconds. The time zone comes from your device.</p>
       <p>Select a calendar day for details or a one-day exception and optional note. The base rotation does not change. Red highlights mark transitions between day and night shifts.</p>
       <h3>Personal planner</h3>
       <p>Add or remove personal events and turn their markers' animation on or off. Add a partner's pattern, unit and start date to compare schedules and shared home days; remove the overlay when no longer needed.</p>
@@ -180,6 +182,15 @@
   <dialog id="setup-dialog"><form id="setup-form"><div class="dialog-head"><div><div class="eyebrow muted">ROTATION SETUP</div><h2>Your schedule, your way.</h2><p>Start with one known work date. Review each block before saving.</p></div><button type="button" class="close" data-close="setup-dialog" aria-label="Close">&times;</button></div><div class="form-grid"><label>Rotation unit<select id="unit"><option value="weeks">Weeks</option><option value="days">Days</option></select></label><label>Common rotation<select id="preset"></select></label><label class="wide">Pattern<input id="pattern" required placeholder="2-4"><small>Use hyphens, spaces, commas or slashes. Up to 100 blocks.</small></label><label>First block starts<input type="date" id="anchor" required></label><label>Shift<select id="shift"><option value="day">Day shift</option><option value="night">Night shift</option><option value="day-night">Day → Night (weekly)</option><option value="night-day">Night → Day (weekly)</option><option value="split">Split shift</option><option value="mixed">Mixed shift</option></select></label><label>Work location<select id="work-location"><option value="offshore">Offshore / at sea</option><option value="onshore">Onshore / office</option><option value="custom">Custom</option></select></label><label id="work-label-field" hidden>Custom work label<input id="work-label" maxlength="60" ></label><label>Crew name <span class="optional">optional</span><input id="crew" maxlength="60" ></label><label>Travel on changeover<select id="transport"><option value="none">Not specified</option><option value="helicopter">Helicopter</option><option value="plane">Airplane</option><option value="car">Car</option><option value="vessel">Vessel</option><option value="bus">Bus</option><option value="train">Train</option></select></label><label class="wide">Travel notes <span class="optional">optional</span><input id="travel-notes" maxlength="200" placeholder="Route, check-in time or flight number"></label></div><div class="builder-head"><div><strong>Rotation blocks</strong><small>The first block starts on your anchor date. The sequence repeats exactly as shown.</small></div><button type="button" id="sync-pattern" class="text-button">Update blocks</button></div><div id="block-list"></div><p class="form-error" id="setup-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" data-close="setup-dialog">Cancel</button><button class="button primary">Save rotation</button></div></form></dialog>
   <dialog id="day-dialog"><form id="day-form"><div class="dialog-head"><div><div class="eyebrow muted">DAY DETAILS</div><h2 id="day-title"></h2><p id="day-description"></p></div><button type="button" class="close" data-close="day-dialog" aria-label="Close">&times;</button></div><div id="day-details" class="day-details"></div><label>Exception for this day only<select id="override"><option value="">Use base rotation</option><option value="work">Work / offshore</option><option value="home">Home</option><option value="day">Day shift</option><option value="night">Night shift</option><option value="training">Training</option><option value="leave">Leave</option><option value="sick">Sick</option><option value="standby">Standby</option><option value="on-call">On call</option><option value="travel-out">Travel out</option><option value="travel-home">Travel home</option></select></label><label>Note <span class="optional">optional</span><input id="override-note" maxlength="200"></label><p class="subtext">This only changes the selected date, not the underlying rotation.</p><div class="dialog-actions"><button type="button" class="button secondary" data-close="day-dialog">Cancel</button><button class="button primary">Save day</button></div></form></dialog>
   <dialog id="google-dialog"><form method="dialog"><div class="dialog-head"><div><h2>Connect to Google</h2><p>Google will receive the exported work and travel schedule. This is a one-time export, not live sync.</p></div><button class="close" aria-label="Close">&times;</button></div><div class="dialog-actions"><button class="button secondary">Cancel</button><button type="button" class="button primary" id="google-connect">Connect to Google</button></div></form></dialog>
+  <section class="clock-panel" id="clock-panel" aria-labelledby="clock-title" hidden>
+    <button type="button" class="close clock-close" id="clock-close" aria-label="Close">&times;</button>
+    <h2 id="clock-title">Local date and time</h2>
+    <p id="clock-date"></p>
+    <time id="clock-time"></time>
+    <p id="clock-zone"></p>
+    <p id="clock-change"></p>
+  </section>
+  <div id="clock-announcement" class="visually-hidden" role="status" aria-live="polite"></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

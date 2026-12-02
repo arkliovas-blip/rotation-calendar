@@ -17,6 +17,7 @@ const files = {
   '/sw.js': ['sw.js', 'text/javascript; charset=utf-8'],
   '/pwa.js': ['pwa.js', 'text/javascript; charset=utf-8'],
   '/calendar-export.js': ['calendar-export.js', 'text/javascript; charset=utf-8'],
+  '/local-time.js': ['local-time.js', 'text/javascript; charset=utf-8'],
   '/google-config.js': ['google-config.js', 'text/javascript; charset=utf-8'],
   '/icons/icon-192.png': ['icons/icon-192.png', 'image/png'],
   '/icons/icon-512.png': ['icons/icon-512.png', 'image/png'],
