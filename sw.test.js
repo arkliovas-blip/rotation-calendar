@@ -46,6 +46,13 @@ test('offline navigation uses the correct cached language without storing shared
   });
   assert.equal(await (await artworkResponse).text(), 'offline');
   assert.equal(matched.at(-1), 'https://example.test/rotation-calendar/offshore-clean.jpg');
+  let gridResponse;
+  handlers.fetch({
+    request: { method: 'GET', mode: 'cors', url: 'https://example.test/rotation-calendar/offshore-grid.svg' },
+    respondWith(value) { gridResponse = value; }
+  });
+  assert.equal(await (await gridResponse).text(), 'offline');
+  assert.equal(matched.at(-1), 'https://example.test/rotation-calendar/offshore-grid.svg');
 });
 
 test('install fetches current assets instead of stale HTTP cache entries', async () => {
@@ -66,5 +73,6 @@ test('install fetches current assets instead of stale HTTP cache entries', async
   assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/app.js'));
   assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/local-time.js'));
   assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/offshore-clean.jpg'));
+  assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/offshore-grid.svg'));
   assert.ok(requests.every(request => request.cache === 'reload'));
 });

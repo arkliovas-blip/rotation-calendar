@@ -77,15 +77,32 @@
 #export-status { margin-top: 12px; overflow-wrap: anywhere; }
 .seo-section p + p { margin-top: 10px; }
 .intro {
+  position: relative;
+  isolation: isolate;
   min-height: 270px;
   padding: 28px 30px;
   border-radius: 12px;
   color: #f3f8fc;
   background-color: #041a29;
-  background-image: linear-gradient(90deg, rgba(4, 26, 41, .85), rgba(4, 26, 41, .15)), url("offshore-clean.jpg");
-  background-position: center, center 26%;
-  background-size: cover;
+  background-image: linear-gradient(90deg, rgba(4, 26, 41, .65), rgba(4, 26, 41, .08)), url("offshore-grid.svg");
+  background-position: center;
+  background-size: cover, 100% 100%;
   background-repeat: no-repeat;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1546 / 1017;
+  border-radius: 0 12px 12px 0;
+  background: url("offshore-clean.jpg") right bottom / contain no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%);
+  mask-image: linear-gradient(to right, transparent, #000 12%);
+  pointer-events: none;
 }
 .intro h1 { color: #f3f8fc; }
 .intro p { color: #b7cfdd; }
@@ -188,7 +205,10 @@
   .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
-  .intro { padding: 24px 20px; }
+  .intro {
+    padding: 24px 20px calc(clamp(160px, 42vw, 210px) + 24px);
+  }
+  .intro::before { height: clamp(160px, 42vw, 210px); }
   .topbar { height: auto; min-height: 58px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   .top-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .top-actions .secondary.action-button { display: inline-flex; min-height: 40px; padding: 0 9px; }
