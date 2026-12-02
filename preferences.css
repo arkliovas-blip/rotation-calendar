@@ -82,9 +82,9 @@
   border-radius: 12px;
   color: #f3f8fc;
   background-color: #041a29;
-  background-image: url("offshore-grid.svg"), linear-gradient(90deg, #041a29 0%, rgba(4, 26, 41, .98) 45%, rgba(4, 26, 41, .65) 70%, rgba(4, 26, 41, .1) 100%), url("offshore-hero.jpg");
-  background-position: center, center, right center;
-  background-size: 100% 100%, cover, auto 150%;
+  background-image: url("offshore-background.png");
+  background-position: center;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 .intro h1 { color: #f3f8fc; }
@@ -188,7 +188,7 @@
   .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
-  .intro { padding: 24px 20px; background-image: url("offshore-grid.svg"), linear-gradient(90deg, rgba(4, 26, 41, .94), rgba(4, 26, 41, .58)), url("offshore-hero.jpg"); background-size: 100% 100%, cover, auto 100%; }
+  .intro { padding: 24px 20px; }
   .topbar { height: auto; min-height: 58px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   .top-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .top-actions .secondary.action-button { display: inline-flex; min-height: 40px; padding: 0 9px; }

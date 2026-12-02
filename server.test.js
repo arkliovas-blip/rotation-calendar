@@ -24,6 +24,9 @@ test('serves the application and license but rejects uploads and server files', 
   const artwork = await fetch(origin + '/offshore-hero.jpg');
   assert.equal(artwork.status, 200);
   assert.equal(artwork.headers.get('content-type'), 'image/jpeg');
+  const background = await fetch(origin + '/offshore-background.png');
+  assert.equal(background.status, 200);
+  assert.equal(background.headers.get('content-type'), 'image/png');
   const grid = await fetch(origin + '/offshore-grid.svg');
   assert.equal(grid.status, 200);
   assert.equal(grid.headers.get('content-type'), 'image/svg+xml');
