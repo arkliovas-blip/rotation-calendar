@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.ics
+*.pdf
+shift-calendar.json
+npm-debug.log*

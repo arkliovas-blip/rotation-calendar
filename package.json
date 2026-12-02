@@ -1,0 +1,17 @@
+{
+  "name": "borelytics-shift-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test engine.test.js calendar-export.test.js i18n.test.js server.test.js sw.test.js"
+  },
+  "dependencies": {
+    "html2canvas": "1.4.1",
+    "jspdf": "4.2.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arkliovas-blip.github.io/rotation-calendar/sitemap.xml

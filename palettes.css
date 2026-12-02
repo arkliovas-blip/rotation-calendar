@@ -1,0 +1,33 @@
+@media screen {
+  html[data-palette="ocean"] { --palette-bg: linear-gradient(135deg, #08283b, #075270); --palette-card: linear-gradient(145deg, #103a50, #10293f); --palette-border: #316a7e; }
+  html[data-palette="forest"] { --palette-bg: linear-gradient(135deg, #102b23, #24533a); --palette-card: linear-gradient(145deg, #1d3d32, #152e29); --palette-border: #416d53; }
+  html[data-palette="sunset"] { --palette-bg: linear-gradient(135deg, #351e30, #783b35); --palette-card: linear-gradient(145deg, #482b37, #302333); --palette-border: #82514e; }
+  html[data-palette="violet"] { --palette-bg: linear-gradient(135deg, #241c3d, #4e3979); --palette-card: linear-gradient(145deg, #332b4b, #251f3b); --palette-border: #655486; }
+  html[data-mode="light"][data-palette="ocean"] { --palette-bg: linear-gradient(135deg, #d8f3fa, #a9d8e6); --palette-card: linear-gradient(145deg, #fff, #e1f4f8); --palette-border: #a7ceda; }
+  html[data-mode="light"][data-palette="forest"] { --palette-bg: linear-gradient(135deg, #e7f4df, #b6d6bd); --palette-card: linear-gradient(145deg, #fff, #e8f4e7); --palette-border: #bad8be; }
+  html[data-mode="light"][data-palette="sunset"] { --palette-bg: linear-gradient(135deg, #fff1df, #e9c0b5); --palette-card: linear-gradient(145deg, #fff, #fff0e8); --palette-border: #e7c1b6; }
+  html[data-mode="light"][data-palette="violet"] { --palette-bg: linear-gradient(135deg, #f3edff, #d4c7ee); --palette-card: linear-gradient(145deg, #fff, #f2eaff); --palette-border: #d3c4e7; }
+  html[data-palette]:not([data-palette="classic"]) body { background: var(--palette-bg); }
+  html[data-palette]:not([data-palette="classic"]) .card,
+  html[data-palette]:not([data-palette="classic"]) .status-grid .card {
+    background: var(--palette-card);
+    border-color: var(--palette-border);
+  }
+  html.has-custom-background body {
+    background-image: linear-gradient(rgba(7, 17, 29, .45), rgba(7, 17, 29, .65)), var(--custom-background);
+    background-size: cover;
+    background-position: center;
+  }
+  html.has-custom-background[data-mode="light"] body {
+    background-image: linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, .65)), var(--custom-background);
+  }
+}
+.topbar { height: auto; min-height: 75px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.top-actions { flex-wrap: wrap; justify-content: flex-end; }
+.background-settings { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 18px; }
+.background-settings input { max-width: 360px; }
+.session-notice { background: #eaf5fa; border-color: #b7d9e8; color: #29546b; }
+html[data-mode="dark"] .session-notice { background: #102a3b; border-color: #28506a; color: #c4deed; }
+@media (max-width: 650px) {
+  .topbar { min-height: 58px; }
+}

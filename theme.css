@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  color: #eaf2fa;
+  background: #091522;
+  --ink: #eaf2fa;
+  --muted: #9cb0c1;
+  --line: #273d54;
+  --accent: #38bdf8;
+  --nav: #081320;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 78% -18%, rgba(33, 99, 145, .24), transparent 44%),
+    linear-gradient(145deg, #0d1c2d 0%, #091522 55%, #07111d 100%);
+}
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline-color: #56c9fa;
+}
+.sidebar {
+  background: linear-gradient(180deg, #0b1a2a 0%, #081320 100%);
+  border-right: 1px solid #1e3247;
+}
+.brand small, .sidebar-bottom small { color: #869eb2; }
+.nav-caption { color: #7892a7; }
+.nav-link { color: #a7bacb; }
+.nav-link:hover, .nav-link.active { background: #142a40; color: #f3f9ff; }
+.sidebar-bottom { border-color: #20374a; color: #cbd9e5; }
+.offline-dot { background: #45d29a; }
+.topbar {
+  background: rgba(12, 25, 40, .9);
+  border-color: #20364b;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(14px);
+}
+.top-caption, .local-badge { color: #91a9bd; }
+.top-caption span { color: #557087; }
+.button { border-radius: 7px; }
+.primary { color: #061623; background: #38bdf8; }
+.primary {
+  background: linear-gradient(110deg, #45d0f2, #438fff);
+  box-shadow: 0 6px 18px rgba(49, 161, 231, .2);
+}
+.primary:hover { background: linear-gradient(110deg, #78e2fa, #6ba8ff); transform: translateY(-1px); }
+.secondary { color: #dceaf5; background: #14263a; border-color: #304960; }
+.secondary:hover { background: #1b3550; border-color: #41617d; }
+.button { transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease; }
+.danger-button { color: #ffb9b8; background: #301d2b; border-color: #69404d; }
+.intro h1 { color: #f3f8fc; }
+.intro p, p { color: #9bb0c2; }
+.intro-date span, .intro-date small { color: #91a8ba; }
+.eyebrow { color: #55c5f7; }
+.eyebrow.muted { color: #8ca4b9; }
+.tiny-line { background: #38bdf8; }
+.demo-banner { background: #102a3b; border-color: #28506a; color: #c4deed; }
+.demo-banner button { color: #67cffc; }
+.notice.error { background: #371e28; border-color: #7d3b48; color: #ffd2d3; }
+.card {
+  background: linear-gradient(145deg, rgba(17, 33, 52, .98), rgba(13, 27, 44, .98));
+  border-color: #2a435d;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .2), inset 0 1px rgba(203, 233, 255, .035);
+}
+.status-grid .card { background: linear-gradient(145deg, #172b42, #112239); }
+.card-label { color: #a0b6c8; }
+.card-label svg { color: #91aabd; }
+.status-title .dot { box-shadow: 0 0 0 3px rgba(255, 255, 255, .12); }
+.status-title { text-shadow: 0 2px 12px rgba(0, 0, 0, .2); }
+.status-shift, .progress-label, .next-label, .subtext, .mini-row { color: #aabed0; }
+.status-shift svg { color: #ffd38a; }
+.progress { background: #304459; }
+.next-icon, .outline-icon { background: #1a344b; color: #68cafa; }
+.mini-row strong, .event-summary { color: #e0edf7; }
+.small-divider { background: #2b4157; }
+.segmented { background: #0b1929; border: 1px solid #263d55; }
+.segmented button { color: #9fb6c9; }
+.segmented button.selected { background: #38bdf8; color: #071b28; box-shadow: none; }
+.calendar-pager button { background: #14283c; border-color: #2b465f; color: #dceaf5; }
+.calendar-pager button:hover { background: #1e3a52; }
+.calendar-card { box-shadow: 0 16px 38px rgba(0, 0, 0, .2), inset 0 1px rgba(203, 233, 255, .035); }
+.calendar-pager button, .segmented, input, select { transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
+.calendar-pager button:hover { border-color: #4b7395; }
+.day { transition: filter .15s ease, outline-color .15s ease; }
+.day:hover { filter: brightness(1.12); }
+.day.shift-change { outline-color: #ff4d55; }
+.legend { border-color: #2a4055; color: #b6c8d7; }
+.legend .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, .13); }
+.weekdays { color: #9ab0c2; }
+.day {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+.day:hover { outline-color: #c6eaff; }
+.day.today { box-shadow: inset 0 0 0 2px #56c9fa; }
+.day.empty { background: #0c1a29; box-shadow: none; }
+.calendar-footer { border-color: #2a4055; color: #9eb4c6; }
+.text-button { color: #6bcdf8; }
+.upcoming-item, .item { border-color: #293f53; }
+.upcoming-item small { color: #a3b9cb; }
+.upcoming-item .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, .12); }
+.stats-row { color: #a8bdce; }
+.stats-row strong, .item { color: #e0edf7; }
+.work-dot { background: #dd6371; }
+.home-dot { background: #3ac48a; }
+.help-card { background: #112d2b; border-color: #28504a; }
+.help-card strong { color: #d1f2e5; }
+.help-card p { color: #a8c9bd; }
+.help-icon { color: #63d4a9; }
+.color-settings label, label { color: #b6c9d9; }
+.color-settings input { background: #14263a; border-color: #365069; }
+.danger { color: #ffaaa7; }
+footer { color: #7f98ad; }
+dialog { color: #edf5fb; background: #102033; border: 1px solid #34516a; }
+dialog::backdrop { background: rgba(2, 9, 17, .78); }
+.close { background: #21394f; color: #e2eff8; }
+input, select { background: #0c1a2a; border-color: #334d64; color: #edf5fb; }
+input::placeholder { color: #8299ab; }
+label small, .builder-head small, .optional { color: #9aafbf; }
+.block-row { color: #a4bbcc; }
+.form-error { color: #ffaaa7; }
+.day-details { background: #192f43; color: #d2e2ed; }
+#toast { background: #23465d; border: 1px solid #3b6b85; }
+.timeline {
+  display: flex;
+  height: 32px;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 5px;
+  margin: 16px 0 9px;
+  background: #0c1a2a;
+}
+.timeline-block {
+  display: flex;
+  min-width: 1px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 800;
+}
+.timeline-card p { font-size: 10px; }
+
+@media (max-width: 1000px) {
+  .right-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .topbar { border-bottom-color: #20364b; }
+  .help-card { grid-column: 1 / -1; }
+  .day { min-height: 48px; }
+  .year-grid .day { min-height: 28px; }
+}
+@media (max-width: 360px) {
+  .right-column { grid-template-columns: 1fr; }
+}

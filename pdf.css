@@ -1,0 +1,67 @@
+.pdf-sheet {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1062px;
+  padding: 0;
+  background: #fff;
+  color: #152334;
+  color-scheme: light;
+}
+.pdf-sheet.portrait { width: 733px; }
+.pdf-sheet #calendar.card {
+  padding: 0;
+  border: 0;
+  background: #fff !important;
+  color: #152334;
+  box-shadow: none;
+}
+.pdf-sheet .print-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: #667787; font-size: 11px; }
+.pdf-sheet .print-brand svg { width: 30px; height: 30px; }
+.pdf-sheet .print-brand img { max-width: 140px; height: 30px; object-fit: contain; }
+.pdf-sheet .section-header { display: flex; flex-wrap: nowrap; align-items: center; margin-bottom: 10px; }
+.pdf-sheet .section-header .eyebrow, .pdf-sheet .section-header p,
+.pdf-sheet .calendar-controls .segmented, .pdf-sheet .calendar-pager button,
+.pdf-sheet .calendar-footer { display: none; }
+.pdf-sheet .section-header h2 { margin: 0; color: #152334; font-size: 21px; letter-spacing: -.4px; }
+.pdf-sheet .calendar-controls { display: flex; width: auto; }
+.pdf-sheet .calendar-pager strong { min-width: 0; color: #43566a; font-size: 14px; text-align: right; }
+.pdf-sheet .legend { margin: 0 0 14px; padding: 10px 0 0; border-color: #dde5e9; color: #43566a; font-size: 10px; gap: 14px; }
+.pdf-sheet .legend .dot { box-shadow: none; }
+.pdf-sheet .calendar-month h3 { margin: 0 0 8px; color: #152334; font-size: 13px; letter-spacing: -.1px; }
+.pdf-sheet .weekdays { color: #667787; font-size: 9px; letter-spacing: .3px; padding: 2px 0 7px; }
+.pdf-sheet .days, .pdf-sheet .weekdays { gap: 3px; }
+.pdf-sheet .day {
+  height: 95px;
+  min-height: 0;
+  padding: 7px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cell);
+  color: var(--cell-text);
+  box-shadow: none;
+  outline: none;
+  filter: none;
+  font-size: 14px;
+  line-height: 1;
+}
+.pdf-sheet.portrait .day { height: 120px; }
+.pdf-sheet .day.today { border: 2px solid #47b3e4; padding: 5px; }
+.pdf-sheet .day-icons svg { width: 12px; height: 12px; }
+.pdf-sheet .day.empty { background: #fff !important; box-shadow: none; }
+.pdf-sheet .day.shift-change { background: #e5282d !important; color: #fff !important; outline: none; }
+.pdf-sheet .two-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.pdf-sheet.portrait .two-month-grid { grid-template-columns: 1fr; gap: 18px; }
+.pdf-sheet .two-month-grid .day { height: 70px; }
+.pdf-sheet.portrait .two-month-grid .day { height: 65px; }
+.pdf-sheet .year-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 18px; }
+.pdf-sheet.portrait .year-grid, .pdf-sheet #calendar-body[data-view="six-months"] .year-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pdf-sheet.portrait #calendar-body[data-view="six-months"] .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pdf-sheet .year-grid .day { height: 27px; padding: 4px; font-size: 10px; }
+.pdf-sheet .year-grid .day.today { padding: 2px; }
+.pdf-sheet #calendar-body[data-view="six-months"] .day { height: 38px; font-size: 11px; }
+.pdf-sheet .year-grid .day-icons { gap: 1px; bottom: 2px; right: 2px; line-height: 1; }
+.pdf-sheet .year-grid .day-icons svg { width: 8px; height: 8px; }
+.pdf-sheet .year-grid .travel-indicator { font-size: 7px; }
+.pdf-sheet .year-grid .event-mark { width: 5px; height: 5px; }
+.pdf-sheet .event-mark { animation: none !important; }

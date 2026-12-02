@@ -1,0 +1,24 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createServer } = require('./server');
+
+test('serves the application and license but rejects uploads and server files', async t => {
+  const server = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const index = await fetch(origin + '/');
+  assert.equal(index.status, 200);
+  assert.match(await index.text(), /Skiftkalender/);
+  for (const path of ['/pdf.css', '/calendar-export.js', '/google-config.js', '/manifest.webmanifest', '/sw.js', '/icons/icon-192.png', '/icons/icon-512.png', '/sitemap.xml', '/vendor/html2canvas.min.js', '/vendor/jspdf.umd.min.js']) {
+    assert.equal((await fetch(origin + path)).status, 200);
+  }
+  assert.equal((await fetch(origin + '/LICENSE')).status, 200);
+  assert.equal((await fetch(origin + '/robots.txt')).status, 200);
+  for (const path of ['/server.js', '/package.json', '/engine.test.js']) {
+    assert.equal((await fetch(origin + path)).status, 404);
+  }
+  assert.equal((await fetch(origin + '/', { method: 'POST' })).status, 405);
+});

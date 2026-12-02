@@ -1,0 +1,37 @@
+.print-brand { display: none; }
+
+@media print {
+  html, body { background: #fff !important; color: #111 !important; }
+  .sidebar, .topbar, .intro, .demo-banner, .session-notice, .status-grid, .right-column, .lower-grid,
+  #settings, #export, .seo-section, footer, .calendar-footer { display: none !important; }
+  main { margin: 0; }
+  .page { max-width: none; padding: 0; }
+  .content-grid { display: block; }
+  #calendar.card { padding: 0; border: 0; border-radius: 0; background: #fff !important; color: #111; box-shadow: none; }
+  .print-brand { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; color: #18324a; font-size: 11px; letter-spacing: 1px; }
+  .print-brand svg { width: 25px; height: 25px; }
+  .print-brand img { max-width: 110px; height: 25px; object-fit: contain; }
+  #calendar .section-header { display: flex; flex-wrap: nowrap; align-items: center; margin-bottom: 4px; }
+  #calendar .section-header .eyebrow, #calendar .section-header p { display: none; }
+  #calendar .section-header h2 { margin: 0; color: #152334; font-size: 14px; }
+  .calendar-controls { display: flex; width: auto; gap: 0; }
+  .calendar-controls .segmented, .calendar-pager button { display: none; }
+  .calendar-pager strong { min-width: 0; color: #152334; font-size: 12px; }
+  .legend { margin: 0 0 6px; padding: 5px 0; border-color: #cbd2d8; color: #263642; gap: 8px; }
+  .weekdays { color: #43515c; }
+  .day { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .day.empty { background: #fff !important; box-shadow: none; }
+  .day.shift-change { background: #e5282d !important; color: #fff !important; }
+  .two-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .year-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; }
+  html.print-portrait .year-grid, #calendar-body[data-view="six-months"] .year-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.print-portrait #calendar-body[data-view="six-months"] .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .year-grid .day { height: 25px; }
+  .year-grid h3 { margin: 0 0 3px; font-size: 10px; }
+  .year-grid .weekdays { padding: 1px 0 3px; }
+  .year-grid .day-icons { gap: 1px; }
+  .year-grid .day-icons svg { width: 7px; height: 7px; }
+  .year-grid .event-mark { width: 6px; height: 6px; }
+  .calendar-month { break-inside: avoid; page-break-inside: avoid; }
+  .calendar-month h3 { color: #152334; }
+}
