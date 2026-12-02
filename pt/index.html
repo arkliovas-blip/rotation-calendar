@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091522">
+  <meta name="description" content="Planeie o seu calendário de turnos offshore: rotações 14/28, 14/21, 2/4 ou personalizadas. Descarregue PDF ou ICS.">
+  <meta name="google-site-verification" content="dtN7g3w8SltUVA3ivmiOKbQXggS4ga1LxKbnj28M6HQ">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Calendário de turnos e rotação offshore | Grátis</title>
+  <link rel="canonical" href="https://arkliovas-blip.github.io/rotation-calendar/pt/">
+  <link rel="alternate" hreflang="nb" href="https://arkliovas-blip.github.io/rotation-calendar/">
+  <link rel="alternate" hreflang="en" href="https://arkliovas-blip.github.io/rotation-calendar/en/">
+  <link rel="alternate" hreflang="lt" href="https://arkliovas-blip.github.io/rotation-calendar/lt/">
+  <link rel="alternate" hreflang="es" href="https://arkliovas-blip.github.io/rotation-calendar/es/">
+  <link rel="alternate" hreflang="pt" href="https://arkliovas-blip.github.io/rotation-calendar/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://arkliovas-blip.github.io/rotation-calendar/">
+  <meta property="og:title" content="Calendário de turnos e rotação offshore | Grátis">
+  <meta property="og:description" content="Planeie o seu calendário de turnos offshore: rotações 14/28, 14/21, 2/4 ou personalizadas. Descarregue PDF ou ICS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arkliovas-blip.github.io/rotation-calendar/pt/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calendário de turnos e rotação offshore | Grátis">
+  <meta name="twitter:description" content="Planeie o seu calendário de turnos offshore: rotações 14/28, 14/21, 2/4 ou personalizadas. Descarregue PDF ou ICS.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="../borelytics-mark.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../theme.css" id="dark-theme">
+  <link rel="stylesheet" href="../preferences.css">
+  <link rel="stylesheet" href="../palettes.css">
+  <link rel="stylesheet" href="../print.css">
+  <link rel="stylesheet" href="../pdf.css">
+  <style id="print-page-size">@page { size: A4 landscape; margin: 8mm; }</style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Calendário de turnos e rotação offshore | Grátis","description":"Planeie o seu calendário de turnos offshore: rotações 14/28, 14/21, 2/4 ou personalizadas. Descarregue PDF ou ICS.","applicationCategory":"ProductivityApplication","operatingSystem":"Web","url":"https://arkliovas-blip.github.io/rotation-calendar/pt/","inLanguage":"pt","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
+  </script>
+  <script defer src="../engine.js"></script>
+  <script defer src="../i18n.js"></script>
+  <script defer src="../calendar-export.js"></script>
+  <script defer src="../google-config.js"></script>
+  <script defer src="../vendor/html2canvas.min.js"></script>
+  <script defer src="../vendor/jspdf.umd.min.js"></script>
+  <script defer src="../app.js"></script>
+  <script defer src="../pwa.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard" aria-label="Shift calendar"><img class="brand-logo" src="../borelytics-mark.svg" alt=""></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a class="nav-link active" href="#dashboard"><span data-icon="grid"></span> Overview</a>
+      <a class="nav-link" href="#calendar"><span data-icon="calendar"></span> My calendar</a>
+      <a class="nav-link" id="rotation-nav" href="#rotation"><span data-icon="repeat"></span> Rotation setup</a>
+      <a class="nav-link" href="#planner"><span data-icon="users"></span> Personal planner</a>
+      <a class="nav-link" href="#settings"><span data-icon="settings"></span> Settings &amp; data</a>
+      <a class="nav-link" href="#export"><span data-icon="calendar"></span> Export and share</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="offline-dot"></span><div>Data stays in this tab<small>Private to this tab</small></div></div>
+  </aside>
+  <main id="dashboard">
+    <header class="topbar"><div class="mobile-brand"><img src="../borelytics-mark.svg" alt="Shift calendar"></div><div class="top-caption">YOUR SCHEDULE <span>/</span> OVERVIEW</div><div class="top-actions"><span class="local-badge"><span class="offline-dot"></span> LOCAL &amp; PRIVATE</span><label class="preference-label"><span class="visually-hidden">Language</span><select id="language" aria-label="Language"><option value="en">English</option><option value="nb">Norsk</option><option value="lt">Lietuvių</option><option value="es">Español</option><option value="pt" selected>Português</option></select></label><label class="preference-label"><span class="visually-hidden">Theme</span><select id="theme" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label class="preference-label"><span class="visually-hidden">Color theme</span><select id="palette" aria-label="Color theme"><option value="classic">Classic</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="sunset">Sunset</option><option value="violet">Violet</option></select></label><button class="button secondary" id="today-button">Today</button><button class="button secondary action-button" id="save-calendar">Save</button><label class="preference-label"><span class="visually-hidden">Paper orientation</span><select id="print-orientation" aria-label="Paper orientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label><button class="button secondary action-button" id="export-pdf" aria-label="Download PDF">PDF</button><button class="button secondary action-button" id="print-calendar">Print</button><button class="button primary" id="open-setup">Edit rotation <span data-icon="arrow-right"></span></button></div></header>
+    <div class="page">
+      <div id="storage-warning" class="notice error" hidden></div>
+      <section class="intro"><div><div class="eyebrow"><span class="tiny-line"></span> YOUR ROTATION, IN FOCUS</div><h1 data-i18n-key="Shift calendar for your rotation">Calendário de turnos para a sua rotação</h1><p data-i18n-key="Plan your work rota or rotation schedule and print it as a PDF.">Planeie os seus turnos ou rotação de trabalho e imprima em PDF.</p><p data-i18n-key="Also known as a shiftcalendar, skiftkalender or skiftkalendar.">Também conhecido como shiftcalendar, skiftkalender ou skiftkalendar.</p></div><div class="intro-date"><span>TODAY</span><strong id="today-date"></strong><small id="today-weekday"></small></div></section>
+      <div id="demo-notice" class="demo-banner"><span data-icon="info"></span><span>This is a fictional example. Create your own calendar to get started.</span><button id="demo-setup">Create my calendar</button><button id="empty-import">Import data</button></div>
+      <div class="notice session-notice">Calendar data lasts only in this tab. Export a backup before closing.</div>
+      <section class="status-grid" aria-label="Rotation overview">
+        <article class="card status-card"><div class="card-label">CURRENT STATUS <span data-icon="activity"></span></div><div id="status-title" class="status-title"></div><div id="status-shift" class="status-shift"></div><div class="progress-label"><span id="status-progress"></span><span id="status-percent"></span></div><div class="progress"><div id="progress-bar"></div></div></article>
+        <article class="card next-card"><div class="card-label">NEXT CHANGE <span data-icon="arrow-up-right"></span></div><div class="next-content"><div class="next-icon" data-icon="repeat"></div><div><div id="next-label" class="next-label"></div><strong id="next-date" class="next-date"></strong><div id="next-count" class="subtext"></div></div></div></article>
+        <article class="card detail-card"><div class="card-label">YOUR ROTATION <span data-icon="repeat"></span></div><strong id="rotation-name" class="metric"></strong><span id="crew-name" class="subtext"></span><div class="small-divider"></div><div class="mini-row"><span>Next offshore</span><strong id="next-work"></strong></div><div class="mini-row"><span>Next home</span><strong id="next-home"></strong></div></article>
+        <article class="card detail-card"><div class="card-label">TRAVEL &amp; LIFE <span data-icon="plane"></span></div><strong id="travel-name" class="travel-title"></strong><span id="travel-detail" class="subtext"></span><div class="small-divider"></div><div class="mini-row"><span>Next personal event</span></div><div id="next-event" class="event-summary"></div></article>
+      </section>
+      <div class="content-grid">
+        <section id="calendar" class="card calendar-card">
+          <div class="print-brand"><svg id="default-print-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="print-mark" x1="5" y1="5" x2="59" y2="59" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="print-shine" x1="14" y1="13" x2="49" y2="51" gradientUnits="userSpaceOnUse"><stop stop-color="#E9FBFF"/><stop offset="1" stop-color="#A7E9FF"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="url(#print-mark)"/><path d="M18 15v27c0 6 4 10 10 10h17" stroke="url(#print-shine)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 24h28M18 33h22" stroke="#B8EEFF" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/><circle cx="47" cy="52" r="4" fill="white"/></svg><img id="company-print-logo" alt="Company logo" hidden></div>
+          <div class="section-header"><div><div class="eyebrow muted">YOUR SCHEDULE</div><h2>Rotation calendar</h2><p>One clear view of your time, on and off the rig.</p></div><div class="calendar-controls"><div class="segmented"><button class="selected" id="month-view">Month</button><button id="two-months-view">2 Months</button><button id="six-months-view">6 Months</button><button id="year-view">Year</button></div><div class="calendar-pager"><button id="previous" aria-label="Previous period" data-icon="chevron-left"></button><strong id="calendar-title"></strong><button id="next" aria-label="Next period" data-icon="chevron-right"></button></div></div></div>
+          <div class="legend" id="legend"></div>
+          <div id="calendar-body"></div>
+          <div class="calendar-footer"><span><span data-icon="info"></span> Select a day to see details or add an exception.</span><button class="text-button" id="calendar-today">Back to today <span data-icon="arrow-right"></span></button></div>
+        </section>
+        <div class="right-column">
+          <section class="card timeline-card"><div class="section-header"><div><div class="eyebrow muted">YOUR PATTERN</div><h2>Rotation timeline</h2></div><span class="outline-icon" data-icon="repeat"></span></div><div id="rotation-timeline" class="timeline" aria-label="Rotation blocks"></div><p id="timeline-summary"></p></section>
+          <section class="card upcoming"><div class="section-header"><div><div class="eyebrow muted">LOOKING AHEAD</div><h2>Up next</h2></div><span class="outline-icon" data-icon="calendar"></span></div><div id="upcoming-list"></div></section>
+          <section class="card snapshot"><div class="eyebrow muted">THE BIG PICTURE</div><h2 id="stats-title"></h2><div class="stats-bar"><span id="work-bar"></span></div><div class="stats-row"><span><i class="dot work-dot"></i> Offshore</span><strong id="work-days"></strong></div><div class="stats-row"><span><i class="dot home-dot"></i> Home</span><strong id="home-days"></strong></div><p>Based on your rotation and saved exceptions.</p></section>
+          <section class="help-card"><span class="help-icon" data-icon="shield"></span><div><strong>Your schedule stays yours.</strong><p>No account required. Your data stays in this tab.</p></div></section>
+        </div>
+      </div>
+      <section class="lower-grid" id="planner">
+        <div class="card"><div class="section-header"><div><div class="eyebrow muted">OPTIONAL &amp; PRIVATE</div><h2>Personal planner</h2><p>Events are a separate layer and never change your rotation.</p></div></div><form id="event-form" class="inline-form"><label>Event<input id="event-name" required maxlength="100" ></label><label>Date<input id="event-date" type="date" required></label><button class="button primary">Add event</button></form><label class="event-animation-setting"><input id="animate-events" type="checkbox" checked> <span>Animate personal event markers</span></label><div id="event-list" class="item-list"></div></div>
+        <div class="card"><div class="eyebrow muted">PLAN TOGETHER</div><h2>Partner overlay</h2><p>Compare a separate rotation without sharing it.</p><form id="partner-form" class="inline-form"><label>Pattern<input id="partner-pattern" placeholder="14-14" required></label><label>Unit<select id="partner-unit"><option value="days">Days</option><option value="weeks">Weeks</option></select></label><label>Work starts<input id="partner-anchor" type="date" required></label><button class="button secondary">Save partner</button></form><div id="partner-summary" class="subtext"></div><button id="remove-partner" class="text-button danger">Remove partner schedule</button></div>
+      </section>
+      <section id="settings" class="card settings-card"><div><div class="eyebrow muted">YOUR PREFERENCES</div><h2>Appearance &amp; privacy</h2><p>Choose your calendar colors. Export or remove your data at any time.</p></div><div class="color-settings" id="colors"></div><div class="background-settings"><label>Background image<input id="background-file" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPEG or WebP, up to 2 MB. Stays in this tab.</small></label><button type="button" class="button secondary" id="remove-background" hidden>Remove background</button></div><div class="data-actions"><button class="button secondary" id="export-data">Export my data</button><button class="button secondary" id="import-data">Import data</button><input id="import-file" type="file" accept=".json,application/json" hidden><button class="button secondary" id="export-ics">Export calendar (.ics)</button><button class="button secondary" id="remove-family">Remove family data</button><button class="button danger-button" id="delete-data">Delete my data</button></div></section>
+      <section id="export" class="card settings-card export-section" aria-labelledby="export-title">
+        <h2 id="export-title">Export and share</h2>
+        <p>Calendar exports start at the beginning of the displayed year and include work, travel and exceptions; home days are optional. Personal events are not included.</p>
+        <div class="export-fields">
+          <label>Years to export<select id="export-years"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label>PDF filename<input id="pdf-filename" maxlength="80" placeholder="Skiftkalender.pdf"></label>
+          <label class="include-home"><input id="include-home" type="checkbox" checked> <span>Include home days</span></label>
+        </div>
+        <div class="background-settings"><label>Company logo for PDF and print<input id="company-logo-file" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPEG or WebP, up to 2 MB. Stays in this tab.</small></label><button type="button" class="button secondary" id="remove-company-logo" hidden>Remove company logo</button></div>
+        <div class="data-actions">
+          <button type="button" class="button secondary" id="download-ics">Download ICS for iPhone / Outlook</button>
+          <button type="button" class="button secondary" id="google-calendar">Add to Google Calendar</button>
+          <button type="button" class="button secondary" id="generate-link">Generate share link</button>
+          <button type="button" class="button secondary" id="share-calendar">Share calendar</button>
+          <button type="button" class="button secondary" id="share-pdf" disabled>Share PDF</button>
+        </div>
+        <div id="share-link-area" hidden>
+          <p>Anyone with this link can see your rotation and custom labels. Personal events, notes and partner data are excluded.</p>
+          <label>Share link<input id="share-link" type="url" readonly></label>
+          <button type="button" class="button secondary" id="share-link-button">Share schedule</button>
+          <button type="button" class="button secondary" id="copy-link">Copy link</button>
+        </div>
+        <p id="export-status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card settings-card seo-section" aria-labelledby="about-calendar-title" data-localized-content>
+        <h2 id="about-calendar-title">O que é um calendário de turnos?</h2>
+        <p>Um calendário de turnos mostra os períodos de trabalho e de descanso numa rotação repetida. Ajuda a planear o horário de trabalho e a escala de turnos.</p>
+        <p>É útil para trabalhadores offshore, do petróleo e gás, da indústria e para quem trabalha por turnos em terra. Planeie rotações 14/28, 14/21, 2/4 ou personalizadas.</p>
+        <h2>Perguntas frequentes</h2>
+        <h3>Como criar um calendário offshore 14/28?</h3>
+        <p>Escolha dias, selecione 14-28 e indique o primeiro dia de trabalho. Para 2/4, escolha semanas.</p>
+        <h3>Posso descarregar e imprimir o calendário?</h3>
+        <p>Sim. Descarregue o PDF ou use o botão de impressão separado.</p>
+        <h3>Posso usar o calendário no iPhone?</h3>
+        <p>Sim. Descarregue o ficheiro ICS e importe-o no Apple Calendar; também é compatível com Outlook.</p>
+        <h3>Posso adicionar a rotação ao Google Calendar?</h3>
+        <p>Importe o ficheiro ICS no Google Calendar na web. A exportação direta exige que o responsável configure o início de sessão Google e não está configurada aqui.</p>
+        <h3>Funciona sem ligação à internet?</h3>
+        <p>Depois da primeira visita online, o calendário e a aplicação instalada funcionam sem internet. A exportação para Google precisa de ligação.</p>
+        <h3>O que posso personalizar?</h3>
+        <p>Escolha a data de início, turnos diurnos ou noturnos e períodos de trabalho e descanso. A exportação ICS abrange até cinco anos.</p>
+        <nav aria-label="Languages"><a href=".././" hreflang="nb">Norsk</a> · <a href="../en/" hreflang="en">English</a> · <a href="../lt/" hreflang="lt">Lietuvių</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt/" hreflang="pt">Português</a></nav>
+      </section>
+      <footer>SHIFT CALENDAR <span>·</span> <a href="../LICENSE">GPL-3.0</a></footer>
+    </div>
+  </main>
+  <dialog id="setup-dialog"><form id="setup-form"><div class="dialog-head"><div><div class="eyebrow muted">ROTATION SETUP</div><h2>Your schedule, your way.</h2><p>Start with one known work date. Review each block before saving.</p></div><button type="button" class="close" data-close="setup-dialog" aria-label="Close">&times;</button></div><div class="form-grid"><label>Rotation unit<select id="unit"><option value="weeks">Weeks</option><option value="days">Days</option></select></label><label>Common rotation<select id="preset"></select></label><label class="wide">Pattern<input id="pattern" required placeholder="2-4"><small>Use hyphens, spaces, commas or slashes. Up to 100 blocks.</small></label><label>First block starts<input type="date" id="anchor" required></label><label>Shift<select id="shift"><option value="day">Day shift</option><option value="night">Night shift</option><option value="day-night">Day → Night (weekly)</option><option value="night-day">Night → Day (weekly)</option><option value="split">Split shift</option><option value="mixed">Mixed shift</option></select></label><label>Work location<select id="work-location"><option value="offshore">Offshore / at sea</option><option value="onshore">Onshore / office</option><option value="custom">Custom</option></select></label><label id="work-label-field" hidden>Custom work label<input id="work-label" maxlength="60" ></label><label>Crew name <span class="optional">optional</span><input id="crew" maxlength="60" ></label><label>Travel on changeover<select id="transport"><option value="none">Not specified</option><option value="helicopter">Helicopter</option><option value="plane">Airplane</option><option value="car">Car</option><option value="vessel">Vessel</option><option value="bus">Bus</option><option value="train">Train</option></select></label><label class="wide">Travel notes <span class="optional">optional</span><input id="travel-notes" maxlength="200" placeholder="Route, check-in time or flight number"></label></div><div class="builder-head"><div><strong>Rotation blocks</strong><small>The first block starts on your anchor date. The sequence repeats exactly as shown.</small></div><button type="button" id="sync-pattern" class="text-button">Update blocks</button></div><div id="block-list"></div><p class="form-error" id="setup-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" data-close="setup-dialog">Cancel</button><button class="button primary">Save rotation</button></div></form></dialog>
+  <dialog id="day-dialog"><form id="day-form"><div class="dialog-head"><div><div class="eyebrow muted">DAY DETAILS</div><h2 id="day-title"></h2><p id="day-description"></p></div><button type="button" class="close" data-close="day-dialog" aria-label="Close">&times;</button></div><div id="day-details" class="day-details"></div><label>Exception for this day only<select id="override"><option value="">Use base rotation</option><option value="work">Work / offshore</option><option value="home">Home</option><option value="day">Day shift</option><option value="night">Night shift</option><option value="training">Training</option><option value="leave">Leave</option><option value="sick">Sick</option><option value="standby">Standby</option><option value="on-call">On call</option><option value="travel-out">Travel out</option><option value="travel-home">Travel home</option></select></label><label>Note <span class="optional">optional</span><input id="override-note" maxlength="200"></label><p class="subtext">This only changes the selected date, not the underlying rotation.</p><div class="dialog-actions"><button type="button" class="button secondary" data-close="day-dialog">Cancel</button><button class="button primary">Save day</button></div></form></dialog>
+  <dialog id="google-dialog"><form method="dialog"><div class="dialog-head"><div><h2>Connect to Google</h2><p>Google will receive the exported work and travel schedule. This is a one-time export, not live sync.</p></div><button class="close" aria-label="Close">&times;</button></div><div class="dialog-actions"><button class="button secondary">Cancel</button><button type="button" class="button primary" id="google-connect">Connect to Google</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

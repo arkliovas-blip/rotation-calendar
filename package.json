@@ -5,7 +5,8 @@
   "license": "GPL-3.0-only",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test engine.test.js calendar-export.test.js i18n.test.js server.test.js sw.test.js"
+    "build:pages": "node build-pages.js",
+    "test": "node --test engine.test.js calendar-export.test.js i18n.test.js server.test.js sw.test.js seo.test.js"
   },
   "dependencies": {
     "html2canvas": "1.4.1",

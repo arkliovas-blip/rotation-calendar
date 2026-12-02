@@ -12,6 +12,12 @@ test('serves the application and license but rejects uploads and server files', 
   const index = await fetch(origin + '/');
   assert.equal(index.status, 200);
   assert.match(await index.text(), /Skiftkalender/);
+  for (const language of ['en', 'lt', 'es', 'pt']) {
+    const page = await fetch(origin + '/' + language + '/');
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), new RegExp(`<html lang="${language}">`));
+    assert.equal((await fetch(origin + '/' + language + '/index.html')).status, 200);
+  }
   for (const path of ['/pdf.css', '/calendar-export.js', '/google-config.js', '/manifest.webmanifest', '/sw.js', '/icons/icon-192.png', '/icons/icon-512.png', '/sitemap.xml', '/vendor/html2canvas.min.js', '/vendor/jspdf.umd.min.js']) {
     assert.equal((await fetch(origin + path)).status, 200);
   }

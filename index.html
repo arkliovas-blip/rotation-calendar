@@ -4,18 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091522">
-  <meta name="description" content="Lag en gratis skiftkalender og turnusplan for offshore, industri og andre arbeidsrotasjoner. Last ned PDF og kalenderfil.">
+  <meta name="description" content="Lag en gratis skiftkalender for offshore og turnus. Planlegg 14/28, 14/21 eller 2/4, og last ned PDF eller ICS.">
   <meta name="google-site-verification" content="dtN7g3w8SltUVA3ivmiOKbQXggS4ga1LxKbnj28M6HQ">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Skiftkalender og turnuskalender | Rotasjonsplan</title>
   <link rel="canonical" href="https://arkliovas-blip.github.io/rotation-calendar/">
-  <meta property="og:title" content="Skiftkalender og turnuskalender">
-  <meta property="og:description" content="Planlegg arbeidsrotasjon og turnus, og last ned kalenderen som PDF eller kalenderfil.">
+  <link rel="alternate" hreflang="nb" href="https://arkliovas-blip.github.io/rotation-calendar/">
+  <link rel="alternate" hreflang="en" href="https://arkliovas-blip.github.io/rotation-calendar/en/">
+  <link rel="alternate" hreflang="lt" href="https://arkliovas-blip.github.io/rotation-calendar/lt/">
+  <link rel="alternate" hreflang="es" href="https://arkliovas-blip.github.io/rotation-calendar/es/">
+  <link rel="alternate" hreflang="pt" href="https://arkliovas-blip.github.io/rotation-calendar/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://arkliovas-blip.github.io/rotation-calendar/">
+  <meta property="og:title" content="Skiftkalender og turnuskalender | Rotasjonsplan">
+  <meta property="og:description" content="Lag en gratis skiftkalender for offshore og turnus. Planlegg 14/28, 14/21 eller 2/4, og last ned PDF eller ICS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://arkliovas-blip.github.io/rotation-calendar/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Skiftkalender og turnuskalender">
-  <meta name="twitter:description" content="Planlegg arbeidsrotasjon og turnus, og last ned kalenderen som PDF eller kalenderfil.">
+  <meta name="twitter:title" content="Skiftkalender og turnuskalender | Rotasjonsplan">
+  <meta name="twitter:description" content="Lag en gratis skiftkalender for offshore og turnus. Planlegg 14/28, 14/21 eller 2/4, og last ned PDF eller ICS.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="borelytics-mark.svg">
@@ -27,7 +33,7 @@
   <link rel="stylesheet" href="pdf.css">
   <style id="print-page-size">@page { size: A4 landscape; margin: 8mm; }</style>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Skiftkalender","description":"Gratis skiftkalender og turnusplan for arbeidsrotasjoner.","applicationCategory":"ProductivityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Skiftkalender og turnuskalender | Rotasjonsplan","description":"Lag en gratis skiftkalender for offshore og turnus. Planlegg 14/28, 14/21 eller 2/4, og last ned PDF eller ICS.","applicationCategory":"ProductivityApplication","operatingSystem":"Web","url":"https://arkliovas-blip.github.io/rotation-calendar/","inLanguage":"nb","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
   </script>
   <script defer src="engine.js"></script>
   <script defer src="i18n.js"></script>
@@ -109,10 +115,24 @@
         </div>
         <p id="export-status" role="status" aria-live="polite"></p>
       </section>
-      <section class="card settings-card seo-section" aria-labelledby="about-calendar-title">
-        <h2 id="about-calendar-title" data-i18n-key="What is a shift calendar?">Hva er en skiftkalender?</h2>
-        <p data-i18n-key="A shift calendar shows work and time off in a repeating schedule. Use this rotation calendar to plan your shifts and see your work schedule and rota in one place.">En skiftkalender viser arbeid og friperioder i en gjentakende arbeidsrotasjon. Bruk denne rotasjonskalenderen og turnuskalenderen til å planlegge skift, arbeidsplan og turnusplan på ett sted.</p>
-        <p data-i18n-key="The tool is for offshore, oil and gas and industrial workers, and anyone working shifts or rotations. Create an offshore calendar or an onshore schedule and export it as a PDF or calendar file.">Verktøyet passer for offshorearbeidere, ansatte innen olje og gass, industriarbeidere og alle som jobber turnus eller rotasjon. Lag en offshore kalender, en offshore rotation calendar eller en arbeidsplan på land, og last ned som PDF eller kalenderfil.</p>
+      <section class="card settings-card seo-section" aria-labelledby="about-calendar-title" data-localized-content>
+        <h2 id="about-calendar-title">Hva er en skiftkalender?</h2>
+        <p>En skiftkalender viser arbeidsperioder og friperioder i en gjentakende arbeidsrotasjon. Bruk denne rotasjonskalenderen som skiftplan, arbeidsplan eller turnuskalender.</p>
+        <p>Verktøyet passer for offshorearbeidere, ansatte innen olje og gass, industriarbeidere og andre som jobber turnus. Planlegg en offshore kalender eller arbeid på land, med 14/28, 14/21, 2/4 eller egendefinert rotasjonsplan.</p>
+        <h2>Ofte stilte spørsmål</h2>
+        <h3>Hvordan lager jeg en 14/28 skiftkalender?</h3>
+        <p>Velg dager, 14-28 og datoen arbeidsperioden begynner. For 2/4 velger du uker.</p>
+        <h3>Kan jeg laste ned og skrive ut kalenderen?</h3>
+        <p>Ja. Last ned kalenderen som PDF eller bruk den separate utskriftsknappen.</p>
+        <h3>Kan jeg bruke skiftkalenderen på iPhone?</h3>
+        <p>Ja. Last ned ICS-filen og importer den i Apple Kalender; den kan også importeres i Outlook.</p>
+        <h3>Kan jeg legge rotasjonen i Google Calendar?</h3>
+        <p>Importer ICS-filen i Google Calendar på nettet. Direkte eksport krever at eieren konfigurerer Google-pålogging og er ikke konfigurert her.</p>
+        <h3>Kan jeg bruke kalenderen uten nett?</h3>
+        <p>Etter første nettbesøk kan den installerte appen og kalenderen brukes uten nett. Google-eksport krever nett.</p>
+        <h3>Hva kan jeg tilpasse?</h3>
+        <p>Velg startdato, dag- eller nattskift og egendefinerte arbeids- og friperioder. ICS-eksporten kan dekke opptil fem år.</p>
+        <nav aria-label="Languages"><a href="./" hreflang="nb">Norsk</a> · <a href="en/" hreflang="en">English</a> · <a href="lt/" hreflang="lt">Lietuvių</a> · <a href="es/" hreflang="es">Español</a> · <a href="pt/" hreflang="pt">Português</a></nav>
       </section>
       <footer>SHIFT CALENDAR <span>·</span> <a href="LICENSE">GPL-3.0</a></footer>
     </div>

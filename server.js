@@ -32,6 +32,10 @@ const files = {
   '/i18n.js': ['i18n.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8']
 };
+for (const language of ['en', 'lt', 'es', 'pt']) {
+  files['/' + language + '/'] = [language + '/index.html', 'text/html; charset=utf-8'];
+  files['/' + language + '/index.html'] = files['/' + language + '/'];
+}
 
 function createServer() {
   return http.createServer(async (req, res) => {

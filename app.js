@@ -5,14 +5,16 @@
   const PREFERENCES_KEY = 'borelytics.open-calendar.preferences.v1';
   const $ = id => document.getElementById(id);
   const palettes = ['classic', 'ocean', 'forest', 'sunset', 'violet'];
-  let language = 'nb', theme = 'dark', palette = 'classic', backgroundImage = '', companyLogo = '', animateEvents = true;
+  const appRoot = new URL('./', document.currentScript.src);
+  const TRANSFER_KEY = 'borelytics.open-calendar.language-transfer.v1';
+  let language = document.documentElement.lang, theme = 'dark', palette = 'classic', backgroundImage = '', companyLogo = '', animateEvents = true;
   const t = (key, values) => SkiftkalenderI18n.translate(language, key, values);
   const staticText = [];
   const staticAttributes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (node.nodeValue.trim()) staticText.push([node, node.nodeValue]);
+    if (node.nodeValue.trim() && !node.parentElement.closest('[data-localized-content]')) staticText.push([node, node.nodeValue]);
   }
   document.querySelectorAll('[aria-label], [placeholder], [alt]').forEach(element => {
     ['aria-label', 'placeholder', 'alt'].forEach(attribute => {
@@ -21,8 +23,6 @@
   });
   function translateStatic() {
     document.documentElement.lang = language;
-    document.title = t('Shift Calendar & Rota Calendar | Rotation Schedule');
-    document.querySelector('meta[name="description"]').content = t('Create a free shift calendar and rota for offshore, industry and other work rotations. Download a PDF and calendar file.');
     staticText.forEach(([node, original]) => {
       const key = node.parentElement.getAttribute('data-i18n-key');
       node.nodeValue = key ? t(key) : original.replace(original.trim(), t(original.trim()));
@@ -61,7 +61,6 @@
       const preferences = JSON.parse(raw);
       if (!preferences || !['en', 'nb', 'lt', 'es', 'pt'].includes(preferences.language) || !['dark', 'light'].includes(preferences.theme) || (preferences.animateEvents !== undefined && typeof preferences.animateEvents !== 'boolean') || (preferences.palette !== undefined && !palettes.includes(preferences.palette)) || (preferences.backgroundImage !== undefined && (typeof preferences.backgroundImage !== 'string' || (preferences.backgroundImage !== '' && !/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(preferences.backgroundImage)) || preferences.backgroundImage.length > 2800000))) throw new Error('Invalid preferences.');
       if (preferences.companyLogo !== undefined && (typeof preferences.companyLogo !== 'string' || (preferences.companyLogo !== '' && !/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(preferences.companyLogo)) || preferences.companyLogo.length > 2800000)) throw new Error('Invalid company logo.');
-      language = preferences.language;
       theme = preferences.theme;
       palette = preferences.palette || 'classic';
       backgroundImage = preferences.backgroundImage || '';
@@ -134,7 +133,27 @@
     return value;
   }
   const sharedSchedule = new URLSearchParams(location.search).get('schedule');
-  if (sharedSchedule) {
+  let transferred = false;
+  try {
+    const raw = sessionStorage.getItem(TRANSFER_KEY);
+    if (raw) {
+      sessionStorage.removeItem(TRANSFER_KEY);
+      const transfer = JSON.parse(raw);
+      if (transfer.search === location.search) {
+        state = validateData(transfer.state);
+        if (!['month', 'two-months', 'six-months', 'year'].includes(transfer.view) || typeof transfer.demo !== 'boolean') throw new Error('Invalid language transfer.');
+        viewed = new Date(E.parseDate(transfer.viewed) * E.DAY);
+        view = transfer.view;
+        demo = transfer.demo;
+        transferred = true;
+      }
+    }
+  } catch (error) {
+    console.error('Unable to transfer calendar between languages:', error);
+    $('storage-warning').hidden = false;
+    $('storage-warning').textContent = t('Saved data could not be read. Changes cannot be saved until browser storage is available. Export any unsaved data before leaving.');
+  }
+  if (sharedSchedule && !transferred) {
     try {
       if (sharedSchedule.length > 16000) throw new Error('Shared schedule is too large.');
       const shared = JSON.parse(sharedSchedule);
@@ -329,7 +348,24 @@
   function download(name, text, type) { const link = document.createElement('a'); const url = URL.createObjectURL(new Blob([text], { type })); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
   function eventId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   document.querySelectorAll('[data-icon]').forEach(element => { element.innerHTML = icon(element.dataset.icon); });
-  $('language').addEventListener('change', event => { language = event.target.value; applyPreferences(); savePreferences(); render(); });
+  $('language').addEventListener('change', event => {
+    const nextLanguage = event.target.value;
+    if (!['nb', 'en', 'lt', 'es', 'pt'].includes(nextLanguage)) return;
+    try {
+      sessionStorage.setItem(TRANSFER_KEY, JSON.stringify({ state, demo, view, viewed: E.iso(Math.floor(viewed.getTime() / E.DAY)), search: location.search }));
+    } catch (error) {
+      console.error('Unable to transfer calendar between languages:', error);
+      $('language').value = language;
+      notify(t('Could not save your calendar. Export your data before leaving.'));
+      return;
+    }
+    language = nextLanguage;
+    savePreferences();
+    const target = new URL(nextLanguage === 'nb' ? (location.protocol === 'file:' ? 'index.html' : './') : nextLanguage + (location.protocol === 'file:' ? '/index.html' : '/'), appRoot);
+    target.search = location.search;
+    target.hash = location.hash;
+    location.assign(target.href);
+  });
   $('theme').addEventListener('change', event => { theme = event.target.value; applyPreferences(); savePreferences(); });
   $('palette').addEventListener('change', event => { palette = event.target.value; applyPreferences(); savePreferences(); });
   $('animate-events').addEventListener('change', event => { animateEvents = event.target.checked; applyPreferences(); savePreferences(); });

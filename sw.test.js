@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 
-test('offline navigation uses the cached shell without storing shared query data', async () => {
+test('offline navigation uses the correct cached language without storing shared query data', async () => {
   const handlers = {};
   const matched = [];
   const context = {
@@ -17,13 +17,15 @@ test('offline navigation uses the cached shell without storing shared query data
     fetch: async () => { throw new Error('offline'); }
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('./sw.js'), 'utf8'), context);
-  let response;
-  handlers.fetch({
-    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/rotation-calendar/?schedule=private' },
-    respondWith(value) { response = value; }
-  });
-  assert.equal(await (await response).text(), 'offline');
-  assert.deepEqual(matched, ['https://example.test/rotation-calendar/']);
+  for (const language of ['', 'en/', 'lt/', 'es/', 'pt/', 'en/index.html']) {
+    let response;
+    handlers.fetch({
+      request: { method: 'GET', mode: 'navigate', url: 'https://example.test/rotation-calendar/' + language + '?schedule=private' },
+      respondWith(value) { response = value; }
+    });
+    assert.equal(await (await response).text(), 'offline');
+  }
+  assert.deepEqual(matched, ['', 'en/', 'lt/', 'es/', 'pt/', 'en/'].map(path => 'https://example.test/rotation-calendar/' + path));
   let intercepted = false;
   handlers.fetch({
     request: { method: 'GET', mode: 'cors', url: 'https://www.googleapis.com/calendar/v3/events' },

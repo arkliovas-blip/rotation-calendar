@@ -45,6 +45,13 @@ workers require HTTPS or localhost and do not work from a `file:` URL.
 Run `npm install` to install the pinned dependencies when needed,
 then `npm test` for the engine, exports, translations and server tests.
 The application itself uses the checked-in browser bundles in `vendor/`.
+The Norwegian root `index.html` is the shared application template.
+After changing it, `i18n.js` or `build-pages.js`, run `npm run build:pages`
+and commit the generated `en/`, `lt/`, `es/`, `pt/` pages and sitemap. Each
+page has static localized search content and shares the same application
+scripts and styles. The URL determines the language; switching languages
+keeps the query string and this tab's current calendar. Offline use of all
+language pages requires the first successful online service-worker installation.
 Calendar data and preferences are stored in the current browser tab. Use JSON
 export to keep a backup before closing it. No calendar data is sent to the
 application server; Google receives selected schedule events only if the user
@@ -54,10 +61,10 @@ explicitly authorizes Google Calendar export.
 
 1. Create a public repository named `rotation-calendar`, upload the files,
    including `vendor/` and `icons/`, and enable Pages from the default branch.
-2. The currently planned URL is
+2. The production URL is
    `https://arkliovas-blip.github.io/rotation-calendar/`. If the real address
-   differs, update the canonical and Open Graph URLs in `index.html` and the
-   absolute URLs in `sitemap.xml` and `robots.txt` before publication.
+   differs, update the base URL in `build-pages.js`, regenerate the pages and
+   sitemap, and update `robots.txt` before publication.
 3. Submit the public sitemap URL in Google Search Console. Indexing and search
    rankings are not guaranteed. For a project site, GitHub Pages serves this
    repository's `robots.txt` under `/rotation-calendar/`; crawlers look for

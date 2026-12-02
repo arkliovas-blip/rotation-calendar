@@ -1,8 +1,8 @@
 'use strict';
 
-const CACHE = 'shift-calendar-static-v3';
+const CACHE = 'shift-calendar-static-v4';
 const assets = [
-  './', './index.html', './styles.css', './theme.css', './preferences.css',
+  './', './index.html', './en/', './lt/', './es/', './pt/', './styles.css', './theme.css', './preferences.css',
   './palettes.css', './print.css', './pdf.css', './borelytics-mark.svg',
   './icons/icon-192.png', './icons/icon-512.png', './manifest.webmanifest',
   './engine.js', './i18n.js', './app.js', './pwa.js', './calendar-export.js',
@@ -27,7 +27,10 @@ self.addEventListener('fetch', event => {
   if (!navigation && !urls.has(url.href)) return;
   event.respondWith(fetch(event.request).catch(async () => {
     const cache = await caches.open(CACHE);
-    const response = await cache.match(navigation ? new URL('./', self.registration.scope).href : url.href);
+    const relative = url.href.slice(self.registration.scope.length);
+    const page = /^(en|lt|es|pt)(\/|\/index\.html)?$/.exec(relative);
+    const shell = page ? page[1] + '/' : './';
+    const response = await cache.match(navigation ? new URL(shell, self.registration.scope).href : url.href);
     return response || Response.error();
   }));
 });
