@@ -180,8 +180,8 @@ function render(template, language) {
   }
   const structured = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Borelytics Rotation Calendar', description: page.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: url(language), inLanguage: language, image: base + 'icons/icon-512.png', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' } };
   html = replaceRequired(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n  ${JSON.stringify(structured).replace(/</g, '\\u003c')}\n  </script>`);
-  html = html.replace(/(<(?:h1|p) data-i18n-key="([^"]+)">)[^<]*(<\/(?:h1|p)>)/g,
-    (_, start, key, end) => start + escape(globalThis.SkiftkalenderI18n.translate(language, key)) + end);
+  html = html.replace(/(<(h1|p|button|span|a|option)\b[^>]*\bdata-i18n-key="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g,
+    (_, start, tag, key, end) => start + escape(globalThis.SkiftkalenderI18n.translate(language, key.replace(/&amp;/g, '&'))) + end);
   if (!html.includes('<option value="da">')) html = replaceRequired(html, /<option value="pt">Português<\/option>/, '<option value="pt">Português</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="sv">Svenska</option>');
   html = html.replace(/(<option value="(?:en|nb|lt|es|pt|da|nl|sv)") selected/g, '$1');
   html = html.replace(`<option value="${language}">`, `<option value="${language}" selected>`);

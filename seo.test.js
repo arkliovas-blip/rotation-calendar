@@ -30,6 +30,10 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.ok(html.includes(headings[language]));
     assert.ok(html.includes(`<h1 data-i18n-key="${introKey}">${escape(globalThis.SkiftkalenderI18n.translate(language, introKey))}</h1>`));
     assert.ok(html.includes(escape(globalThis.SkiftkalenderI18n.translate(language, descriptionKey))));
+    for (const key of ['Today', 'Help', 'More options', 'Create my rotation', 'View calendar', 'Landscape', 'Edit rotation']) {
+      const localized = escape(globalThis.SkiftkalenderI18n.translate(language, key));
+      assert.ok(html.includes(`data-i18n-key="${key}">${localized}<`), `${language}: ${key}`);
+    }
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
     assert.match(title, / \| Borelytics$/);
     titles.add(title);

@@ -81,6 +81,8 @@
 .export-section .data-actions + p { margin-bottom: 8px; }
 #top-extra-actions { display: contents; }
 .top-actions .top-more { display: none; }
+.button [data-icon] { display: inline-flex; width: 14px; height: 14px; flex: none; }
+.top-caption span[data-i18n-key] { color: inherit; margin: 0; }
 .work-dot { background: var(--work-color, #7c2937); }
 .home-dot { background: var(--home-color, #0f6247); }
 #empty-import { margin-left: 0; }
