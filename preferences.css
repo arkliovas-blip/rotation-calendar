@@ -47,25 +47,20 @@
 .help-content p { color: var(--ink); font-size: 14px; line-height: 1.65; }
 .help-content p + p { margin-top: 9px; }
 .clock-panel {
-  position: fixed;
-  z-index: 20;
-  left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  width: min(390px, calc(100% - 24px));
-  transform: translateX(-50%);
-  padding: 18px 20px;
-  border: 1px solid rgba(140, 202, 234, .65);
-  border-radius: 12px;
-  color: #f4f9fd;
-  background: rgba(8, 24, 39, .9);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
-  backdrop-filter: blur(12px);
+  position: relative;
+  max-width: 1690px;
+  margin: 0 auto;
+  padding: 18px 90px 12px 40px;
+  color: var(--ink);
+  background: transparent;
 }
 .clock-panel h2 { margin: 0 38px 8px 0; font-size: 15px; }
-.clock-panel p { color: #e3eff7; font-size: 13px; }
+.clock-panel p { color: var(--ink); font-size: 13px; }
 .clock-panel time { display: block; margin: 3px 0 6px; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .clock-panel #clock-change { margin-top: 8px; }
-.clock-close { position: absolute; top: 12px; right: 12px; }
+.clock-close { position: absolute; top: 12px; right: 40px; width: 44px; height: 44px; color: var(--ink); background: transparent; }
+@media (max-width: 1300px) { .clock-panel { padding-left: 30px; } .clock-close { right: 30px; } }
+@media (max-width: 650px) { .clock-panel { padding-left: 14px; padding-right: 64px; } .clock-close { right: 14px; } }
 @media print { .clock-panel { display: none !important; } }
 #share-link-area { margin-top: 16px; }
 #share-link-area input { max-width: 680px; }
