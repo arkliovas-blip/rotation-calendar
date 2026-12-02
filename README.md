@@ -17,6 +17,8 @@ Spanish, European Portuguese, Danish, Dutch and Swedish are also available.
 - Share a schedule link, PDF or ICS file. Links contain the rotation, colors,
   work-day exceptions and visible period, but exclude personal events, notes,
   crew and partner data. Custom labels are included and may be sensitive.
+  Download the PDF before sharing it. If the browser cannot share files
+  natively, the share button downloads the file for manual attachment instead.
 - Optional one-time export to Google Calendar after Google OAuth is configured.
   This is not live synchronization: later edits are not pushed to Google.
 - Installable PWA with an offline cache after the first successful online visit.

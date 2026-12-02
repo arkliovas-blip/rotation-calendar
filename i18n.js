@@ -1,6 +1,8 @@
 (function (root) {
   'use strict';
   const rows = [
+    ['Download a PDF before sharing it. If file sharing is unavailable, the file will be downloaded to attach manually.', 'Last ned en PDF før du deler den. Hvis fildeling ikke er tilgjengelig, lastes filen ned slik at du kan legge den ved manuelt.', 'Prieš bendrindami atsisiųskite PDF. Jei failų bendrinti negalima, failas bus atsisiųstas, kad galėtumėte jį pridėti rankiniu būdu.'],
+    ['File downloaded. Attach it in your email or messaging app.', 'Filen er lastet ned. Legg den ved i e-posten eller meldingsappen.', 'Failas atsisiųstas. Pridėkite jį prie el. laiško arba žinutės.'],
     ['Export and share', 'Eksporter og del', 'Eksportuoti ir bendrinti'],
     ['Calendar exports start at the beginning of the displayed year and include work, travel and exceptions; home days are optional. Personal events are not included.', 'Kalendereksporten starter ved begynnelsen av året som vises og inkluderer arbeid, reise og avvik; fridager kan tas med. Personlige hendelser er ikke inkludert.', 'Kalendoriaus eksportas prasideda rodomų metų pradžioje ir apima darbą, keliones bei išimtis; poilsio dienas galima įtraukti. Asmeniniai įvykiai neįtraukiami.'],
     ['Years to export', 'Antall år', 'Eksportuojamų metų skaičius'],
@@ -188,6 +190,8 @@
     ['helicopter', 'helikopter', 'sraigtasparnis'], ['plane', 'fly', 'lėktuvas'], ['car', 'bil', 'automobilis'], ['vessel', 'fartøy', 'laivas'], ['bus', 'buss', 'autobusas'], ['train', 'tog', 'traukinys']
   ];
   const extraRows = [
+    ['Download a PDF before sharing it. If file sharing is unavailable, the file will be downloaded to attach manually.', 'Descarga un PDF antes de compartirlo. Si no se pueden compartir archivos, se descargará para adjuntarlo manualmente.', 'Descarregue um PDF antes de o partilhar. Se não for possível partilhar ficheiros, será descarregado para o anexar manualmente.'],
+    ['File downloaded. Attach it in your email or messaging app.', 'Archivo descargado. Adjútalo a tu correo o aplicación de mensajería.', 'Ficheiro descarregado. Anexe-o ao seu e-mail ou aplicação de mensagens.'],
     ['Export and share', 'Exportar y compartir', 'Exportar e partilhar'],
     ['Calendar exports start at the beginning of the displayed year and include work, travel and exceptions; home days are optional. Personal events are not included.', 'La exportación empieza al comienzo del año mostrado e incluye trabajo, viajes y excepciones; los días de descanso son opcionales. No incluye eventos personales.', 'A exportação começa no início do ano apresentado e inclui trabalho, viagens e exceções; os dias de descanso são opcionais. Não inclui eventos pessoais.'],
     ['Years to export', 'Años para exportar', 'Anos a exportar'],
@@ -374,6 +378,8 @@
     ['helicopter', 'helicóptero', 'helicóptero'], ['plane', 'avión', 'avião'], ['car', 'coche', 'carro'], ['vessel', 'barco', 'embarcação'], ['bus', 'autobús', 'autocarro'], ['train', 'tren', 'comboio']
   ];
   const northernRows = [
+    ['Download a PDF before sharing it. If file sharing is unavailable, the file will be downloaded to attach manually.', 'Hent en PDF, før du deler den. Hvis fildeling ikke er tilgængelig, hentes filen, så du kan vedhæfte den manuelt.', 'Download een PDF voordat je deze deelt. Als bestanden delen niet beschikbaar is, wordt het bestand gedownload om het zelf bij te voegen.', 'Ladda ner en PDF innan du delar den. Om fildelning inte är tillgänglig laddas filen ner så att du kan bifoga den manuellt.'],
+    ['File downloaded. Attach it in your email or messaging app.', 'Filen er hentet. Vedhæft den i din e-mail eller beskedapp.', 'Bestand gedownload. Voeg het toe aan je e-mail of berichtenapp.', 'Filen har laddats ner. Bifoga den i e-post eller en meddelandeapp.'],
     ['Shift Calendar & Rotation Schedule', 'Skiftkalender og rotationsplan', 'Ploegendienstkalender en rotatierooster', 'Skiftkalender och rotationsschema'],
     ['Shift Calendar & Rota Calendar | Rotation Schedule', 'Skiftkalender og vagtplan | Rotationsplan', 'Ploegendienstkalender en werkrooster | Rotatie', 'Skiftkalender och arbetsschema | Rotation'],
     ['Create a free shift calendar and rota for offshore, industry and other work rotations. Download a PDF and calendar file.', 'Lav en gratis skiftkalender til offshore, industri og andre rotationer. Hent PDF og kalenderfil.', 'Maak gratis een ploegendienstkalender voor offshore, industrie en andere rotaties. Download een PDF en kalenderbestand.', 'Skapa en gratis skiftkalender för offshore, industri och andra rotationer. Ladda ner PDF och kalenderfil.'],

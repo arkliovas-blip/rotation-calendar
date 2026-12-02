@@ -286,7 +286,6 @@
   function renderCalendar() {
     calendarRevision++;
     lastPdf = null;
-    $('share-pdf').disabled = true;
     $('share-link-area').hidden = true;
     $('share-link').value = '';
     const year = viewed.getUTCFullYear(), month = viewed.getUTCMonth();
@@ -445,7 +444,6 @@
   $('print-orientation').addEventListener('change', event => {
     calendarRevision++;
     lastPdf = null;
-    $('share-pdf').disabled = true;
     const portrait = event.target.value === 'portrait';
     document.documentElement.classList.toggle('print-portrait', portrait);
     $('print-page-size').textContent = '@page { size: A4 ' + (portrait ? 'portrait' : 'landscape') + '; margin: 8mm; }';
@@ -459,7 +457,6 @@
     let filename = rawName || 'Skiftkalender_' + viewed.getUTCFullYear();
     if (!/\.pdf$/i.test(filename)) filename += '.pdf';
     lastPdf = null;
-    $('share-pdf').disabled = true;
     button.disabled = true;
     const sheet = document.createElement('div');
     sheet.className = 'pdf-sheet' + (orientation === 'portrait' ? ' portrait' : '');
@@ -480,7 +477,6 @@
       pdf.save(filename);
       if (revision === calendarRevision) {
         lastPdf = new File([pdf.output('blob')], filename, { type: 'application/pdf' });
-        $('share-pdf').disabled = false;
       }
     } catch (error) {
       console.error('Unable to generate PDF:', error);
@@ -564,18 +560,24 @@
     }
   });
   async function shareFile(file) {
-    if (!navigator.share || !navigator.canShare || !navigator.canShare({ files: [file] })) {
-      exportStatus('Sharing is unavailable. Download the file instead.');
-      return;
+    try {
+      if (!await CalendarExport.shareFile(file, t('Shift calendar'), navigator)) {
+        download(file.name, file, file.type);
+        exportStatus('File downloaded. Attach it in your email or messaging app.');
+        notify(t('File downloaded. Attach it in your email or messaging app.'));
+      }
     }
-    try { await navigator.share({ files: [file], title: t('Shift calendar') }); }
     catch (error) {
       if (error.name !== 'AbortError') { console.error('Unable to share file:', error); exportStatus('Could not share the file.'); }
     }
   }
   $('share-calendar').addEventListener('click', () => shareFile(calendarFile(Number($('export-years').value), $('include-home').checked)));
   $('share-pdf').addEventListener('click', () => {
-    if (!lastPdf) { exportStatus('Generate a new PDF before sharing.'); return; }
+    if (!lastPdf) {
+      exportStatus('Generate a new PDF before sharing.');
+      notify(t('Generate a new PDF before sharing.'));
+      return;
+    }
     shareFile(lastPdf);
   });
   $('share-link-button').addEventListener('click', async () => {

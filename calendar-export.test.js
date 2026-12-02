@@ -43,3 +43,19 @@ test('share data excludes personal events, notes, crew and partner data', () => 
   assert.equal(result.rotation.crew, '');
   assert.equal(result.rotation.travelNotes, '');
 });
+
+test('file sharing uses native support or reports that a download is needed', async () => {
+  const file = { name: 'schedule.ics' };
+  assert.equal(await X.shareFile(file, 'Calendar', {}), false);
+  assert.equal(await X.shareFile(file, 'Calendar', { share() {}, canShare: () => false }), false);
+  let shared;
+  assert.equal(await X.shareFile(file, 'Calendar', {
+    canShare: data => data.files[0] === file,
+    share: async data => { shared = data; }
+  }), true);
+  assert.deepEqual(shared, { files: [file], title: 'Calendar' });
+  await assert.rejects(X.shareFile(file, 'Calendar', {
+    canShare: () => true,
+    share: async () => { throw new Error('share failed'); }
+  }), /share failed/);
+});

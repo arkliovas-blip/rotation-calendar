@@ -76,5 +76,11 @@
     return { version: 1, rotation, colors: { ...state.colors }, overrides, view, viewed };
   }
 
-  return { collect, identity, ics, shareData };
+  async function shareFile(file, title, shareApi) {
+    if (!shareApi.share || !shareApi.canShare || !shareApi.canShare({ files: [file] })) return false;
+    await shareApi.share({ files: [file], title });
+    return true;
+  }
+
+  return { collect, identity, ics, shareData, shareFile };
 });
