@@ -75,9 +75,7 @@ The primary workflow links rotation setup, calendar view and export. The
 optional personal planner, partner overlay and appearance/data settings remain
 available below export. PDF and Print remain separate actions.
 The offshore artwork is shown in the introductory section and cached for offline
-use; custom background settings continue to affect the rest of the page. The
-background image contains static English text, a date and decorative controls;
-the actual interface controls and date are rendered separately.
+use; custom background settings continue to affect the rest of the page.
 
 ## GitHub Pages deployment
 

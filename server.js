@@ -28,6 +28,7 @@ const files = {
   '/vendor/jspdf.LICENSE.txt': ['vendor/jspdf.LICENSE.txt', 'text/plain; charset=utf-8'],
   '/borelytics-mark.svg': ['borelytics-mark.svg', 'image/svg+xml'],
   '/offshore-background.png': ['offshore-background.png', 'image/png'],
+  '/offshore-clean.jpg': ['offshore-clean.jpg', 'image/jpeg'],
   '/offshore-grid.svg': ['offshore-grid.svg', 'image/svg+xml'],
   '/offshore-hero.jpg': ['offshore-hero.jpg', 'image/jpeg'],
   '/robots.txt': ['robots.txt', 'text/plain; charset=utf-8'],

@@ -78,22 +78,26 @@
 .seo-section p + p { margin-top: 10px; }
 .intro {
   min-height: 270px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
   padding: 28px 30px;
   border-radius: 12px;
   color: #f3f8fc;
   background-color: #041a29;
-  background-image: url("offshore-background.png");
-  background-position: center;
-  background-size: 100% 100%;
+  background-image: url("offshore-clean.jpg");
+  background-position: center bottom;
+  background-size: contain;
   background-repeat: no-repeat;
 }
+.intro::before { content: ""; grid-column: 1 / -1; grid-row: 1 / 3; padding-top: 65.7826%; pointer-events: none; }
 .intro h1 { color: #f3f8fc; }
 .intro p { color: #b7cfdd; }
 .intro .eyebrow { color: #55c5f7; }
 .intro .tiny-line { background: #38bdf8; }
 .intro-date span, .intro-date small { color: #b7cfdd; }
-.intro-date { text-shadow: 0 1px 5px #041a29; }
-.intro-content { max-width: 760px; }
+.intro-date { grid-column: 2; grid-row: 2; align-self: end; white-space: nowrap; text-shadow: 0 1px 5px #041a29; }
+.intro-content { grid-column: 1 / -1; grid-row: 1; max-width: 760px; min-width: 0; }
 .intro-content > p { font-size: 13px; }
 .intro-privacy { margin-top: 8px; color: var(--ink); }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
@@ -188,7 +192,8 @@
   .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
-  .intro { padding: 24px 20px; }
+  .intro { display: block; padding: 24px 20px calc(65.7826vw + 6px); }
+  .intro::before { display: none; }
   .topbar { height: auto; min-height: 58px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   .top-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .top-actions .secondary.action-button { display: inline-flex; min-height: 40px; padding: 0 9px; }
