@@ -444,14 +444,41 @@
   }
   $('previous').addEventListener('click', () => move(-1)); $('next').addEventListener('click', () => move(1));
   function goToday() { today = localDay(new Date()); viewed = new Date(today * E.DAY); render(); }
-  let clockInterval, clockTimeout;
+  let clockInterval, clockTimeout, clockDrag;
   const clockButton = $('today-button');
+  const clockPanel = $('clock-panel'), clockSlot = $('clock-slot'), clockHandle = $('clock-drag');
   clockButton.setAttribute('aria-controls', 'clock-panel');
   clockButton.setAttribute('aria-expanded', 'false');
+  function scheduleClockHide() {
+    clearTimeout(clockTimeout);
+    clockTimeout = setTimeout(hideClock, 8000);
+  }
+  function positionClock(left, top) {
+    const rect = clockPanel.getBoundingClientRect();
+    const maxLeft = Math.max(0, document.documentElement.clientWidth - rect.width);
+    const maxTop = Math.max(0, window.innerHeight - rect.height);
+    clockPanel.style.left = Math.max(0, Math.min(left, maxLeft)) + 'px';
+    clockPanel.style.top = Math.max(0, Math.min(top, maxTop)) + 'px';
+  }
+  function floatClock() {
+    if (clockPanel.classList.contains('is-floating')) return;
+    const rect = clockPanel.getBoundingClientRect();
+    clockSlot.style.minHeight = clockSlot.getBoundingClientRect().height + 'px';
+    clockPanel.style.width = rect.width + 'px';
+    clockPanel.classList.add('is-floating');
+    positionClock(rect.left, rect.top);
+  }
   function hideClock() {
     clearInterval(clockInterval); clearTimeout(clockTimeout);
-    if ($('clock-panel').contains(document.activeElement)) clockButton.focus();
-    $('clock-panel').hidden = true;
+    clockDrag = null;
+    if (clockPanel.contains(document.activeElement)) clockButton.focus();
+    clockPanel.hidden = true;
+    clockSlot.hidden = true;
+    clockPanel.classList.remove('is-floating');
+    clockPanel.style.removeProperty('left');
+    clockPanel.style.removeProperty('top');
+    clockPanel.style.removeProperty('width');
+    clockSlot.style.removeProperty('min-height');
     clockButton.setAttribute('aria-expanded', 'false');
     $('clock-announcement').textContent = '';
   }
@@ -482,14 +509,54 @@
     }
     hideClock();
     updateClock();
-    $('clock-panel').hidden = false;
+    clockSlot.hidden = false;
+    clockPanel.hidden = false;
     clockButton.setAttribute('aria-expanded', 'true');
     $('clock-announcement').textContent = t('Local date and time') + ': ' + dateFormat.format(now) + ', ' + LocalTime.formatClock(now, locales[language]) + '. ' + message;
     clockInterval = setInterval(updateClock, 1000);
-    clockTimeout = setTimeout(hideClock, 8000);
+    scheduleClockHide();
   }
   clockButton.addEventListener('click', () => { goToday(); showClock(); });
   $('clock-close').addEventListener('click', hideClock);
+  clockHandle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    clearTimeout(clockTimeout);
+    const rect = clockPanel.getBoundingClientRect();
+    clockDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false };
+    clockHandle.setPointerCapture(event.pointerId);
+  });
+  clockHandle.addEventListener('pointermove', event => {
+    if (!clockDrag || clockDrag.id !== event.pointerId) return;
+    const dx = event.clientX - clockDrag.x, dy = event.clientY - clockDrag.y;
+    if (!clockDrag.moved && Math.hypot(dx, dy) < 3) return;
+    if (!clockDrag.moved) { floatClock(); clockDrag.moved = true; }
+    positionClock(clockDrag.left + dx, clockDrag.top + dy);
+  });
+  function finishClockDrag(event) {
+    if (!clockDrag || clockDrag.id !== event.pointerId) return;
+    clockDrag = null;
+    scheduleClockHide();
+  }
+  clockHandle.addEventListener('pointerup', finishClockDrag);
+  clockHandle.addEventListener('pointercancel', finishClockDrag);
+  clockHandle.addEventListener('lostpointercapture', finishClockDrag);
+  clockHandle.addEventListener('keydown', event => {
+    const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const direction = directions[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    floatClock();
+    const rect = clockPanel.getBoundingClientRect();
+    const step = event.shiftKey ? 40 : 10;
+    positionClock(rect.left + direction[0] * step, rect.top + direction[1] * step);
+    scheduleClockHide();
+  });
+  window.addEventListener('resize', () => {
+    if (!clockPanel.hidden && clockPanel.classList.contains('is-floating')) {
+      const rect = clockPanel.getBoundingClientRect();
+      positionClock(rect.left, rect.top);
+    }
+  });
   $('calendar-today').addEventListener('click', goToday);
   $('save-calendar').addEventListener('click', () => {
     if (demo) { openSetup(); return; }

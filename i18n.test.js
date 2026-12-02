@@ -102,6 +102,7 @@ test('clock and time-change messages are translated with their values in every l
   const { translate } = globalThis.SkiftkalenderI18n;
   const keys = [
     'Local date and time',
+    'Move clock with pointer or arrow keys',
     'Device time zone',
     'Time zone: {zone}',
     'Next clock change (local time after change): {date} · {from} → {to}',

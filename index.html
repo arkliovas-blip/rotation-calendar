@@ -35,7 +35,7 @@
   <link rel="icon" type="image/svg+xml" href="borelytics-mark.svg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css" id="dark-theme">
-  <link rel="stylesheet" href="preferences.css?v=14">
+  <link rel="stylesheet" href="preferences.css?v=15">
   <link rel="stylesheet" href="palettes.css">
   <link rel="stylesheet" href="print.css">
   <link rel="stylesheet" href="pdf.css">
@@ -45,12 +45,12 @@
   </script>
   <script defer src="engine.js"></script>
   <script defer src="local-time.js?v=11"></script>
-  <script defer src="i18n.js?v=12"></script>
+  <script defer src="i18n.js?v=15"></script>
   <script defer src="calendar-export.js"></script>
   <script defer src="google-config.js"></script>
   <script defer src="vendor/html2canvas.min.js"></script>
   <script defer src="vendor/jspdf.umd.min.js"></script>
-  <script defer src="app.js?v=12"></script>
+  <script defer src="app.js?v=15"></script>
   <script defer src="pwa.js"></script>
 </head>
 <body>
@@ -88,14 +88,19 @@
         </div>
       </div>
     </header>
-    <section class="clock-panel" id="clock-panel" aria-labelledby="clock-title" hidden>
-      <button type="button" class="close clock-close" id="clock-close" aria-label="Close">&times;</button>
-      <h2 id="clock-title">Local date and time</h2>
-      <p id="clock-date"></p>
-      <time id="clock-time"></time>
-      <p id="clock-zone"></p>
-      <p id="clock-change"></p>
-    </section>
+    <div class="clock-slot" id="clock-slot" hidden>
+      <section class="clock-panel" id="clock-panel" aria-labelledby="clock-title" hidden>
+        <div class="clock-controls">
+          <button type="button" class="clock-drag" id="clock-drag" aria-label="Move clock with pointer or arrow keys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
+          <button type="button" class="close clock-close" id="clock-close" aria-label="Close">&times;</button>
+        </div>
+        <h2 id="clock-title">Local date and time</h2>
+        <p id="clock-date"></p>
+        <time id="clock-time"></time>
+        <p id="clock-zone"></p>
+        <p id="clock-change"></p>
+      </section>
+    </div>
     <div class="page">
       <div id="storage-warning" class="notice error" hidden></div>
       <section class="intro"><div class="intro-content"><div class="eyebrow"><span class="tiny-line"></span> BORELYTICS</div><h1 data-i18n-key="Free offshore shift and rotation calendar">Gratis skiftkalender og rotasjonsplan for offshore</h1><p data-i18n-key="Create an offshore schedule with 14/28, 14/21, 2/4 or a custom rotation. Download a PDF or import an ICS file into Apple Calendar on iPhone, Google Calendar or Outlook.">Lag en offshoreplan med 14/28, 14/21, 2/4 eller en egen rotasjon. Last ned PDF eller importer en ICS-fil i Apple Kalender på iPhone, Google Kalender eller Outlook.</p><p class="intro-privacy" data-i18n-key="No account required. Data stays in this tab; use offline after the first successful online visit.">Ingen konto kreves. Dataene blir i denne fanen; bruk kalenderen uten nett etter første vellykkede nettbesøk.</p><div class="intro-actions"><button type="button" class="button primary" id="hero-setup" data-i18n-key="Create my rotation">Opprett min rotasjon</button><a href="#calendar" data-i18n-key="View calendar">Se kalender</a><a href="#export" data-i18n-key="Export and share">Eksporter og del</a></div></div><div class="intro-date"><span>TODAY</span><strong id="today-date"></strong><small id="today-weekday"></small></div></section>
@@ -197,6 +202,7 @@
       <h3>Navigation</h3>
       <p>The overview shows your current status, next changes, timeline and statistics. Use Month, 2 Months, 6 Months or Year and the arrows to browse; Today returns to the current period. The sidebar links to each section on larger screens; on a phone, scroll through the page.</p>
       <p>Press Today to see the local date and time and the next clock change for eight seconds. The time zone comes from your device.</p>
+      <p>Drag the move control, or use arrow keys, to move the clock. It closes eight seconds after you finish moving it.</p>
       <p>Select a calendar day for details or a one-day exception and optional note. The base rotation does not change. Red highlights mark transitions between day and night shifts.</p>
       <h3>Personal planner</h3>
       <p>Add or remove personal events and turn their markers' animation on or off. Add a partner's pattern, unit and start date to compare schedules and shared home days; remove the overlay when no longer needed.</p>

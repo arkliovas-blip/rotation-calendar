@@ -30,6 +30,8 @@ Spanish, European Portuguese, Danish, Dutch and Swedish are also available.
   every supported language.
 - Today returns to the current period and briefly shows the device's local
   time and its next clock-offset change, if one is found within two years.
+  Move the clock using its drag control (mouse, touch or arrow keys); it closes
+  eight seconds after the last move.
   Clock changes use the device's time-zone rules and may reflect rule changes
   other than daylight saving time.
 

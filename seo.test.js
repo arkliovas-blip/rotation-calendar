@@ -54,7 +54,8 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.match(html, /id="hero-setup"/);
     assert.match(html, /id="export-pdf-section"/);
     assert.match(html, /id="print-calendar-section"/);
-    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=12"`));
+    assert.match(html, /id="clock-drag" aria-label="Move clock with pointer or arrow keys"/);
+    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=15"`));
     assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}local-time\\.js\\?v=11"`));
     for (const alternate of [...languages, 'x-default']) {
       const alternateUrl = base + (alternate === 'nb' || alternate === 'x-default' ? '' : alternate + '/');
