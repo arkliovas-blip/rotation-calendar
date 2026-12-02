@@ -34,7 +34,7 @@ test('offline navigation uses the correct cached language without storing shared
   assert.equal(intercepted, false);
   let assetResponse;
   handlers.fetch({
-    request: { method: 'GET', mode: 'cors', url: 'https://example.test/rotation-calendar/local-time.js?v=10' },
+    request: { method: 'GET', mode: 'cors', url: 'https://example.test/rotation-calendar/local-time.js?v=11' },
     respondWith(value) { assetResponse = value; }
   });
   assert.equal(await (await assetResponse).text(), 'offline');

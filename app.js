@@ -452,14 +452,13 @@
   }
   function showClock() {
     const now = new Date();
-    let zone, offset, change, message, dateFormat, timeFormat, changeFormat;
+    let zone, offset, change, message, dateFormat, changeFormat;
     function updateClock() {
       const current = new Date();
       if (localDay(current) !== today) goToday();
       const currentZone = Intl.DateTimeFormat().resolvedOptions().timeZone || t('Device time zone');
       if (currentZone !== zone) {
         dateFormat = new Intl.DateTimeFormat(locales[language], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        timeFormat = new Intl.DateTimeFormat(locales[language], { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
         changeFormat = new Intl.DateTimeFormat(locales[language], { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
       }
       if (currentZone !== zone || current.getTimezoneOffset() !== offset || (change && current >= change.at)) {
@@ -474,13 +473,13 @@
       }
       $('clock-date').textContent = dateFormat.format(current);
       $('clock-time').dateTime = current.toISOString();
-      $('clock-time').textContent = timeFormat.format(current);
+      $('clock-time').textContent = LocalTime.formatClock(current, locales[language]);
     }
     hideClock();
     updateClock();
     $('clock-panel').hidden = false;
     clockButton.setAttribute('aria-expanded', 'true');
-    $('clock-announcement').textContent = t('Local date and time') + ': ' + dateFormat.format(now) + ', ' + timeFormat.format(now) + '. ' + message;
+    $('clock-announcement').textContent = t('Local date and time') + ': ' + dateFormat.format(now) + ', ' + LocalTime.formatClock(now, locales[language]) + '. ' + message;
     clockInterval = setInterval(updateClock, 1000);
     clockTimeout = setTimeout(hideClock, 8000);
   }

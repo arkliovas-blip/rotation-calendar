@@ -32,5 +32,13 @@
     return 'UTC' + sign + String(Math.floor(absolute / 60)).padStart(2, '0') + ':' + String(absolute % 60).padStart(2, '0');
   }
 
-  return { nextClockChange, formatOffset };
+  function formatClock(date, locale) {
+    const parts = new Intl.DateTimeFormat(locale, {
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return values.hour + ':' + values.minute + ':' + values.second;
+  }
+
+  return { nextClockChange, formatOffset, formatClock };
 });

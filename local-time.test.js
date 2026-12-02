@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
-const { formatOffset, nextClockChange } = require('./local-time');
+const { formatOffset, formatClock, nextClockChange } = require('./local-time');
 
 function inZone(zone, now) {
   const script = "const c=require('./local-time').nextClockChange(new Date(process.argv[1])); console.log(JSON.stringify(c));";
@@ -32,4 +32,10 @@ test('reports no upcoming change in a fixed-offset zone and formats offsets', ()
   assert.equal(formatOffset(210), 'UTC-03:30');
   assert.equal(formatOffset(0), 'UTC+00:00');
   assert.throws(() => nextClockChange(new Date(NaN)), /Invalid date/);
+});
+
+test('clock uses HH:MM:SS even where local punctuation normally differs', () => {
+  for (const locale of ['en-GB', 'nb-NO', 'lt-LT', 'es-ES', 'pt-PT', 'da-DK', 'nl-NL', 'sv-SE']) {
+    assert.match(formatClock(new Date(), locale), /^\d{2}:\d{2}:\d{2}$/, locale);
+  }
 });
