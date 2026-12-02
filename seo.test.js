@@ -7,11 +7,12 @@ const path = require('node:path');
 
 test('each static language page has reciprocal metadata, content and shared assets', () => {
   const base = 'https://arkliovas-blip.github.io/rotation-calendar/';
-  const languages = ['nb', 'en', 'lt', 'es', 'pt'];
+  const languages = ['nb', 'en', 'lt', 'es', 'pt', 'da', 'nl', 'sv'];
   const headings = {
     nb: 'Hva er en skiftkalender?', en: 'What is a shift calendar?',
     lt: 'Kas yra pamainų kalendorius?', es: '¿Qué es un calendario de turnos?',
-    pt: 'O que é um calendário de turnos?'
+    pt: 'O que é um calendário de turnos?', da: 'Hvad er en skifteholdskalender?',
+    nl: 'Wat is een ploegendienstkalender?', sv: 'Vad är en skiftkalender?'
   };
   const sitemap = fs.readFileSync(path.join(__dirname, 'sitemap.xml'), 'utf8');
   for (const language of languages) {
@@ -26,7 +27,7 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.match(html, /<title>[^<]+<\/title>/);
     assert.match(html, /<meta name="description" content="[^"]+">/);
     assert.match(html, /14\/28/);
-    assert.match(html, /Apple Calendar|Apple Kalender/);
+    assert.match(html, /Apple Calendar|Apple Kalender|Apple Agenda/);
     assert.match(html, /Google Calendar/);
     assert.match(html, /data-localized-content/);
     assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js"`));

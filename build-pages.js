@@ -95,6 +95,60 @@ const pages = {
       ['Funciona sem ligação à internet?', 'Depois da primeira visita online, o calendário e a aplicação instalada funcionam sem internet. A exportação para Google precisa de ligação.'],
       ['O que posso personalizar?', 'Escolha a data de início, turnos diurnos ou noturnos e períodos de trabalho e descanso. A exportação ICS abrange até cinco anos.']
     ]
+  },
+  da: {
+    title: 'Skifteholdskalender og vagtplan | Offshore rotation',
+    description: 'Planlæg skiftehold og offshore rotationer: 14/28, 14/21, 2/4 eller dit eget mønster. Hent kalenderen som PDF eller ICS.',
+    heading: 'Hvad er en skifteholdskalender?',
+    paragraphs: [
+      'En skifteholdskalender viser gentagne arbejds- og friperioder. Brug kalenderen til at planlægge din vagtplan og se dine skift på ét sted.',
+      'Kalenderen er til offshorearbejdere, olie- og gasbranchen, industrien og andre, der arbejder på skift. Vælg 14/28, 14/21, 2/4 eller en selvvalgt rotation.'
+    ],
+    faqTitle: 'Ofte stillede spørgsmål',
+    faq: [
+      ['Hvordan laver jeg en 14/28 offshore kalender?', 'Vælg dage, 14-28 og den første arbejdsdag. Vælg uger til 2/4.'],
+      ['Kan jeg hente og udskrive kalenderen?', 'Ja. Hent kalenderen som PDF eller brug den separate udskrivningsknap.'],
+      ['Virker kalenderen på iPhone?', 'Ja. Hent ICS-filen og importer den i Apple Kalender; den kan også bruges i Outlook.'],
+      ['Kan jeg tilføje rotationen til Google Calendar?', 'Importer ICS-filen i Google Calendar på nettet. Direkte eksport kræver Google-login, som ejeren endnu ikke har konfigureret.'],
+      ['Virker kalenderen offline?', 'Efter det første besøg online kan kalenderen og den installerede app bruges offline. Google-eksport kræver internet.'],
+      ['Hvad kan jeg tilpasse?', 'Vælg startdato, dag- eller natskift og egne arbejds- og friperioder. ICS-eksport dækker op til fem år.']
+    ]
+  },
+  nl: {
+    title: 'Ploegendienstkalender en offshore rooster | Gratis',
+    description: 'Plan je ploegendienst en offshore rooster: 14/28, 14/21, 2/4 of een eigen rotatie. Download de kalender als PDF of ICS.',
+    heading: 'Wat is een ploegendienstkalender?',
+    paragraphs: [
+      'Een ploegendienstkalender toont terugkerende werk- en vrije perioden. Plan je ploegendienst en bekijk je werkrooster op één plek.',
+      'De kalender is voor offshorewerkers, medewerkers in de olie- en gasindustrie en andere ploegendienstmedewerkers. Kies 14/28, 14/21, 2/4 of een eigen rooster.'
+    ],
+    faqTitle: 'Veelgestelde vragen',
+    faq: [
+      ['Hoe maak ik een offshore rooster van 14/28?', 'Kies dagen, 14-28 en de eerste werkdag. Kies weken voor 2/4.'],
+      ['Kan ik de kalender downloaden en afdrukken?', 'Ja. Download de kalender als PDF of gebruik de aparte afdrukknop.'],
+      ['Werkt de kalender op een iPhone?', 'Ja. Download het ICS-bestand en importeer het in Apple Agenda; het werkt ook met Outlook.'],
+      ['Kan ik mijn rooster aan Google Calendar toevoegen?', 'Importeer het ICS-bestand in Google Calendar op het web. Voor directe export moet de beheerder Google-aanmelding configureren; dat is hier nog niet gebeurd.'],
+      ['Werkt de kalender offline?', 'Na het eerste online bezoek werken de kalender en de geïnstalleerde app offline. Google-export vereist internet.'],
+      ['Wat kan ik aanpassen?', 'Kies de startdatum, dag- of nachtdiensten en eigen werk- en rustperioden. ICS-export omvat maximaal vijf jaar.']
+    ]
+  },
+  sv: {
+    title: 'Skiftkalender och arbetsschema | Offshore rotation',
+    description: 'Planera ditt skiftschema offshore: 14/28, 14/21, 2/4 eller en egen rotation. Ladda ner kalendern som PDF eller ICS.',
+    heading: 'Vad är en skiftkalender?',
+    paragraphs: [
+      'En skiftkalender visar återkommande arbets- och ledighetsperioder. Planera dina skift och se ditt arbetsschema på ett ställe.',
+      'Kalendern passar offshorearbetare, anställda inom olja och gas, industrin och andra som arbetar skift. Välj 14/28, 14/21, 2/4 eller en egen rotation.'
+    ],
+    faqTitle: 'Vanliga frågor',
+    faq: [
+      ['Hur skapar jag ett offshore-schema med 14/28?', 'Välj dagar, 14-28 och första arbetsdagen. Välj veckor för 2/4.'],
+      ['Kan jag ladda ner och skriva ut kalendern?', 'Ja. Ladda ner kalendern som PDF eller använd den separata utskriftsknappen.'],
+      ['Fungerar kalendern på iPhone?', 'Ja. Ladda ner ICS-filen och importera den till Apple Kalender; den fungerar även med Outlook.'],
+      ['Kan jag lägga till rotationen i Google Calendar?', 'Importera ICS-filen i Google Calendar på webben. Direkt export kräver Google-inloggning som webbplatsens ägare ännu inte har konfigurerat.'],
+      ['Fungerar kalendern offline?', 'Efter första besöket online fungerar kalendern och den installerade appen offline. Google-export kräver internet.'],
+      ['Vad kan jag anpassa?', 'Välj startdatum, dag- eller nattskift och egna arbets- och ledighetsperioder. ICS-export omfattar upp till fem år.']
+    ]
   }
 };
 
@@ -128,9 +182,10 @@ function render(template, language) {
   html = replaceRequired(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n  ${JSON.stringify(structured).replace(/</g, '\\u003c')}\n  </script>`);
   html = html.replace(/(<(?:h1|p) data-i18n-key="([^"]+)">)[^<]*(<\/(?:h1|p)>)/g,
     (_, start, key, end) => start + escape(globalThis.SkiftkalenderI18n.translate(language, key)) + end);
-  html = html.replace(/(<option value="(?:en|nb|lt|es|pt)") selected/g, '$1');
+  if (!html.includes('<option value="da">')) html = replaceRequired(html, /<option value="pt">Português<\/option>/, '<option value="pt">Português</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="sv">Svenska</option>');
+  html = html.replace(/(<option value="(?:en|nb|lt|es|pt|da|nl|sv)") selected/g, '$1');
   html = html.replace(`<option value="${language}">`, `<option value="${language}" selected>`);
-  const links = languages.map(code => `<a href="${prefix}${code === 'nb' ? './' : code + '/'}" hreflang="${code}">${{ nb: 'Norsk', en: 'English', lt: 'Lietuvių', es: 'Español', pt: 'Português' }[code]}</a>`).join(' · ');
+  const links = languages.map(code => `<a href="${prefix}${code === 'nb' ? './' : code + '/'}" hreflang="${code}">${{ nb: 'Norsk', en: 'English', lt: 'Lietuvių', es: 'Español', pt: 'Português', da: 'Dansk', nl: 'Nederlands', sv: 'Svenska' }[code]}</a>`).join(' · ');
   const section = `      <section class="card settings-card seo-section" aria-labelledby="about-calendar-title" data-localized-content>
         <h2 id="about-calendar-title">${escape(page.heading)}</h2>
         ${page.paragraphs.map(p => `<p>${escape(p)}</p>`).join('\n        ')}

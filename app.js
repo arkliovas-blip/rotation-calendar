@@ -3,6 +3,7 @@
   const E = RotationEngine;
   const KEY = 'borelytics.open-calendar.v1';
   const PREFERENCES_KEY = 'borelytics.open-calendar.preferences.v1';
+  const languages = ['en', 'nb', 'lt', 'es', 'pt', 'da', 'nl', 'sv'];
   const $ = id => document.getElementById(id);
   const palettes = ['classic', 'ocean', 'forest', 'sunset', 'violet'];
   const appRoot = new URL('./', document.currentScript.src);
@@ -59,7 +60,7 @@
     const raw = sessionStorage.getItem(PREFERENCES_KEY);
     if (raw) {
       const preferences = JSON.parse(raw);
-      if (!preferences || !['en', 'nb', 'lt', 'es', 'pt'].includes(preferences.language) || !['dark', 'light'].includes(preferences.theme) || (preferences.animateEvents !== undefined && typeof preferences.animateEvents !== 'boolean') || (preferences.palette !== undefined && !palettes.includes(preferences.palette)) || (preferences.backgroundImage !== undefined && (typeof preferences.backgroundImage !== 'string' || (preferences.backgroundImage !== '' && !/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(preferences.backgroundImage)) || preferences.backgroundImage.length > 2800000))) throw new Error('Invalid preferences.');
+      if (!preferences || !languages.includes(preferences.language) || !['dark', 'light'].includes(preferences.theme) || (preferences.animateEvents !== undefined && typeof preferences.animateEvents !== 'boolean') || (preferences.palette !== undefined && !palettes.includes(preferences.palette)) || (preferences.backgroundImage !== undefined && (typeof preferences.backgroundImage !== 'string' || (preferences.backgroundImage !== '' && !/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(preferences.backgroundImage)) || preferences.backgroundImage.length > 2800000))) throw new Error('Invalid preferences.');
       if (preferences.companyLogo !== undefined && (typeof preferences.companyLogo !== 'string' || (preferences.companyLogo !== '' && !/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(preferences.companyLogo)) || preferences.companyLogo.length > 2800000)) throw new Error('Invalid company logo.');
       theme = preferences.theme;
       palette = preferences.palette || 'classic';
@@ -101,7 +102,7 @@
   };
   function icon(name) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (icons[name] || icons.info) + '</svg>'; }
   function esc(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
-  function formatted(day, options) { return new Intl.DateTimeFormat({ en: 'en-GB', nb: 'nb-NO', lt: 'lt-LT', es: 'es-ES', pt: 'pt-PT' }[language], { timeZone: 'UTC', ...(options || { day: 'numeric', month: 'short', year: 'numeric' }) }).format(new Date(day * E.DAY)); }
+  function formatted(day, options) { return new Intl.DateTimeFormat({ en: 'en-GB', nb: 'nb-NO', lt: 'lt-LT', es: 'es-ES', pt: 'pt-PT', da: 'da-DK', nl: 'nl-NL', sv: 'sv-SE' }[language], { timeZone: 'UTC', ...(options || { day: 'numeric', month: 'short', year: 'numeric' }) }).format(new Date(day * E.DAY)); }
   function defaultData() {
     return { version: 1, rotation: { unit: 'weeks', blocks: [{ duration: 2, status: 'work', label: '' }, { duration: 4, status: 'home', label: '' }], anchor: E.iso(today - 5), shift: 'day', workLocation: 'offshore', workLabel: '', crew: '', transport: 'none', travelNotes: '' }, colors: { ...colorsDefault }, events: [], overrides: {}, partner: null };
   }
@@ -350,7 +351,7 @@
   document.querySelectorAll('[data-icon]').forEach(element => { element.innerHTML = icon(element.dataset.icon); });
   $('language').addEventListener('change', event => {
     const nextLanguage = event.target.value;
-    if (!['nb', 'en', 'lt', 'es', 'pt'].includes(nextLanguage)) return;
+    if (!languages.includes(nextLanguage)) return;
     try {
       sessionStorage.setItem(TRANSFER_KEY, JSON.stringify({ state, demo, view, viewed: E.iso(Math.floor(viewed.getTime() / E.DAY)), search: location.search }));
     } catch (error) {

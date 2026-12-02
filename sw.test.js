@@ -17,7 +17,7 @@ test('offline navigation uses the correct cached language without storing shared
     fetch: async () => { throw new Error('offline'); }
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('./sw.js'), 'utf8'), context);
-  for (const language of ['', 'en/', 'lt/', 'es/', 'pt/', 'en/index.html']) {
+  for (const language of ['', 'en/', 'lt/', 'es/', 'pt/', 'da/', 'nl/', 'sv/', 'en/index.html', 'da/index.html']) {
     let response;
     handlers.fetch({
       request: { method: 'GET', mode: 'navigate', url: 'https://example.test/rotation-calendar/' + language + '?schedule=private' },
@@ -25,7 +25,7 @@ test('offline navigation uses the correct cached language without storing shared
     });
     assert.equal(await (await response).text(), 'offline');
   }
-  assert.deepEqual(matched, ['', 'en/', 'lt/', 'es/', 'pt/', 'en/'].map(path => 'https://example.test/rotation-calendar/' + path));
+  assert.deepEqual(matched, ['', 'en/', 'lt/', 'es/', 'pt/', 'da/', 'nl/', 'sv/', 'en/', 'da/'].map(path => 'https://example.test/rotation-calendar/' + path));
   let intercepted = false;
   handlers.fetch({
     request: { method: 'GET', mode: 'cors', url: 'https://www.googleapis.com/calendar/v3/events' },

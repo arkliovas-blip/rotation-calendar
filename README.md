@@ -2,7 +2,7 @@
 
 A free, open-source shift and rotation calendar for offshore, onshore and
 other shift workers. Norwegian Bokmål is the default; English, Lithuanian,
-Spanish and European Portuguese are also available.
+Spanish, European Portuguese, Danish, Dutch and Swedish are also available.
 
 ## Features
 
@@ -47,7 +47,8 @@ then `npm test` for the engine, exports, translations and server tests.
 The application itself uses the checked-in browser bundles in `vendor/`.
 The Norwegian root `index.html` is the shared application template.
 After changing it, `i18n.js` or `build-pages.js`, run `npm run build:pages`
-and commit the generated `en/`, `lt/`, `es/`, `pt/` pages and sitemap. Each
+and commit the generated `en/`, `lt/`, `es/`, `pt/`, `da/`, `nl/` and `sv/`
+pages and sitemap. Each
 page has static localized search content and shares the same application
 scripts and styles. The URL determines the language; switching languages
 keeps the query string and this tab's current calendar. Offline use of all

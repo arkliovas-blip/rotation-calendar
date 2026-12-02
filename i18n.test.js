@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
 require('./i18n.js');
 
 test('English, Norwegian Bokmål and Lithuanian translate interface and dynamic text', () => {
@@ -62,4 +64,25 @@ test('export and sharing controls have translations in all supported languages',
       assert.notEqual(translate(language, key), key, `${language}: ${key}`);
     }
   }
+});
+
+test('Danish, Dutch and Swedish cover existing translation keys and preserve placeholders', () => {
+  const context = {};
+  const source = fs.readFileSync(require.resolve('./i18n.js'), 'utf8')
+    .replace('  const dictionaries =', '  globalThis.testRows = { rows, northernRows }; const dictionaries =');
+  vm.runInNewContext(source, context);
+  const translated = new Map(context.testRows.northernRows.map(row => [row[0], row]));
+  for (const [key] of context.testRows.rows) {
+    const row = translated.get(key);
+    assert.ok(row, `Missing translation: ${key}`);
+    const placeholders = (key.match(/\{\w+\}/g) || []).sort().join(',');
+    for (let index = 1; index <= 3; index++) {
+      assert.ok(row[index], `Missing language ${index} for ${key}`);
+      assert.equal((row[index].match(/\{\w+\}/g) || []).sort().join(','), placeholders, key);
+    }
+  }
+  const { translate } = globalThis.SkiftkalenderI18n;
+  assert.equal(translate('da', 'Day {day} of {total}', { day: 2, total: 14 }), 'Dag 2 af 14');
+  assert.equal(translate('nl', 'Rotation calendar'), 'Rotatiekalender');
+  assert.equal(translate('sv', 'Download PDF'), 'Ladda ner PDF');
 });

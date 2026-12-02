@@ -12,7 +12,7 @@ test('serves the application and license but rejects uploads and server files', 
   const index = await fetch(origin + '/');
   assert.equal(index.status, 200);
   assert.match(await index.text(), /Skiftkalender/);
-  for (const language of ['en', 'lt', 'es', 'pt']) {
+  for (const language of ['en', 'lt', 'es', 'pt', 'da', 'nl', 'sv']) {
     const page = await fetch(origin + '/' + language + '/');
     assert.equal(page.status, 200);
     assert.match(await page.text(), new RegExp(`<html lang="${language}">`));
