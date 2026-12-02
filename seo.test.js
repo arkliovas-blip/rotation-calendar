@@ -30,7 +30,7 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.ok(html.includes(headings[language]));
     assert.ok(html.includes(`<h1 data-i18n-key="${introKey}">${escape(globalThis.SkiftkalenderI18n.translate(language, introKey))}</h1>`));
     assert.ok(html.includes(escape(globalThis.SkiftkalenderI18n.translate(language, descriptionKey))));
-    for (const key of ['Today', 'Help', 'More options', 'Create my rotation', 'View calendar', 'Landscape', 'Edit rotation']) {
+    for (const key of ['Today', 'Help', 'More options', 'Create my rotation', 'View calendar', 'Landscape']) {
       const localized = escape(globalThis.SkiftkalenderI18n.translate(language, key));
       assert.ok(html.includes(`data-i18n-key="${key}">${localized}<`), `${language}: ${key}`);
     }
@@ -52,10 +52,12 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.ok(html.indexOf('</header>') < html.indexOf('id="clock-panel"'));
     assert.ok(html.indexOf('id="clock-panel"') < html.indexOf('class="page"'));
     assert.match(html, /id="hero-setup"/);
+    assert.match(html, /id="rotation-nav"/);
+    assert.doesNotMatch(html, /id="open-setup"/);
     assert.match(html, /id="export-pdf-section"/);
     assert.match(html, /id="print-calendar-section"/);
     assert.match(html, /id="clock-drag" aria-label="Move clock with pointer or arrow keys"/);
-    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=15"`));
+    assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=16"`));
     assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}local-time\\.js\\?v=11"`));
     for (const alternate of [...languages, 'x-default']) {
       const alternateUrl = base + (alternate === 'nb' || alternate === 'x-default' ? '' : alternate + '/');

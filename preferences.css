@@ -76,12 +76,30 @@
 #share-link-area button { margin: 10px 6px 0 0; }
 #export-status { margin-top: 12px; overflow-wrap: anywhere; }
 .seo-section p + p { margin-top: 10px; }
+.intro {
+  min-height: 270px;
+  padding: 28px 30px;
+  border-radius: 12px;
+  color: #f3f8fc;
+  background-color: #041a29;
+  background-image: linear-gradient(90deg, #041a29 0%, rgba(4, 26, 41, .98) 45%, rgba(4, 26, 41, .65) 70%, rgba(4, 26, 41, .1) 100%), url("offshore-hero.jpg");
+  background-position: center, right center;
+  background-size: cover, auto 150%;
+  background-repeat: no-repeat;
+}
+.intro h1 { color: #f3f8fc; }
+.intro p { color: #b7cfdd; }
+.intro .eyebrow { color: #55c5f7; }
+.intro .tiny-line { background: #38bdf8; }
+.intro-date span, .intro-date small { color: #b7cfdd; }
+.intro-date { text-shadow: 0 1px 5px #041a29; }
 .intro-content { max-width: 760px; }
 .intro-content > p { font-size: 13px; }
 .intro-privacy { margin-top: 8px; color: var(--ink); }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
-.intro-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 12px; font-weight: 700; }
+.intro-actions a { display: inline-flex; align-items: center; min-height: 44px; color: #65d5ff; font-size: 12px; font-weight: 700; }
 .intro-actions .button { min-height: 44px; }
+.intro-actions .primary { color: #061623; background: linear-gradient(110deg, #45d0f2, #438fff); }
 .export-section .data-actions + p { margin-bottom: 8px; }
 #top-extra-actions { display: contents; }
 .top-actions .top-more { display: none; }
@@ -170,6 +188,7 @@
   .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
+  .intro { padding: 24px 20px; background-image: linear-gradient(90deg, rgba(4, 26, 41, .94), rgba(4, 26, 41, .58)), url("offshore-hero.jpg"); background-size: cover, auto 100%; }
   .topbar { height: auto; min-height: 58px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   .top-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .top-actions .secondary.action-button { display: inline-flex; min-height: 40px; padding: 0 9px; }

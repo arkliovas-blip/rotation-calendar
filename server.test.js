@@ -21,6 +21,9 @@ test('serves the application and license but rejects uploads and server files', 
   for (const path of ['/pdf.css', '/calendar-export.js', '/local-time.js', '/google-config.js', '/manifest.webmanifest', '/sw.js', '/icons/icon-192.png', '/icons/icon-512.png', '/sitemap.xml', '/vendor/html2canvas.min.js', '/vendor/jspdf.umd.min.js']) {
     assert.equal((await fetch(origin + path)).status, 200);
   }
+  const artwork = await fetch(origin + '/offshore-hero.jpg');
+  assert.equal(artwork.status, 200);
+  assert.equal(artwork.headers.get('content-type'), 'image/jpeg');
   assert.equal((await fetch(origin + '/LICENSE')).status, 200);
   assert.equal((await fetch(origin + '/robots.txt')).status, 200);
   for (const path of ['/server.js', '/package.json', '/engine.test.js']) {

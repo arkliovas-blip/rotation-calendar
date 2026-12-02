@@ -406,7 +406,7 @@
   });
   $('remove-company-logo').addEventListener('click', () => { logoRequest++; companyLogo = ''; applyPreferences(); savePreferences(); renderCalendar(); });
   $('open-help').addEventListener('click', () => $('help-dialog').showModal());
-  $('open-setup').addEventListener('click', openSetup); $('demo-setup').addEventListener('click', openSetup);
+  $('demo-setup').addEventListener('click', openSetup);
   $('hero-setup').addEventListener('click', openSetup);
   $('more-options').addEventListener('click', event => {
     const button = event.currentTarget;
