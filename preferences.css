@@ -77,35 +77,28 @@
 #export-status { margin-top: 12px; overflow-wrap: anywhere; }
 .seo-section p + p { margin-top: 10px; }
 .intro {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 44%;
-  row-gap: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  aspect-ratio: 1150 / 762;
   min-height: 270px;
   padding: 28px 30px;
-  border-radius: 12px;
+  border-radius: 0;
   color: #f3f8fc;
-  background-color: #041a29;
-}
-.intro::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: 20px;
-  top: 0;
-  width: 44%;
-  height: 100%;
-  background: url("offshore-complete.png") center / contain no-repeat;
-  pointer-events: none;
+  background-color: #011f32;
+  background-image: linear-gradient(90deg, rgba(2, 20, 32, .9) 0%, rgba(2, 20, 32, .7) 35%, rgba(2, 20, 32, .25) 65%, rgba(2, 20, 32, .1) 100%), url("offshore-scene.png");
+  background-position: center;
+  background-size: 100% 100%, contain;
+  background-repeat: no-repeat;
 }
 .intro h1 { color: #f3f8fc; }
 .intro p { color: #b7cfdd; }
 .intro .eyebrow { color: #55c5f7; }
 .intro .tiny-line { background: #38bdf8; }
 .intro-date span, .intro-date small { color: #b7cfdd; }
-.intro-date { grid-column: 1; text-align: left; white-space: nowrap; text-shadow: 0 1px 5px #041a29; }
-.intro-content { grid-column: 1; max-width: 760px; min-width: 0; }
+.intro-date { margin-top: auto; text-align: left; white-space: nowrap; text-shadow: 0 1px 5px #041a29; }
+.intro-content { max-width: 760px; min-width: 0; }
 .intro-content > p { font-size: 13px; }
 .intro-privacy { margin-top: 8px; color: var(--ink); }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
@@ -201,15 +194,11 @@
 }
 @media (max-width: 650px) {
   .intro {
-    display: block;
-    padding: 24px 20px calc(clamp(160px, 42vw, 210px) + 24px);
-  }
-  .intro::before {
-    top: auto;
-    right: 20px;
-    bottom: 24px;
-    width: calc(100% - 40px);
-    height: clamp(160px, 42vw, 210px);
+    aspect-ratio: auto;
+    padding: 24px 20px calc((100vw - 28px) * 762 / 1150 + 24px);
+    background-image: linear-gradient(180deg, rgba(2, 20, 32, .92) 0%, rgba(2, 20, 32, .78) 42%, rgba(2, 20, 32, .08) 80%, rgba(2, 20, 32, .06) 100%), url("offshore-scene.png");
+    background-position: center, center bottom;
+    background-size: 100% 100%, 100% auto;
   }
   .topbar { height: auto; min-height: 58px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   .top-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }

@@ -29,6 +29,7 @@ const files = {
   '/borelytics-mark.svg': ['borelytics-mark.svg', 'image/svg+xml'],
   '/offshore-background.png': ['offshore-background.png', 'image/png'],
   '/offshore-complete.png': ['offshore-complete.png', 'image/png'],
+  '/offshore-scene.png': ['offshore-scene.png', 'image/png'],
   '/offshore-clean.jpg': ['offshore-clean.jpg', 'image/jpeg'],
   '/offshore-grid.svg': ['offshore-grid.svg', 'image/svg+xml'],
   '/offshore-hero.jpg': ['offshore-hero.jpg', 'image/jpeg'],

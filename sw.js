@@ -1,9 +1,9 @@
 'use strict';
 
-const CACHE = 'shift-calendar-static-v22';
+const CACHE = 'shift-calendar-static-v23';
 const assets = [
   './', './index.html', './en/', './lt/', './es/', './pt/', './da/', './nl/', './sv/', './styles.css', './theme.css', './preferences.css',
-  './palettes.css', './print.css', './pdf.css', './borelytics-mark.svg', './offshore-complete.png',
+  './palettes.css', './print.css', './pdf.css', './borelytics-mark.svg', './offshore-scene.png',
   './icons/icon-192.png', './icons/icon-512.png', './manifest.webmanifest',
   './engine.js', './i18n.js', './app.js', './pwa.js', './calendar-export.js', './local-time.js',
   './google-config.js', './vendor/html2canvas.min.js', './vendor/jspdf.umd.min.js'
