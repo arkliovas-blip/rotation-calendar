@@ -455,16 +455,17 @@
   }
   function positionClock(left, top) {
     const rect = clockPanel.getBoundingClientRect();
-    const maxLeft = Math.max(0, document.documentElement.clientWidth - rect.width);
-    const maxTop = Math.max(0, window.innerHeight - rect.height);
-    clockPanel.style.left = Math.max(0, Math.min(left, maxLeft)) + 'px';
-    clockPanel.style.top = Math.max(0, Math.min(top, maxTop)) + 'px';
+    const hero = document.querySelector('.intro');
+    const heroRect = hero.getBoundingClientRect();
+    const localLeft = Math.max(0, Math.min(left - heroRect.left, heroRect.width - rect.width));
+    const localTop = Math.max(0, Math.min(top - heroRect.top, heroRect.height - rect.height));
+    clockPanel.style.left = localLeft + 'px';
+    clockPanel.style.top = localTop + 'px';
+    clockPanel.style.bottom = 'auto';
   }
   function floatClock() {
     if (clockPanel.classList.contains('is-floating')) return;
     const rect = clockPanel.getBoundingClientRect();
-    clockSlot.style.minHeight = clockSlot.getBoundingClientRect().height + 'px';
-    clockPanel.style.width = rect.width + 'px';
     clockPanel.classList.add('is-floating');
     positionClock(rect.left, rect.top);
   }
@@ -478,7 +479,6 @@
     clockPanel.style.removeProperty('left');
     clockPanel.style.removeProperty('top');
     clockPanel.style.removeProperty('width');
-    clockSlot.style.removeProperty('min-height');
     clockButton.setAttribute('aria-expanded', 'false');
     $('clock-announcement').textContent = '';
   }

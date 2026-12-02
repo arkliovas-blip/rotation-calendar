@@ -35,7 +35,7 @@
   <link rel="icon" type="image/svg+xml" href="borelytics-mark.svg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css" id="dark-theme">
-  <link rel="stylesheet" href="preferences.css?v=23">
+  <link rel="stylesheet" href="preferences.css?v=25">
   <link rel="stylesheet" href="palettes.css">
   <link rel="stylesheet" href="print.css">
   <link rel="stylesheet" href="pdf.css">
@@ -87,22 +87,10 @@
         </div>
       </div>
     </header>
-    <div class="clock-slot" id="clock-slot" hidden>
-      <section class="clock-panel" id="clock-panel" aria-labelledby="clock-title" hidden>
-        <div class="clock-controls">
-          <button type="button" class="clock-drag" id="clock-drag" aria-label="Move clock with pointer or arrow keys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
-          <button type="button" class="close clock-close" id="clock-close" aria-label="Close">&times;</button>
-        </div>
-        <h2 id="clock-title">Local date and time</h2>
-        <p id="clock-date"></p>
-        <time id="clock-time"></time>
-        <p id="clock-zone"></p>
-        <p id="clock-change"></p>
-      </section>
-    </div>
+
     <div class="page">
       <div id="storage-warning" class="notice error" hidden></div>
-      <section class="intro"><div class="intro-content"><div class="eyebrow"><span class="tiny-line"></span> BORELYTICS</div><h1 data-i18n-key="Free offshore shift and rotation calendar">Gratis skiftkalender og rotasjonsplan for offshore</h1><p data-i18n-key="Create an offshore schedule with 14/28, 14/21, 2/4 or a custom rotation. Download a PDF or import an ICS file into Apple Calendar on iPhone, Google Calendar or Outlook.">Lag en offshoreplan med 14/28, 14/21, 2/4 eller en egen rotasjon. Last ned PDF eller importer en ICS-fil i Apple Kalender på iPhone, Google Kalender eller Outlook.</p><p class="intro-privacy" data-i18n-key="No account required. Data stays in this tab; use offline after the first successful online visit.">Ingen konto kreves. Dataene blir i denne fanen; bruk kalenderen uten nett etter første vellykkede nettbesøk.</p><div class="intro-actions"><button type="button" class="button primary" id="hero-setup" data-i18n-key="Create my rotation">Opprett min rotasjon</button><a href="#calendar" data-i18n-key="View calendar">Se kalender</a><a href="#export" data-i18n-key="Export and share">Eksporter og del</a></div></div><div class="intro-date"><span>TODAY</span><strong id="today-date"></strong><small id="today-weekday"></small></div></section>
+      <section class="intro"><div class="intro-content"><div class="eyebrow"><span class="tiny-line"></span> BORELYTICS</div><h1 data-i18n-key="Free offshore shift and rotation calendar">Gratis skiftkalender og rotasjonsplan for offshore</h1><p data-i18n-key="Create an offshore schedule with 14/28, 14/21, 2/4 or a custom rotation. Download a PDF or import an ICS file into Apple Calendar on iPhone, Google Calendar or Outlook.">Lag en offshoreplan med 14/28, 14/21, 2/4 eller en egen rotasjon. Last ned PDF eller importer en ICS-fil i Apple Kalender på iPhone, Google Kalender eller Outlook.</p><p class="intro-privacy" data-i18n-key="No account required. Data stays in this tab; use offline after the first successful online visit.">Ingen konto kreves. Dataene blir i denne fanen; bruk kalenderen uten nett etter første vellykkede nettbesøk.</p><div class="intro-actions"><button type="button" class="button primary" id="hero-setup" data-i18n-key="Create my rotation">Opprett min rotasjon</button><a href="#calendar" data-i18n-key="View calendar">Se kalender</a><a href="#export" data-i18n-key="Export and share">Eksporter og del</a></div></div><div class="intro-date"><span>TODAY</span><strong id="today-date"></strong><small id="today-weekday"></small></div><section class="clock-slot" id="clock-slot" hidden><div class="clock-panel" id="clock-panel" aria-labelledby="clock-title" hidden><div class="clock-controls"><button type="button" class="clock-drag" id="clock-drag" aria-label="Move clock with pointer or arrow keys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button><button type="button" class="close clock-close" id="clock-close" aria-label="Close">&times;</button></div><h2 id="clock-title">Local date and time</h2><p id="clock-date"></p><time id="clock-time"></time><p id="clock-zone"></p><p id="clock-change"></p></div></section></section>
       <div id="demo-notice" class="demo-banner"><span data-icon="info"></span><span>This is a fictional example. Create your own calendar to get started.</span><button id="demo-setup">Create my calendar</button><button id="empty-import">Import data</button></div>
       <div class="notice session-notice">Calendar data lasts only in this tab. Export a backup before closing.</div>
       <section class="status-grid" aria-label="Rotation overview">

@@ -49,15 +49,15 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.match(html, /data-localized-content/);
     assert.ok(html.indexOf('id="calendar"') < html.indexOf('id="export"'));
     assert.ok(html.indexOf('id="export"') < html.indexOf('id="planner"'));
-    assert.ok(html.indexOf('</header>') < html.indexOf('id="clock-panel"'));
-    assert.ok(html.indexOf('id="clock-panel"') < html.indexOf('class="page"'));
+    assert.ok(html.indexOf('class="intro"') < html.indexOf('id="clock-panel"'));
+    assert.ok(html.indexOf('id="clock-panel"') < html.indexOf('id="demo-notice"'));
     assert.match(html, /id="hero-setup"/);
     assert.match(html, /id="rotation-nav"/);
     assert.doesNotMatch(html, /id="open-setup"/);
     assert.match(html, /id="export-pdf-section"/);
     assert.match(html, /id="print-calendar-section"/);
     assert.match(html, /id="clock-drag" aria-label="Move clock with pointer or arrow keys"/);
-    assert.match(html, new RegExp(`href="${language === 'nb' ? '' : '../'}preferences\\.css\\?v=23"`));
+    assert.match(html, new RegExp(`href="${language === 'nb' ? '' : '../'}preferences\\.css\\?v=25"`));
     assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}app\\.js\\?v=16"`));
     assert.match(html, new RegExp(`src="${language === 'nb' ? '' : '../'}local-time\\.js\\?v=11"`));
     for (const alternate of [...languages, 'x-default']) {
