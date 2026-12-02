@@ -32,4 +32,30 @@ test('offline navigation uses the correct cached language without storing shared
     respondWith() { intercepted = true; }
   });
   assert.equal(intercepted, false);
+  let assetResponse;
+  handlers.fetch({
+    request: { method: 'GET', mode: 'cors', url: 'https://example.test/rotation-calendar/app.js?v=8' },
+    respondWith(value) { assetResponse = value; }
+  });
+  assert.equal(await (await assetResponse).text(), 'offline');
+  assert.equal(matched.at(-1), 'https://example.test/rotation-calendar/app.js');
+});
+
+test('install fetches current assets instead of stale HTTP cache entries', async () => {
+  const handlers = {};
+  let requests;
+  const context = {
+    URL, Request,
+    self: {
+      registration: { scope: 'https://example.test/rotation-calendar/' },
+      addEventListener(type, handler) { handlers[type] = handler; }
+    },
+    caches: { open: async () => ({ addAll: async items => { requests = items; } }) }
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve('./sw.js'), 'utf8'), context);
+  let install;
+  handlers.install({ waitUntil(value) { install = value; } });
+  await install;
+  assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/app.js'));
+  assert.ok(requests.every(request => request.cache === 'reload'));
 });

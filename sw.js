@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'shift-calendar-static-v7';
+const CACHE = 'shift-calendar-static-v8';
 const assets = [
   './', './index.html', './en/', './lt/', './es/', './pt/', './da/', './nl/', './sv/', './styles.css', './theme.css', './preferences.css',
   './palettes.css', './print.css', './pdf.css', './borelytics-mark.svg',
@@ -11,7 +11,9 @@ const assets = [
 const urls = new Set(assets.map(path => new URL(path, self.registration.scope).href));
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(
+    assets.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' }))
+  )));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys
