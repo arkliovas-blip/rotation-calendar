@@ -37,6 +37,21 @@ test('unknown keys and missing template values remain visible', () => {
   assert.equal(translate('lt', 'Day {day} of {total}', { day: 6 }), '6 diena iš {total}');
 });
 
+test('new workflow and privacy copy is translated in every supported language', () => {
+  const { translate } = globalThis.SkiftkalenderI18n;
+  const keys = [
+    'Free offshore shift and rotation calendar',
+    'Create an offshore schedule with 14/28, 14/21, 2/4 or a custom rotation. Download a PDF or import an ICS file into Apple Calendar on iPhone, Google Calendar or Outlook.',
+    'No account required. Data stays in this tab; use offline after the first successful online visit.',
+    'Create my rotation', 'View calendar', 'More options',
+    'On a phone, use More options to show theme, save, paper orientation and the other top controls.',
+    'Personal events are excluded from share links and ICS files. PDFs may show event markers.'
+  ];
+  for (const language of ['nb', 'lt', 'es', 'pt', 'da', 'nl', 'sv']) {
+    for (const key of keys) assert.notEqual(translate(language, key), key, `${language}: ${key}`);
+  }
+});
+
 test('search description is available in every supported language', () => {
   const { translate } = globalThis.SkiftkalenderI18n;
   const description = 'Create a shift calendar or skiftkalender, plan your work rotation schedule and print it as a one-page PDF. Free and open source.';

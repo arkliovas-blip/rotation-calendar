@@ -1,4 +1,4 @@
-# Skiftkalender
+# Borelytics Rotation Calendar
 
 A free, open-source shift and rotation calendar for offshore, onshore and
 other shift workers. Norwegian Bokmål is the default; English, Lithuanian,
@@ -12,6 +12,8 @@ Spanish, European Portuguese, Danish, Dutch and Swedish are also available.
   exceptions, partner overlay and optional background images.
 - Download a one-page A4 PDF, export up to five years as ICS, or print using
   the separate Print button. The PDF contains an image of the calendar.
+  Personal event markers visible on the calendar may appear in the PDF;
+  personal events are not included in ICS exports or schedule links.
   An optional company logo can replace the default logo for PDF and print;
   it stays in the current tab and is not included in JSON backups.
 - Share a schedule link, PDF or ICS file. Links contain the rotation, colors,
@@ -66,6 +68,10 @@ Calendar data and preferences are stored in the current browser tab. Use JSON
 export to keep a backup before closing it. No calendar data is sent to the
 application server; Google receives selected schedule events only if the user
 explicitly authorizes Google Calendar export.
+
+The primary workflow links rotation setup, calendar view and export. The
+optional personal planner, partner overlay and appearance/data settings remain
+available below export. PDF and Print remain separate actions.
 
 ## GitHub Pages deployment
 

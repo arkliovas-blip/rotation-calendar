@@ -407,6 +407,11 @@
   $('remove-company-logo').addEventListener('click', () => { logoRequest++; companyLogo = ''; applyPreferences(); savePreferences(); renderCalendar(); });
   $('open-help').addEventListener('click', () => $('help-dialog').showModal());
   $('open-setup').addEventListener('click', openSetup); $('demo-setup').addEventListener('click', openSetup);
+  $('hero-setup').addEventListener('click', openSetup);
+  $('more-options').addEventListener('click', event => {
+    const button = event.currentTarget;
+    button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  });
   $('rotation-nav').addEventListener('click', event => { event.preventDefault(); openSetup(); });
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => $(button.dataset.close).close()));
   $('unit').addEventListener('change', refreshPresets);
@@ -497,6 +502,10 @@
     document.documentElement.classList.toggle('print-portrait', portrait);
     $('print-page-size').textContent = '@page { size: A4 ' + (portrait ? 'portrait' : 'landscape') + '; margin: 8mm; }';
   });
+  $('export-pdf-section').addEventListener('click', () => $('export-pdf').click());
+  $('print-calendar-section').addEventListener('click', () => $('print-calendar').click());
+  new MutationObserver(() => { $('export-pdf-section').disabled = $('export-pdf').disabled; })
+    .observe($('export-pdf'), { attributes: true, attributeFilter: ['disabled'] });
   $('print-calendar').addEventListener('click', () => window.print());
   $('export-pdf').addEventListener('click', async () => {
     const button = $('export-pdf');

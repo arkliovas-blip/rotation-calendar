@@ -1,6 +1,14 @@
 (function (root) {
   'use strict';
   const rows = [
+    ['Free offshore shift and rotation calendar', 'Gratis skiftkalender og rotasjonsplan for offshore', 'Nemokamas darbo jūroje ir pamainų kalendorius'],
+    ['Create an offshore schedule with 14/28, 14/21, 2/4 or a custom rotation. Download a PDF or import an ICS file into Apple Calendar on iPhone, Google Calendar or Outlook.', 'Lag en offshoreplan med 14/28, 14/21, 2/4 eller en egen rotasjon. Last ned PDF eller importer en ICS-fil i Apple Kalender på iPhone, Google Kalender eller Outlook.', 'Susikurkite darbo jūroje grafiką: 14/28, 14/21, 2/4 arba savo rotaciją. Atsisiųskite PDF arba importuokite ICS failą į iPhone Apple Calendar, Google kalendorių ar Outlook.'],
+    ['No account required. Data stays in this tab; use offline after the first successful online visit.', 'Ingen konto kreves. Dataene blir i denne fanen; bruk kalenderen uten nett etter første vellykkede nettbesøk.', 'Paskyros nereikia. Duomenys lieka šiame skirtuke; po pirmojo sėkmingo apsilankymo internetu kalendorius veikia ir be ryšio.'],
+    ['Create my rotation', 'Opprett min rotasjon', 'Sukurti mano rotaciją'],
+    ['View calendar', 'Se kalender', 'Peržiūrėti kalendorių'],
+    ['More options', 'Flere valg', 'Daugiau parinkčių'],
+    ['On a phone, use More options to show theme, save, paper orientation and the other top controls.', 'På telefon kan du velge Flere valg for å vise tema, lagring, papirretning og de andre kontrollene øverst.', 'Telefone pasirinkite Daugiau parinkčių, kad matytumėte temą, išsaugojimą, lapo kryptį ir kitus viršutinius valdiklius.'],
+    ['Personal events are excluded from share links and ICS files. PDFs may show event markers.', 'Personlige hendelser er ikke med i delingslenker eller ICS-filer. PDF-filer kan vise hendelsesmarkører.', 'Asmeniniai įvykiai neįtraukiami į bendrinimo nuorodas ir ICS failus. PDF faile gali būti įvykių žymeklių.'],
     ['Local date and time', 'Lokal dato og tid', 'Vietinė data ir laikas'],
     ['Device time zone', 'Enhetens tidssone', 'Įrenginio laiko juosta'],
     ['Time zone: {zone}', 'Tidssone: {zone}', 'Laiko juosta: {zone}'],
@@ -221,6 +229,14 @@
     ['helicopter', 'helikopter', 'sraigtasparnis'], ['plane', 'fly', 'lėktuvas'], ['car', 'bil', 'automobilis'], ['vessel', 'fartøy', 'laivas'], ['bus', 'buss', 'autobusas'], ['train', 'tog', 'traukinys']
   ];
   const extraRows = [
+    ['Free offshore shift and rotation calendar', 'Calendario gratuito de turnos y rotaciones offshore', 'Calendário gratuito de turnos e rotações offshore'],
+    ['Create an offshore schedule with 14/28, 14/21, 2/4 or a custom rotation. Download a PDF or import an ICS file into Apple Calendar on iPhone, Google Calendar or Outlook.', 'Crea un cuadrante offshore de 14/28, 14/21, 2/4 o una rotación personalizada. Descarga un PDF o importa un archivo ICS en Apple Calendar en el iPhone, Google Calendar u Outlook.', 'Crie uma escala offshore de 14/28, 14/21, 2/4 ou uma rotação personalizada. Descarregue um PDF ou importe um ficheiro ICS no Apple Calendar no iPhone, Google Calendar ou Outlook.'],
+    ['No account required. Data stays in this tab; use offline after the first successful online visit.', 'Sin cuenta. Los datos permanecen en esta pestaña; usa el calendario sin conexión tras la primera visita correcta con internet.', 'Sem conta. Os dados permanecem neste separador; use o calendário offline após a primeira visita online bem-sucedida.'],
+    ['Create my rotation', 'Crear mi rotación', 'Criar a minha rotação'],
+    ['View calendar', 'Ver calendario', 'Ver calendário'],
+    ['More options', 'Más opciones', 'Mais opções'],
+    ['On a phone, use More options to show theme, save, paper orientation and the other top controls.', 'En el teléfono, abre Más opciones para ver el tema, guardar, la orientación del papel y los demás controles superiores.', 'No telemóvel, abra Mais opções para ver o tema, guardar, a orientação do papel e os restantes controlos superiores.'],
+    ['Personal events are excluded from share links and ICS files. PDFs may show event markers.', 'Los eventos personales no se incluyen en enlaces compartidos ni archivos ICS. Los PDF pueden mostrar marcadores de eventos.', 'Os eventos pessoais não são incluídos nas ligações partilhadas nem nos ficheiros ICS. Os PDF podem mostrar marcadores de eventos.'],
     ['Local date and time', 'Fecha y hora locales', 'Data e hora locais'],
     ['Device time zone', 'Zona horaria del dispositivo', 'Fuso horário do dispositivo'],
     ['Time zone: {zone}', 'Zona horaria: {zone}', 'Fuso horário: {zone}'],
@@ -440,6 +456,14 @@
     ['helicopter', 'helicóptero', 'helicóptero'], ['plane', 'avión', 'avião'], ['car', 'coche', 'carro'], ['vessel', 'barco', 'embarcação'], ['bus', 'autobús', 'autocarro'], ['train', 'tren', 'comboio']
   ];
   const northernRows = [
+    ['Free offshore shift and rotation calendar', 'Gratis skifteholdskalender og offshore vagtplan', 'Gratis ploegendienstkalender en offshore rooster', 'Gratis skiftkalender och rotationsschema offshore'],
+    ['Create an offshore schedule with 14/28, 14/21, 2/4 or a custom rotation. Download a PDF or import an ICS file into Apple Calendar on iPhone, Google Calendar or Outlook.', 'Lav en offshore vagtplan med 14/28, 14/21, 2/4 eller din egen rotation. Hent en PDF eller importer en ICS-fil i Apple Kalender på iPhone, Google Calendar eller Outlook.', 'Maak een offshore rooster met 14/28, 14/21, 2/4 of een eigen rotatie. Download een PDF of importeer een ICS-bestand in Apple Agenda op de iPhone, Google Calendar of Outlook.', 'Skapa ett offshore-schema med 14/28, 14/21, 2/4 eller en egen rotation. Ladda ner en PDF eller importera en ICS-fil till Apple Kalender på iPhone, Google Kalender eller Outlook.'],
+    ['No account required. Data stays in this tab; use offline after the first successful online visit.', 'Ingen konto kræves. Data bliver i denne fane; brug kalenderen offline efter det første vellykkede onlinebesøg.', 'Geen account nodig. Gegevens blijven in dit tabblad; gebruik de kalender offline na het eerste geslaagde online bezoek.', 'Inget konto krävs. Data stannar i den här fliken; använd kalendern offline efter det första lyckade besöket online.'],
+    ['Create my rotation', 'Opret min rotation', 'Mijn rotatie maken', 'Skapa min rotation'],
+    ['View calendar', 'Se kalender', 'Kalender bekijken', 'Visa kalender'],
+    ['More options', 'Flere muligheder', 'Meer opties', 'Fler alternativ'],
+    ['On a phone, use More options to show theme, save, paper orientation and the other top controls.', 'På en telefon skal du vælge Flere muligheder for at vise tema, gem, papirretning og de øvrige knapper øverst.', 'Kies op een telefoon Meer opties voor het thema, opslaan, de papierstand en de andere knoppen bovenaan.', 'På en telefon väljer du Fler alternativ för att visa tema, spara, pappersriktning och de andra reglagen överst.'],
+    ['Personal events are excluded from share links and ICS files. PDFs may show event markers.', 'Personlige begivenheder er ikke med i delingslinks eller ICS-filer. PDF-filer kan vise begivenhedsmarkører.', 'Persoonlijke afspraken staan niet in gedeelde links of ICS-bestanden. PDF-bestanden kunnen afspraakmarkeringen tonen.', 'Personliga händelser ingår inte i delningslänkar eller ICS-filer. PDF-filer kan visa händelsemarkeringar.'],
     ['Local date and time', 'Lokal dato og tid', 'Lokale datum en tijd', 'Lokalt datum och tid'],
     ['Device time zone', 'Enhedens tidszone', 'Tijdzone van het apparaat', 'Enhetens tidszon'],
     ['Time zone: {zone}', 'Tidszone: {zone}', 'Tijdzone: {zone}', 'Tidszon: {zone}'],

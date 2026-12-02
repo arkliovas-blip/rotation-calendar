@@ -7,7 +7,7 @@ require('./i18n.js');
 const base = 'https://arkliovas-blip.github.io/rotation-calendar/';
 const pages = {
   nb: {
-    title: 'Skiftkalender og turnuskalender | Rotasjonsplan',
+    title: 'Skiftkalender og rotasjonsplan offshore | Borelytics',
     description: 'Lag en gratis skiftkalender for offshore og turnus. Planlegg 14/28, 14/21 eller 2/4, og last ned PDF eller ICS.',
     heading: 'Hva er en skiftkalender?',
     paragraphs: [
@@ -25,7 +25,7 @@ const pages = {
     ]
   },
   en: {
-    title: 'Shift Calendar and Offshore Rotation Schedule | Free',
+    title: 'Offshore Shift & Rotation Calendar | Borelytics',
     description: 'Plan an offshore shift calendar with 14/28, 14/21, 2/4 or custom rotations. Download PDF or ICS for your calendar.',
     heading: 'What is a shift calendar?',
     paragraphs: [
@@ -43,7 +43,7 @@ const pages = {
     ]
   },
   lt: {
-    title: 'Pamainų kalendorius ir darbo grafikas | Rotacijos',
+    title: 'Darbo jūroje ir pamainų kalendorius | Borelytics',
     description: 'Planuokite pamaininį darbo grafiką jūroje ar sausumoje: 14/28, 14/21, 2/4 ir kitos rotacijos. Atsisiųskite PDF ar ICS.',
     heading: 'Kas yra pamainų kalendorius?',
     paragraphs: [
@@ -61,7 +61,7 @@ const pages = {
     ]
   },
   es: {
-    title: 'Calendario de turnos y rotación offshore | Gratis',
+    title: 'Calendario de turnos y rotación offshore | Borelytics',
     description: 'Crea tu calendario de turnos offshore con rotaciones 14/28, 14/21, 2/4 o personalizadas. Descarga PDF o ICS.',
     heading: '¿Qué es un calendario de turnos?',
     paragraphs: [
@@ -79,7 +79,7 @@ const pages = {
     ]
   },
   pt: {
-    title: 'Calendário de turnos e rotação offshore | Grátis',
+    title: 'Calendário de turnos e rotação offshore | Borelytics',
     description: 'Planeie o seu calendário de turnos offshore: rotações 14/28, 14/21, 2/4 ou personalizadas. Descarregue PDF ou ICS.',
     heading: 'O que é um calendário de turnos?',
     paragraphs: [
@@ -97,7 +97,7 @@ const pages = {
     ]
   },
   da: {
-    title: 'Skifteholdskalender og vagtplan | Offshore rotation',
+    title: 'Skifteholdskalender og offshore vagtplan | Borelytics',
     description: 'Planlæg skiftehold og offshore rotationer: 14/28, 14/21, 2/4 eller dit eget mønster. Hent kalenderen som PDF eller ICS.',
     heading: 'Hvad er en skifteholdskalender?',
     paragraphs: [
@@ -115,7 +115,7 @@ const pages = {
     ]
   },
   nl: {
-    title: 'Ploegendienstkalender en offshore rooster | Gratis',
+    title: 'Ploegendienstkalender en offshore rooster | Borelytics',
     description: 'Plan je ploegendienst en offshore rooster: 14/28, 14/21, 2/4 of een eigen rotatie. Download de kalender als PDF of ICS.',
     heading: 'Wat is een ploegendienstkalender?',
     paragraphs: [
@@ -133,7 +133,7 @@ const pages = {
     ]
   },
   sv: {
-    title: 'Skiftkalender och arbetsschema | Offshore rotation',
+    title: 'Skiftkalender och offshore-schema | Borelytics',
     description: 'Planera ditt skiftschema offshore: 14/28, 14/21, 2/4 eller en egen rotation. Ladda ner kalendern som PDF eller ICS.',
     heading: 'Vad är en skiftkalender?',
     paragraphs: [
@@ -178,7 +178,7 @@ function render(template, language) {
   for (const [name, value] of Object.entries({ 'twitter:title': page.title, 'twitter:description': page.description })) {
     html = replaceRequired(html, new RegExp(`<meta name="${name}" content="[^"]*">`), `<meta name="${name}" content="${escape(value)}">`);
   }
-  const structured = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: page.title, description: page.description, applicationCategory: 'ProductivityApplication', operatingSystem: 'Web', url: url(language), inLanguage: language, offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' } };
+  const structured = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Borelytics Rotation Calendar', description: page.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: url(language), inLanguage: language, image: base + 'icons/icon-512.png', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' } };
   html = replaceRequired(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n  ${JSON.stringify(structured).replace(/</g, '\\u003c')}\n  </script>`);
   html = html.replace(/(<(?:h1|p) data-i18n-key="([^"]+)">)[^<]*(<\/(?:h1|p)>)/g,
     (_, start, key, end) => start + escape(globalThis.SkiftkalenderI18n.translate(language, key)) + end);

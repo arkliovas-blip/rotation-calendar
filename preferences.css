@@ -72,6 +72,15 @@
 #share-link-area button { margin: 10px 6px 0 0; }
 #export-status { margin-top: 12px; overflow-wrap: anywhere; }
 .seo-section p + p { margin-top: 10px; }
+.intro-content { max-width: 760px; }
+.intro-content > p { font-size: 13px; }
+.intro-privacy { margin-top: 8px; color: var(--ink); }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
+.intro-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 12px; font-weight: 700; }
+.intro-actions .button { min-height: 44px; }
+.export-section .data-actions + p { margin-bottom: 8px; }
+#top-extra-actions { display: contents; }
+.top-actions .top-more { display: none; }
 .work-dot { background: var(--work-color, #7c2937); }
 .home-dot { background: var(--home-color, #0f6247); }
 #empty-import { margin-left: 0; }
@@ -148,16 +157,28 @@
   height: 32px;
   flex: none;
 }
+@media (min-width: 651px) and (max-width: 1000px) {
+  .brand-copy { display: none; }
+}
+@media screen and (min-width: 651px) and (max-width: 1300px) {
+  .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 650px) {
   .topbar { height: auto; min-height: 58px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   .top-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .top-actions .secondary.action-button { display: inline-flex; min-height: 34px; padding: 0 9px; }
-  .top-actions #today-button { display: inline-flex; min-height: 34px; padding: 0 9px; }
-  .preference-label select { min-height: 36px; padding-left: 7px; padding-right: 20px; font-size: 11px; }
+  .top-actions .secondary.action-button { display: inline-flex; min-height: 40px; padding: 0 9px; }
+  .top-actions .top-more { display: inline-flex; }
+  #top-extra-actions { display: none; }
+  #more-options[aria-expanded="true"] ~ #top-extra-actions { display: contents; }
+  .top-actions #today-button { display: inline-flex; min-height: 40px; padding: 0 9px; }
+  .preference-label select { min-height: 40px; padding-left: 7px; padding-right: 20px; font-size: 11px; }
   .mobile-brand { display: flex; }
   .mobile-brand b { font-size: 14px; letter-spacing: 1.7px; }
   .mobile-brand small { font-size: 6px; letter-spacing: 1.5px; }
   .segmented { width: 100%; justify-content: space-between; }
-  .segmented button { padding: 7px 6px; font-size: 9px; }
+  .segmented button { min-height: 40px; padding: 7px 6px; font-size: 10px; }
+  .calendar-pager button { width: 40px; height: 40px; }
   .two-month-grid { grid-template-columns: 1fr; }
+  .year-grid { grid-template-columns: 1fr; }
+  .year-grid .day { height: 40px; }
 }

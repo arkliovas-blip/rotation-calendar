@@ -1,7 +1,7 @@
 {
-  "name": "Skiftkalender",
-  "short_name": "Skiftkalender",
-  "description": "Planlegg skift, turnus og arbeidsrotasjon.",
+  "name": "Borelytics Rotation Calendar",
+  "short_name": "Borelytics",
+  "description": "Gratis skiftkalender for offshore og arbeidsrotasjon.",
   "lang": "nb",
   "start_url": "./",
   "scope": "./",
