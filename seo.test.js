@@ -35,7 +35,11 @@ test('each static language page has reciprocal metadata, content and shared asse
       assert.ok(html.includes(`data-i18n-key="${key}">${localized}<`), `${language}: ${key}`);
     }
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
-    assert.match(title, / \| Borelytics$/);
+    if (language === 'en') {
+      assert.equal(title, 'Offshore Rotation Calendar | Free Shift &amp; Turnus Planner');
+    } else {
+      assert.match(title, / \| Borelytics$/);
+    }
     titles.add(title);
     assert.match(html, /<meta name="description" content="[^"]+">/);
     assert.ok(html.includes(`<meta property="og:image" content="${base}icons/icon-512.png">`));
@@ -72,4 +76,83 @@ test('each static language page has reciprocal metadata, content and shared asse
     assert.equal(structured.image, base + 'icons/icon-512.png');
   }
   assert.equal(titles.size, languages.length);
+});
+
+test('the Norwegian and English homepages include expanded SEO content and FAQ structured data', () => {
+  for (const language of ['nb', 'en']) {
+    const html = fs.readFileSync(path.join(__dirname, language === 'nb' ? 'index.html' : language + '/index.html'), 'utf8');
+    const start = html.indexOf('class="card settings-card seo-section"');
+    const end = html.indexOf('</section>', start);
+    const text = html.slice(start, end).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+    const words = text.split(/\s+/).filter(Boolean);
+    assert.ok(words.length >= 500, `${language}: expected at least 500 words, found ${words.length}`);
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)].map(m => JSON.parse(m[1]));
+    assert.ok(scripts.some(s => s['@type'] === 'SoftwareApplication'));
+    const faqPage = scripts.find(s => s['@type'] === 'FAQPage');
+    assert.ok(faqPage, `${language}: missing FAQPage structured data`);
+    assert.ok(faqPage.mainEntity.length >= 5);
+    for (const question of faqPage.mainEntity) {
+      assert.equal(question['@type'], 'Question');
+      assert.equal(question.acceptedAnswer['@type'], 'Answer');
+      assert.ok(question.acceptedAnswer.text.length > 0);
+    }
+  }
+  const enFaq = JSON.parse(fs.readFileSync(path.join(__dirname, 'en/index.html'), 'utf8').match(/<script type="application\/ld\+json">\s*(\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?)\s*<\/script>/)[1]);
+  const enQuestions = enFaq.mainEntity.map(q => q.name);
+  for (const required of ['What is an offshore rotation calendar?', 'How does a turnusplan work?', 'Can I export to Google Calendar?', 'Can I export to iPhone Calendar?', 'Can I save my rotation as PDF?']) {
+    assert.ok(enQuestions.includes(required), `Missing required FAQ question: ${required}`);
+  }
+  const nbHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  assert.match(nbHtml, /turnusplan/i);
+  assert.match(nbHtml, /turnusplanlegger/i);
+  assert.match(nbHtml, /skiftplan/i);
+  assert.match(nbHtml, /skiftkalender/i);
+  assert.match(nbHtml, /rotasjonsplan/i);
+  assert.match(nbHtml, /offshore rotasjon/i);
+  const enHtml = fs.readFileSync(path.join(__dirname, 'en/index.html'), 'utf8');
+  assert.match(enHtml, /<title>Offshore Rotation Calendar \| Free Shift &amp; Turnus Planner<\/title>/);
+  assert.match(enHtml, /<meta name="description" content="Free Offshore Rotation Calendar\. Create turnusplan, skiftplan and offshore rotation schedules\. Export to PDF, Google Calendar and iPhone Calendar\.">/);
+  assert.match(enHtml, /offshore rotation calendar/i);
+  assert.match(enHtml, /offshore rotation planner/i);
+  assert.match(enHtml, /shift calendar/i);
+  assert.match(enHtml, /offshore shift planner/i);
+  assert.match(enHtml, /crew rotation calendar/i);
+  assert.match(enHtml, /work rotation schedule/i);
+});
+
+test('new SEO landing pages have unique long-form content, FAQ schema and internal links', () => {
+  const base = 'https://arkliovas-blip.github.io/rotation-calendar/';
+  const sitemap = fs.readFileSync(path.join(__dirname, 'sitemap.xml'), 'utf8');
+  const pages = [
+    { slug: 'turnusplanlegger', lang: 'nb', h1: 'Turnusplanlegger for offshore og skiftarbeid' },
+    { slug: 'skiftkalender', lang: 'nb', h1: 'Skiftkalender for offshore og turnusarbeid' },
+    { slug: 'rotasjonsplan', lang: 'nb', h1: 'Rotasjonsplan for offshore arbeid' },
+    { slug: 'offshore-rotation-calendar', lang: 'en', h1: 'Offshore Rotation Calendar &amp; Shift Planner' }
+  ];
+  for (const { slug, lang, h1 } of pages) {
+    const url = base + slug + '/';
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `sitemap missing ${slug}`);
+    const html = fs.readFileSync(path.join(__dirname, slug, 'index.html'), 'utf8');
+    assert.match(html, new RegExp(`<html lang="${lang}">`));
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
+    assert.ok(html.includes(`<meta property="og:site_name" content="Borelytics">`));
+    assert.match(html, /<title>[^<]+ \| Borelytics<\/title>/);
+    assert.match(html, /<meta name="description" content="[^"]{50,}">/);
+    assert.ok(html.includes(`<h1>${h1}</h1>`), `${slug}: missing expected H1`);
+    assert.equal((html.match(/<h1>/g) || []).length, 1, `${slug}: expected exactly one H1`);
+    assert.ok((html.match(/<h2>/g) || []).length >= 4, `${slug}: expected at least four H2 sections`);
+    const mainStart = html.indexOf('<main');
+    const mainEnd = html.indexOf('</main>');
+    const text = html.slice(mainStart, mainEnd).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+    const words = text.split(/\s+/).filter(Boolean);
+    assert.ok(words.length >= 600, `${slug}: expected at least 600 words, found ${words.length}`);
+    const links = [...html.matchAll(/href="(\.\.\/[^"]*)"/g)].map(m => m[1]);
+    assert.ok(links.includes('../') || links.includes('../en/'), `${slug}: missing internal link back to the main calendar`);
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)].map(m => JSON.parse(m[1]));
+    assert.ok(scripts.some(s => s['@type'] === 'WebPage'));
+    const faqPage = scripts.find(s => s['@type'] === 'FAQPage');
+    assert.ok(faqPage, `${slug}: missing FAQPage structured data`);
+    assert.ok(faqPage.mainEntity.length >= 3);
+  }
 });

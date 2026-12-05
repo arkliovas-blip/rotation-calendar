@@ -18,8 +18,14 @@ test('serves the application and license but rejects uploads and server files', 
     assert.match(await page.text(), new RegExp(`<html lang="${language}">`));
     assert.equal((await fetch(origin + '/' + language + '/index.html')).status, 200);
   }
-  for (const path of ['/pdf.css', '/calendar-export.js', '/local-time.js', '/google-config.js', '/manifest.webmanifest', '/sw.js', '/icons/icon-192.png', '/icons/icon-512.png', '/sitemap.xml', '/vendor/html2canvas.min.js', '/vendor/jspdf.umd.min.js']) {
+  for (const path of ['/pdf.css', '/calendar-export.js', '/local-time.js', '/google-config.js', '/manifest.webmanifest', '/sw.js', '/icons/icon-192.png', '/icons/icon-512.png', '/sitemap.xml', '/vendor/html2canvas.min.js', '/vendor/jspdf.umd.min.js', '/seo-pages.css']) {
     assert.equal((await fetch(origin + path)).status, 200);
+  }
+  for (const page of ['turnusplanlegger', 'skiftkalender', 'rotasjonsplan', 'offshore-rotation-calendar']) {
+    const response = await fetch(origin + '/' + page + '/');
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /<h1>/);
+    assert.equal((await fetch(origin + '/' + page + '/index.html')).status, 200);
   }
   const artwork = await fetch(origin + '/offshore-hero.jpg');
   assert.equal(artwork.status, 200);

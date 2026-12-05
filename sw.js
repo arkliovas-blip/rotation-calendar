@@ -1,12 +1,13 @@
 'use strict';
 
-const CACHE = 'shift-calendar-static-v25';
+const CACHE = 'shift-calendar-static-v26';
 const assets = [
   './', './index.html', './en/', './lt/', './es/', './pt/', './da/', './nl/', './sv/', './styles.css', './theme.css', './preferences.css',
   './palettes.css', './print.css', './pdf.css', './borelytics-mark.svg', './offshore-scene.png',
   './icons/icon-192.png', './icons/icon-512.png', './manifest.webmanifest',
   './engine.js', './i18n.js', './app.js', './pwa.js', './calendar-export.js', './local-time.js',
-  './google-config.js', './vendor/html2canvas.min.js', './vendor/jspdf.umd.min.js'
+  './google-config.js', './vendor/html2canvas.min.js', './vendor/jspdf.umd.min.js',
+  './seo-pages.css', './turnusplanlegger/', './skiftkalender/', './rotasjonsplan/', './offshore-rotation-calendar/'
 ];
 const urls = new Set(assets.map(path => new URL(path, self.registration.scope).href));
 
@@ -30,7 +31,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(fetch(event.request).catch(async () => {
     const cache = await caches.open(CACHE);
     const relative = url.href.slice(self.registration.scope.length);
-    const page = /^(en|lt|es|pt|da|nl|sv)(\/|\/index\.html)?$/.exec(relative);
+    const page = /^(en|lt|es|pt|da|nl|sv|turnusplanlegger|skiftkalender|rotasjonsplan|offshore-rotation-calendar)(\/|\/index\.html)?$/.exec(relative);
     const shell = page ? page[1] + '/' : './';
     const response = await cache.match(navigation ? new URL(shell, self.registration.scope).href : url.href);
     return response || Response.error();

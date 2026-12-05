@@ -17,7 +17,7 @@ test('offline navigation uses the correct cached language without storing shared
     fetch: async () => { throw new Error('offline'); }
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('./sw.js'), 'utf8'), context);
-  for (const language of ['', 'en/', 'lt/', 'es/', 'pt/', 'da/', 'nl/', 'sv/', 'en/index.html', 'da/index.html']) {
+  for (const language of ['', 'en/', 'lt/', 'es/', 'pt/', 'da/', 'nl/', 'sv/', 'en/index.html', 'da/index.html', 'turnusplanlegger/', 'offshore-rotation-calendar/']) {
     let response;
     handlers.fetch({
       request: { method: 'GET', mode: 'navigate', url: 'https://example.test/rotation-calendar/' + language + '?schedule=private' },
@@ -25,7 +25,7 @@ test('offline navigation uses the correct cached language without storing shared
     });
     assert.equal(await (await response).text(), 'offline');
   }
-  assert.deepEqual(matched, ['', 'en/', 'lt/', 'es/', 'pt/', 'da/', 'nl/', 'sv/', 'en/', 'da/'].map(path => 'https://example.test/rotation-calendar/' + path));
+  assert.deepEqual(matched, ['', 'en/', 'lt/', 'es/', 'pt/', 'da/', 'nl/', 'sv/', 'en/', 'da/', 'turnusplanlegger/', 'offshore-rotation-calendar/'].map(path => 'https://example.test/rotation-calendar/' + path));
   let intercepted = false;
   handlers.fetch({
     request: { method: 'GET', mode: 'cors', url: 'https://www.googleapis.com/calendar/v3/events' },
@@ -66,5 +66,7 @@ test('install fetches current assets instead of stale HTTP cache entries', async
   assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/app.js'));
   assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/local-time.js'));
   assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/offshore-scene.png'));
+  assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/seo-pages.css'));
+  assert.ok(requests.some(request => request.url === 'https://example.test/rotation-calendar/turnusplanlegger/'));
   assert.ok(requests.every(request => request.cache === 'reload'));
 });

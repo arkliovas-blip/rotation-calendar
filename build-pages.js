@@ -7,39 +7,112 @@ require('./i18n.js');
 const base = 'https://arkliovas-blip.github.io/rotation-calendar/';
 const pages = {
   nb: {
-    title: 'Skiftkalender og rotasjonsplan offshore | Borelytics',
-    description: 'Lag en gratis skiftkalender for offshore og turnus. Planlegg 14/28, 14/21 eller 2/4, og last ned PDF eller ICS.',
+    title: 'Turnusplanlegger og skiftkalender for offshore rotasjon | Borelytics',
+    description: 'Gratis turnusplan og rotasjonsplan for offshore og skift. Lag din skiftplan med 14/28, 2/4 eller egendefinert turnus, og eksporter til PDF, Google Calendar og iPhone.',
     heading: 'Hva er en skiftkalender?',
     paragraphs: [
-      'En skiftkalender viser arbeidsperioder og friperioder i en gjentakende arbeidsrotasjon. Bruk denne rotasjonskalenderen som skiftplan, arbeidsplan eller turnuskalender.',
-      'Verktøyet passer for offshorearbeidere, ansatte innen olje og gass, industriarbeidere og andre som jobber turnus. Planlegg en offshore kalender eller arbeid på land, med 14/28, 14/21, 2/4 eller egendefinert rotasjonsplan.'
+      'En skiftkalender viser arbeidsperioder og friperioder i en gjentakende arbeidsrotasjon. Bruk denne rotasjonskalenderen som skiftplan, arbeidsplan eller turnuskalender. Når datoene er satt opp én gang, følger resten av syklusen automatisk - uke etter uke, år etter år.',
+      'Verktøyet passer for offshorearbeidere, ansatte innen olje og gass, industriarbeidere og andre som jobber turnus. Planlegg en offshore kalender eller arbeid på land, med 14/28, 14/21, 2/4 eller egendefinert rotasjonsplan, og last ned kalenderen som PDF eller ICS-fil til mobilen.'
+    ],
+    extraSections: [
+      {
+        h2: 'Hva er en turnusplanlegger?',
+        paragraphs: [
+          'En turnusplanlegger er et verktøy som gjør om et gjentakende arbeidsmønster til en ferdig kalender med faktiske datoer. I stedet for å telle dager manuelt, legger du inn turnusen én gang - for eksempel fjorten dager på jobb og tjueåtte dager fri - og turnusplanleggeren regner automatisk ut hver fremtidige arbeidsperiode og friperiode, så langt frem i tid som trengs.',
+          'Dette er nyttig for offshore rotasjon på installasjoner og fartøy der mønsteret gjentar seg uendret i måneder eller år. Fordi kalenderen er laget fra én startdato og ett mønster, holder den seg nøyaktig flere år frem i tid, noe som gjør det enklere å planlegge ferie, reise, kurs eller familiehendelser rundt en kjent skiftplan.'
+        ]
+      },
+      {
+        h2: 'Hva er en rotasjonsplan?',
+        paragraphs: [
+          'En rotasjonsplan beskriver hvor lenge man jobber og hvor lenge man har fri i en fast syklus. Offshore rotasjon er den vanligste formen, men samme prinsipp brukes også innen industri, helsevesen og andre turnusbaserte yrker på land.',
+          'Ved å sette opp rotasjonsplanen i kalenderen får man en fullstendig oversikt over hele arbeidsåret med én gang, i stedet for å planlegge måned for måned.'
+        ]
+      },
+      {
+        h2: 'Vanlige offshore rotasjoner',
+        paragraphs: ['Offshore rotasjon varierer mellom selskap, kontrakt og stilling, men noen mønstre går igjen:'],
+        list: [
+          ['2/3', 'to uker på jobb og tre uker fri, eller to dager på og tre fri i kortere sykluser, brukt der en noe kortere arbeidsperiode balanseres med en lengre friperiode.'],
+          ['2/4', 'to uker på jobb etterfulgt av fire uker fri, en av de vanligste offshore rotasjonene, med lang friperiode mellom hver tur.'],
+          ['3/3', 'tre uker på jobb og tre uker fri, en jevn fordeling som ofte velges der forutsigbar overlevering mellom skift er viktig.'],
+          ['14/28', 'fjorten dager på jobb og tjueåtte dager fri, en lang rotasjon som er vanlig på installasjoner med lang reisevei, og som gir en hel måned fri etter hver arbeidsperiode.']
+        ],
+        after: ['Uansett hvilket mønster kontrakten følger, settes det opp én gang i kalenderen - velg dager eller uker, lengden på hver periode og startdato - så genereres alle fremtidige perioder automatisk, inkludert skuddår og eksport flere år frem i tid.']
+      },
+      {
+        h2: 'Slik planlegger arbeidere skiftene sine',
+        paragraphs: [
+          'Planlegging rundt en skiftplan starter med én kjent dato: første arbeidsdag, eller dagen en pågående tur startet. Fra dette ankerpunktet regner kalenderen ut alle tidligere og fremtidige arbeids- og friperioder basert på det valgte mønsteret, slik at det alltid er klart om en gitt dag er en arbeidsdag, reisedag eller fridag.',
+          'Når turnusen er satt opp, kan man bytte mellom måneds-, to-måneders-, seks-måneders- og årsvisning, legge til personlige hendelser eller unntak for bytter og kurs, og eksportere hele planen - eller opptil fem år av den - som PDF for utskrift, eller som ICS-fil til Apple Kalender, Google Calendar eller Outlook.'
+        ]
+      }
     ],
     faqTitle: 'Ofte stilte spørsmål',
     faq: [
-      ['Hvordan lager jeg en 14/28 skiftkalender?', 'Velg dager, 14-28 og datoen arbeidsperioden begynner. For 2/4 velger du uker.'],
-      ['Kan jeg laste ned og skrive ut kalenderen?', 'Ja. Last ned kalenderen som PDF eller bruk den separate utskriftsknappen.'],
-      ['Kan jeg bruke skiftkalenderen på iPhone?', 'Ja. Last ned ICS-filen og importer den i Apple Kalender; den kan også importeres i Outlook.'],
-      ['Kan jeg legge rotasjonen i Google Calendar?', 'Importer ICS-filen i Google Calendar på nettet. Direkte eksport krever at eieren konfigurerer Google-pålogging og er ikke konfigurert her.'],
+      ['Hva er en offshore rotasjonskalender?', 'En offshore rotasjonskalender er en kalender bygget rundt en gjentakende arbeidsrotasjon, for eksempel 14/28 eller 2/4. Legg inn mønsteret og startdatoen én gang, så viser kalenderen hver arbeidsperiode, reisedag og friperiode automatisk, så mange år frem som trengs.'],
+      ['Hvordan fungerer en turnusplan?', 'En turnusplan fungerer på samme måte som denne skiftkalenderen: velg et gjentakende mønster og en startdato, så genererer planen alle fremtidige arbeids- og friperioder ut fra dette ene ankerpunktet.'],
+      ['Kan jeg eksportere til Google Calendar?', 'Ja. Last ned ICS-filen og importer den i Google Calendar på nettet. Direkte eksport med ett klikk blir tilgjengelig når eieren av siden konfigurerer Google-pålogging; som standard bruker siden ICS-import.'],
+      ['Kan jeg eksportere til iPhone-kalenderen?', 'Ja. Last ned ICS-filen og åpne den på iPhone, eller importer den i Apple Kalender; samme fil fungerer også med Outlook.'],
+      ['Kan jeg lagre turnusen som PDF?', 'Ja. Bruk Last ned PDF-knappen for å lagre en kalender på én side, eller bruk den separate utskriftsknappen for å skrive den ut direkte.'],
       ['Kan jeg bruke kalenderen uten nett?', 'Etter første nettbesøk kan den installerte appen og kalenderen brukes uten nett. Google-eksport krever nett.'],
       ['Hva kan jeg tilpasse?', 'Velg startdato, dag- eller nattskift og egendefinerte arbeids- og friperioder. ICS-eksporten kan dekke opptil fem år.']
+    ],
+    relatedTitle: 'Flere ressurser',
+    relatedLinks: [
+      ['turnusplanlegger/', 'Turnusplanlegger'],
+      ['skiftkalender/', 'Skiftkalender'],
+      ['rotasjonsplan/', 'Rotasjonsplan']
     ]
   },
   en: {
-    title: 'Offshore Shift & Rotation Calendar | Borelytics',
-    description: 'Plan an offshore shift calendar with 14/28, 14/21, 2/4 or custom rotations. Download PDF or ICS for your calendar.',
+    title: 'Offshore Rotation Calendar | Free Shift & Turnus Planner',
+    description: 'Free Offshore Rotation Calendar. Create turnusplan, skiftplan and offshore rotation schedules. Export to PDF, Google Calendar and iPhone Calendar.',
     heading: 'What is a shift calendar?',
     paragraphs: [
-      'A shift calendar shows work and time off in a repeating work rotation. Use this rotation calendar to plan shifts and see your offshore rotation schedule in one place.',
-      'It is designed for offshore, oil and gas and industrial workers, and anyone working shifts onshore or at sea. Choose 14/28, 14/21, 2/4 or a custom work rotation calendar.'
+      'A shift calendar shows work and time off in a repeating work rotation. Use this rotation calendar to plan shifts and see your offshore rotation schedule in one place. Most offshore platforms, vessels and onshore rotation sites repeat the same pattern every cycle, so once the dates are set the rest of the year follows automatically.',
+      'It is designed for offshore, oil and gas and industrial workers, and anyone working shifts onshore or at sea. Choose 14/28, 14/21, 2/4 or a custom work rotation calendar, then download a PDF, print it, or export it as an ICS file for your phone\u2019s calendar app.'
+    ],
+    extraSections: [
+      {
+        h2: 'What is an offshore rotation calendar?',
+        paragraphs: [
+          'An offshore rotation calendar, sometimes called an offshore rotation planner or offshore shift planner, turns a repeating work pattern into a real calendar with real dates. Instead of counting days by hand, you enter the rotation once \u2014 for example fourteen days on and twenty-eight days off \u2014 and every future work period and home period is generated automatically, for as many years ahead as needed.',
+          'This approach works well as a crew rotation calendar for installations, vessels and projects where a swing, back-to-back or week-on week-off pattern repeats for months or years without changing. Because the calendar is generated from one start date and one pattern, it stays accurate even several years into the future, which makes it easier to plan holidays, travel, training or family events around a known work rotation schedule.'
+        ]
+      },
+      {
+        h2: 'Common offshore rotation patterns',
+        paragraphs: ['Offshore and shift work rotations vary by region, company and role, but a small number of patterns are used most often:'],
+        list: [
+          ['2/3', 'two weeks on duty followed by three weeks off, or two days on and three off for shorter cycles, used where a slightly shorter work block is balanced by a longer rest block.'],
+          ['2/4', 'two weeks on duty followed by four weeks off, one of the most common offshore rotations, giving an extended rest period between work hitches.'],
+          ['3/3', 'three weeks on duty and three weeks off, an even split often chosen where predictable handovers between crews matter.'],
+          ['14/28', 'fourteen days on duty and twenty-eight days off, a long-cycle offshore rotation common on installations with long transit times, giving a full month of rest after each work period.']
+        ],
+        after: ['Whichever pattern a contract uses, it only needs to be set up once in the rotation calendar \u2014 choose days or weeks, the length of each block and the start date \u2014 and every future period is generated automatically, including leap years and exports covering several years.']
+      },
+      {
+        h2: 'How workers can plan their shifts',
+        paragraphs: [
+          'Planning around a work rotation schedule starts with one known date: the first day of work, or the day a current hitch began. From that single anchor date, the calendar works out every past and future work and rest period using the chosen pattern, so it is always clear whether a given day is a work day, a travel day or a day at home.',
+          'Once the rotation is set up, workers can switch between month, two-month, six-month and full-year views, add personal events or exceptions for swaps and training, and export the whole plan \u2014 or up to five years of it \u2014 as a PDF for printing, or as an ICS file to import into Apple Calendar, Google Calendar or Outlook.'
+        ]
+      }
     ],
     faqTitle: 'Frequently asked questions',
     faq: [
-      ['How do I make a 14/28 offshore calendar?', 'Choose days, select 14-28 and enter the first work date. For 2/4, choose weeks.'],
-      ['Can I download and print my calendar?', 'Yes. Download a PDF or use the separate Print button.'],
-      ['Can I use the shift calendar on iPhone?', 'Yes. Download the ICS file and import it into Apple Calendar; it also works with Outlook.'],
-      ['Can I add the rotation to Google Calendar?', 'Import the ICS file into Google Calendar on the web. Direct export requires the site owner to configure Google sign-in and is not configured here.'],
+      ['What is an offshore rotation calendar?', 'An offshore rotation calendar is a calendar built around a repeating work rotation, such as 14/28 or 2/4. Enter the pattern and a start date once, and it shows every work period, travel day and home period automatically, for as many years as needed.'],
+      ['How does a turnusplan work?', 'Turnusplan is the Norwegian word for a shift or rotation plan. It works the same way as this offshore rotation calendar: choose a repeating pattern and a start date, and the plan generates every future work and rest period from that single anchor date.'],
+      ['Can I export to Google Calendar?', 'Yes. Download the ICS file and import it into Google Calendar on the web. A direct one-click export becomes available once the site owner configures Google sign-in; by default this site uses the ICS import method.'],
+      ['Can I export to iPhone Calendar?', 'Yes. Download the ICS file and open it on an iPhone, or import it into Apple Calendar; the same file also works with Outlook.'],
+      ['Can I save my rotation as PDF?', 'Yes. Use the Download PDF button to save a one-page calendar, or use the separate Print button to print it directly.'],
       ['Can I use the calendar offline?', 'After an initial online visit, the calendar and installed app work offline. Google export needs an internet connection.'],
       ['What can I customise?', 'Choose the start date, day or night shifts and custom work and rest periods. ICS export covers up to five years.']
+    ],
+    relatedTitle: 'More guides',
+    relatedLinks: [
+      ['offshore-rotation-calendar/', 'Offshore rotation calendar guide']
     ]
   },
   lt: {
@@ -179,20 +252,32 @@ function render(template, language) {
     html = replaceRequired(html, new RegExp(`<meta name="${name}" content="[^"]*">`), `<meta name="${name}" content="${escape(value)}">`);
   }
   const structured = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Borelytics Rotation Calendar', description: page.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: url(language), inLanguage: language, image: base + 'icons/icon-512.png', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' } };
-  html = replaceRequired(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n  ${JSON.stringify(structured).replace(/</g, '\\u003c')}\n  </script>`);
+  const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  html = replaceRequired(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n  ${JSON.stringify(structured).replace(/</g, '\\u003c')}\n  </script>\n  <script type="application/ld+json">\n  ${JSON.stringify(faqStructured).replace(/</g, '\\u003c')}\n  </script>`);
   html = html.replace(/(<(h1|p|button|span|a|option)\b[^>]*\bdata-i18n-key="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g,
     (_, start, tag, key, end) => start + escape(globalThis.SkiftkalenderI18n.translate(language, key.replace(/&amp;/g, '&'))) + end);
   if (!html.includes('<option value="da">')) html = replaceRequired(html, /<option value="pt">Português<\/option>/, '<option value="pt">Português</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="sv">Svenska</option>');
   html = html.replace(/(<option value="(?:en|nb|lt|es|pt|da|nl|sv)") selected/g, '$1');
   html = html.replace(`<option value="${language}">`, `<option value="${language}" selected>`);
   const links = languages.map(code => `<a href="${prefix}${code === 'nb' ? './' : code + '/'}" hreflang="${code}">${{ nb: 'Norsk', en: 'English', lt: 'Lietuvių', es: 'Español', pt: 'Português', da: 'Dansk', nl: 'Nederlands', sv: 'Svenska' }[code]}</a>`).join(' · ');
-  const section = `      <section class="card settings-card seo-section" aria-labelledby="about-calendar-title" data-localized-content>
-        <h2 id="about-calendar-title">${escape(page.heading)}</h2>
-        ${page.paragraphs.map(p => `<p>${escape(p)}</p>`).join('\n        ')}
-        <h2>${escape(page.faqTitle)}</h2>
-        ${page.faq.map(([q, a]) => `<h3>${escape(q)}</h3>\n        <p>${escape(a)}</p>`).join('\n        ')}
-        <nav aria-label="Languages">${links}</nav>
-      </section>`;
+  const extraSections = (page.extraSections || []).map(sec => {
+    const lead = (sec.paragraphs || []).map(p => `<p>${escape(p)}</p>`).join('\n        ');
+    const list = sec.list ? `<ul>${sec.list.map(([term, desc]) => `<li><strong>${escape(term)}</strong> \u2013 ${escape(desc)}</li>`).join('')}</ul>` : '';
+    const after = (sec.after || []).map(p => `<p>${escape(p)}</p>`).join('\n        ');
+    return [`<h2>${escape(sec.h2)}</h2>`, lead, list, after].filter(Boolean).join('\n        ');
+  }).join('\n        ');
+  const related = page.relatedLinks ? `<h2>${escape(page.relatedTitle)}</h2>\n        <ul>${page.relatedLinks.map(([href, label]) => `<li><a href="${prefix}${href}">${escape(label)}</a></li>`).join('')}</ul>` : '';
+  const section = [
+    `      <section class="card settings-card seo-section" aria-labelledby="about-calendar-title" data-localized-content>`,
+    `        <h2 id="about-calendar-title">${escape(page.heading)}</h2>`,
+    ...page.paragraphs.map(p => `        <p>${escape(p)}</p>`),
+    extraSections ? `        ${extraSections}` : '',
+    `        <h2>${escape(page.faqTitle)}</h2>`,
+    ...page.faq.map(([q, a]) => `        <h3>${escape(q)}</h3>\n        <p>${escape(a)}</p>`),
+    related ? `        ${related}` : '',
+    `        <nav aria-label="Languages">${links}</nav>`,
+    `      </section>`
+  ].filter(Boolean).join('\n');
   html = replaceRequired(html, /      <section class="card settings-card seo-section"[\s\S]*?<\/section>/, section);
   if (prefix) {
     html = html.replace(/(href|src)="(manifest\.webmanifest|icons\/[^"]+|borelytics-mark\.svg|(?:styles|theme|preferences|palettes|print|pdf)\.css|(?:engine|i18n|calendar-export|local-time|google-config|app|pwa)\.js|vendor\/[^"]+|LICENSE)(\?[^"]*)?"/g, `$1="${prefix}$2$3"`);
@@ -206,9 +291,11 @@ for (const language of languages) {
   fs.mkdirSync(path.dirname(path.join(__dirname, output)), { recursive: true });
   fs.writeFileSync(path.join(__dirname, output), render(template, language));
 }
+const seoPages = ['turnusplanlegger/', 'skiftkalender/', 'rotasjonsplan/', 'offshore-rotation-calendar/'];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${languages.map(language => `  <url><loc>${url(language)}</loc></url>`).join('\n')}
+${seoPages.map(p => `  <url><loc>${base}${p}</loc></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap);

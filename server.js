@@ -37,8 +37,13 @@ const files = {
   '/LICENSE': ['LICENSE', 'text/plain; charset=utf-8'],
   '/engine.js': ['engine.js', 'text/javascript; charset=utf-8'],
   '/i18n.js': ['i18n.js', 'text/javascript; charset=utf-8'],
-  '/app.js': ['app.js', 'text/javascript; charset=utf-8']
+  '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/seo-pages.css': ['seo-pages.css', 'text/css; charset=utf-8']
 };
+for (const page of ['turnusplanlegger', 'skiftkalender', 'rotasjonsplan', 'offshore-rotation-calendar']) {
+  files['/' + page + '/'] = [page + '/index.html', 'text/html; charset=utf-8'];
+  files['/' + page + '/index.html'] = files['/' + page + '/'];
+}
 for (const language of ['en', 'lt', 'es', 'pt', 'da', 'nl', 'sv']) {
   files['/' + language + '/'] = [language + '/index.html', 'text/html; charset=utf-8'];
   files['/' + language + '/index.html'] = files['/' + language + '/'];
