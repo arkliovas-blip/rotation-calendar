@@ -1,0 +1,1898 @@
+[
+  {
+    "slug": "turnusplan",
+    "lang": "nb",
+    "keyword": "turnusplan",
+    "title": "Gratis Turnusplan",
+    "description": "Lag en gratis turnusplan for offshore, industri eller skiftarbeid. Legg inn mønster og startdato én gang, og se alle arbeids- og fridager flere år frem i tid.",
+    "h1": "Gratis turnusplan for offshore, industri og skiftarbeid",
+    "lede": "En turnusplan viser når du jobber og når du har fri i en fast, gjentakende syklus. Med en digital turnusplan legger du inn mønsteret én gang, og hele arbeidsåret regnes ut automatisk – uten manuell telling av dager.",
+    "sections": [
+      {
+        "h2": "Hva er en turnusplan?",
+        "paragraphs": [
+          "En turnusplan er en oversikt over arbeidsperioder og friperioder som gjentar seg etter et fast mønster. Begrepet brukes om alt fra offshore rotasjon på sokkelen til turnus i helsevesenet, industrien, transport og vakthold. Felles for alle er at mønsteret er kjent på forhånd, slik at fremtidige arbeidsdager kan regnes ut fra én kjent startdato.",
+          "En god turnusplan svarer raskt på de spørsmålene som betyr mest i hverdagen: Jobber jeg på bursdagen til barna? Når starter neste friperiode? Hvor mange fridager har jeg i juli? Når turnusplanen er digital, får du svarene med ett blikk i stedet for å telle uker på en papirkalender."
+        ]
+      },
+      {
+        "h2": "Turnusplan eller vaktplan – hva er forskjellen?",
+        "paragraphs": [
+          "En vaktplan settes ofte opp manuelt for en kort periode, for eksempel fire eller seks uker, og kan endres fra uke til uke. En turnusplan bygger derimot på et fast, gjentakende mønster som kan forlenges uendelig. Det er dette som gjør det mulig å se arbeidsdagene dine flere år frem i tid.",
+          "I praksis kombinerer mange arbeidsplasser de to: turnusen ligger fast, mens enkeltdager endres ved bytter, kurs eller sykdom. Kalenderen støtter derfor unntak for enkeltdager – som kurs, beredskap, permisjon eller sykdom – uten at selve turnusmønsteret må skrives om."
+        ]
+      },
+      {
+        "h2": "Slik lager du en turnusplan på ett minutt",
+        "paragraphs": [
+          "Oppsettet krever bare noen få valg:"
+        ],
+        "list": [
+          [
+            "Enhet",
+            "velg om mønsteret telles i dager eller uker."
+          ],
+          [
+            "Mønster",
+            "angi lengden på hver arbeids- og friperiode, for eksempel 2 uker på og 4 uker fri."
+          ],
+          [
+            "Startdato",
+            "oppgi datoen en kjent arbeidsperiode startet – den kan gjerne ligge i fortiden."
+          ],
+          [
+            "Detaljer",
+            "velg dag- eller nattskift, arbeidssted og eventuell reisemåte som helikopter, fly eller båt."
+          ]
+        ],
+        "after": [
+          "Når mønsteret er lagret, genereres alle tidligere og fremtidige perioder automatisk, inkludert skuddår."
+        ]
+      },
+      {
+        "h2": "Planlegg ferie og fritid rundt turnusen",
+        "paragraphs": [
+          "Den største fordelen med en ferdig turnusplan er forutsigbarhet. Når du kan se friperiodene dine et helt år frem i tid, blir det enklere å bestille reiser tidlig, avtale familiebesøk, melde deg på kurs eller planlegge oppussing i perioder der du faktisk er hjemme.",
+          "Har partneren din også turnus, kan du legge inn partnerens mønster i samme kalender. Da viser kalenderen hvilke dager dere begge er hjemme, og når neste felles friperiode starter – noe som ellers krever mye manuell sammenligning."
+        ]
+      },
+      {
+        "h2": "Turnusplanen din blir i nettleseren",
+        "paragraphs": [
+          "Kalenderen krever ingen konto og ingen installasjon. Turnusdata og innstillinger lagres i nettleseren din, og sendes ikke til noen applikasjonsserver. Vil du ta vare på planen, kan du laste ned en JSON-sikkerhetskopi, en PDF for utskrift eller en ICS-fil til mobilkalenderen.",
+          "ICS-filen kan dekke opptil fem år og importeres i Apple Kalender, Google Calendar eller Outlook, slik at turnusen vises side om side med resten av avtalene dine."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Er turnusplanen gratis?",
+        "Ja. Kalenderen er gratis å bruke, krever ingen konto og er åpen kildekode under GPL-3.0-lisensen."
+      ],
+      [
+        "Kan jeg lage en turnusplan for helse eller industri?",
+        "Ja. Mønsteret er helt fritt, så turnusen kan telles i dager eller uker og passer like godt for helse, industri og transport som for offshore."
+      ],
+      [
+        "Hvor langt frem kan jeg se turnusplanen?",
+        "Kalenderen kan bla så langt frem du vil, og eksporten til ICS dekker opptil fem år om gangen."
+      ],
+      [
+        "Hva skjer hvis jeg bytter en vakt?",
+        "Legg inn et unntak for de aktuelle dagene. Unntaket gjelder bare de dagene, og resten av turnusen følger det opprinnelige mønsteret."
+      ]
+    ],
+    "related": [
+      "turnusplanlegger",
+      "digital-turnusplan",
+      "online-turnusplan",
+      "skiftplan",
+      "2-4-rotasjon"
+    ]
+  },
+  {
+    "slug": "turnusplanlegger",
+    "lang": "nb",
+    "keyword": "turnusplanlegger",
+    "title": "Turnusplanlegger for offshore og skiftarbeid",
+    "description": "Gratis turnusplanlegger for offshore og skiftarbeid. Sett opp 14/28, 2/4, 3/3 eller egen turnus, og eksporter planen til PDF, Google Calendar eller iPhone.",
+    "h1": "Turnusplanlegger for offshore og skiftarbeid",
+    "lede": "En turnusplanlegger gjør det enkelt å sette opp, se og dele arbeidsrotasjonen din. I stedet for å telle dager manuelt på en veggkalender, legger du inn mønsteret én gang, og resten av arbeidsåret genereres automatisk.",
+    "sections": [
+      {
+        "h2": "Hva er en turnusplanlegger?",
+        "paragraphs": [
+          "En turnusplanlegger er et digitalt verktøy som omgjør et gjentakende arbeidsmønster til en fullstendig kalender med faktiske datoer. Du oppgir hvor mange dager eller uker du jobber, hvor mange dager eller uker du har fri, og datoen en kjent arbeidsperiode startet. Fra dette ene ankerpunktet beregner turnusplanleggeren både tidligere og fremtidige perioder, slik at det alltid er klart om en gitt dag er en arbeidsdag, reisedag eller fridag.",
+          "Dette er særlig nyttig for offshore rotasjon, der mønsteret ofte gjentar seg uendret i måneder eller år av gangen. Fordi hele turnusplanen bygger på ett mønster og én startdato, holder den seg nøyaktig også flere år frem i tid – noe en vanlig papirkalender ikke kan gi deg uten mye manuelt arbeid."
+        ]
+      },
+      {
+        "h2": "Hvorfor bruke en digital turnusplanlegger?",
+        "paragraphs": [
+          "Mange som jobber turnus – enten offshore, i industrien, i helsevesenet eller i andre skiftbaserte yrker – opplever at det er vanskelig å planlegge ferie, reise, kurs eller familiehendelser uten å vite nøyaktig hvilke dager som er arbeidsdager og hvilke som er fridager langt frem i tid. En digital turnusplanlegger løser dette ved å vise hele rotasjonen samlet, i måneds-, to-måneders-, seks-måneders- eller årsvisning.",
+          "Fordi turnusen er basert på et fast mønster, kan du også enkelt se fremtidige friperioder for å bestille reiser eller planlegge arrangementer måneder i forveien, uten å måtte regne manuelt fra siste kjente arbeidsdag."
+        ]
+      },
+      {
+        "h2": "Slik fungerer turnusplanleggeren",
+        "paragraphs": [
+          "Oppsettet tar vanligvis under ett minutt: velg om mønsteret skal telles i dager eller uker, angi lengden på hver arbeids- og friperiode, og velg startdatoen for første kjente arbeidsperiode. Du kan også velge dag- eller nattskift, legge til en egendefinert arbeidslokasjon og notere reisemåte for overgangen mellom arbeid og fri.",
+          "Når mønsteret er lagret, genereres hele kalenderen automatisk – inkludert skuddår – og du kan når som helst gå tilbake og justere mønsteret, legge til unntak for bytter, kurs eller sykdom, eller legge inn personlige hendelser som ikke skal deles når planen eksporteres."
+        ]
+      },
+      {
+        "h2": "Vanlige turnusmønstre du kan sette opp",
+        "paragraphs": [
+          "Turnusplanleggeren støtter alle vanlige offshore- og skiftmønstre, blant annet:"
+        ],
+        "list": [
+          [
+            "14/28",
+            "fjorten dager på jobb og tjueåtte dager fri, en lang rotasjon som er vanlig på installasjoner med lang reisevei."
+          ],
+          [
+            "2/4",
+            "to uker på jobb etterfulgt av fire uker fri, en av de vanligste offshore rotasjonene."
+          ],
+          [
+            "3/3",
+            "tre uker på jobb og tre uker fri, en jevn fordeling som gir forutsigbare overleveringer."
+          ],
+          [
+            "2/3",
+            "to uker på jobb og tre uker fri, eller kortere sykluser med samme forhold mellom arbeid og fri."
+          ]
+        ],
+        "after": [
+          "Du kan også sette opp et helt egendefinert mønster med flere blokker, dersom turnusen din ikke følger et av de vanligste oppsettene."
+        ]
+      },
+      {
+        "h2": "Eksporter og del turnusplanen din",
+        "paragraphs": [
+          "Når turnusplanen er klar, kan du laste den ned som en PDF-fil for utskrift, eller bruke den separate utskriftsknappen for å skrive den ut direkte. Du kan også eksportere planen som en ICS-fil og importere den i Apple Kalender, Google Calendar eller Outlook, slik at arbeidsdagene dine vises sammen med resten av kalenderen din på telefonen.",
+          "Personlige hendelser og notater holdes utenfor delte eksporter, slik at kun selve arbeidsrotasjonen – arbeidsdager, reisedager og fridager – følger med når du deler planen eller laster den opp i en annen kalenderapp."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Hva er en turnusplanlegger?",
+        "En turnusplanlegger er et verktøy som regner ut alle fremtidige arbeids- og friperioder ut fra ett gjentakende mønster og én startdato, slik at du slipper å telle dager manuelt."
+      ],
+      [
+        "Kan turnusplanleggeren brukes til offshore rotasjon?",
+        "Ja. Den er laget med offshore rotasjon i tankene, med støtte for vanlige mønstre som 14/28, 2/4 og 3/3, i tillegg til egendefinerte turnuser."
+      ],
+      [
+        "Kan jeg eksportere turnusplanen?",
+        "Ja. Last ned planen som PDF for utskrift, eller eksporter den som en ICS-fil som kan importeres i Apple Kalender, Google Calendar eller Outlook."
+      ]
+    ],
+    "related": [
+      "turnusplan",
+      "skiftkalender",
+      "rotasjonsplan",
+      "offshore-turnus",
+      "offshore-rotation-calendar"
+    ]
+  },
+  {
+    "slug": "skiftplan",
+    "lang": "nb",
+    "keyword": "skiftplan",
+    "title": "Gratis Skiftplan",
+    "description": "Lag en gratis skiftplan med dag- og nattskift, skiftbytter og unntak. Se hele rotasjonen i én kalender og eksporter til PDF, Google Calendar eller iPhone.",
+    "h1": "Gratis skiftplan med dag- og nattskift",
+    "lede": "En skiftplan viser ikke bare når du jobber, men også hvilket skift du går. Her setter du opp dag- og nattskift i samme rotasjon, ser skiftbyttene markert i kalenderen og får full oversikt over arbeidsåret.",
+    "sections": [
+      {
+        "h2": "Hva er en skiftplan?",
+        "paragraphs": [
+          "En skiftplan er en plan over hvilke dager du jobber, og om du jobber dag- eller nattskift. Den brukes i alle bransjer med døgnkontinuerlig drift – offshore, prosessindustri, sykehus, transport og beredskap. Mens en turnusplan ofte bare skiller mellom arbeid og fri, legger skiftplanen til et ekstra lag med informasjon om tidspunktet på døgnet.",
+          "Når skiftplanen ligger i en digital kalender, ser du hvert skift som et eget ikon – sol for dagskift og måne for nattskift – slik at du raskt kan se hvordan uken din faktisk ser ut."
+        ]
+      },
+      {
+        "h2": "Dag- og nattskift i samme rotasjon",
+        "paragraphs": [
+          "Mange offshore- og industriturnuser deler arbeidsperioden i dag- og nattskift, for eksempel én uke dag etterfulgt av én uke natt. I kalenderen setter du dette opp som egne blokker i mønsteret: én blokk med dagskift, én blokk med nattskift og deretter friperioden.",
+          "Dagen der du går fra dagskift til nattskift – eller motsatt – markeres tydelig som et skiftbytte. Det gjør det enklere å planlegge søvn, måltider og reise rundt de mest krevende dagene i rotasjonen."
+        ]
+      },
+      {
+        "h2": "Unntak, bytter og spesielle dager",
+        "paragraphs": [
+          "Ingen skiftplan holder seg helt uendret. Derfor kan hver enkelt dag overstyres med et unntak – for eksempel kurs, beredskap, vakt, permisjon eller sykdom – med et valgfritt notat. Unntaket påvirker bare den dagen, mens resten av skiftplanen fortsetter som før.",
+          "Når du klikker på en dag, ser du både den opprinnelige rotasjonen og eventuelle unntak, slik at det alltid er tydelig hva som er planlagt og hva som er endret."
+        ]
+      },
+      {
+        "h2": "Oversikt over skift og fridager",
+        "paragraphs": [
+          "Kalenderen viser hvor langt du har kommet i inneværende periode – for eksempel dag 5 av 14 – og hvor stor andel av perioden som er arbeid. Du kan bytte mellom måneds-, to-måneders-, seks-måneders- og årsvisning for å se skiftplanen i det tidsperspektivet som passer.",
+          "Kalenderen viser også neste lokale klokkeomstilling til sommer- eller vintertid. Det er nyttig for den som går nattskift, fordi nattskiftet den natten blir en time kortere eller lengre."
+        ]
+      },
+      {
+        "h2": "Skiftplan flere år frem i tid",
+        "paragraphs": [
+          "Fordi skiftplanen bygger på et fast mønster, holder den seg riktig også når året skifter. Kalenderen tar hensyn til skuddår og ulike månedslengder, så skiftene havner på riktige datoer uansett hvor langt frem du blar. Du kan for eksempel sjekke hvilket skift du går julaften om to år, uten å telle uker manuelt.",
+          "Har partneren din en annen turnus, kan du legge inn partnerens mønster i samme kalender. Da viser hver dag om partneren er på jobb eller hjemme, og kalenderen finner neste periode der dere begge har fri."
+        ]
+      },
+      {
+        "h2": "Del og skriv ut skiftplanen",
+        "paragraphs": [
+          "Skiftplanen kan lastes ned som en PDF på én side eller skrives ut direkte. Med ICS-eksport kan du legge skiftene inn i Apple Kalender, Google Calendar eller Outlook, med ulike farger for dag- og nattskift.",
+          "Personlige hendelser blir ikke med i delte eksporter, så du kan trygt dele selve skiftplanen med kolleger eller familie."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Kan jeg ha både dag- og nattskift i samme skiftplan?",
+        "Ja. Sett opp dagskift og nattskift som egne blokker i mønsteret, så viser kalenderen riktig skift for hver arbeidsdag og markerer skiftbyttene."
+      ],
+      [
+        "Hvordan legger jeg inn et skiftbytte?",
+        "Klikk på dagen og legg inn et unntak. Unntaket gjelder bare den dagen, og resten av skiftplanen påvirkes ikke."
+      ],
+      [
+        "Er skiftplan og turnusplan det samme?",
+        "De brukes ofte om hverandre. En skiftplan legger vanligvis vekt på hvilket skift du går, mens en turnusplan beskriver det gjentakende mønsteret av arbeid og fri."
+      ],
+      [
+        "Fungerer skiftplanen uten nett?",
+        "Ja. Etter første besøk med nett fungerer skiftplanen også uten internett, og den kan installeres på hjemskjermen på mobilen."
+      ]
+    ],
+    "related": [
+      "skiftkalender",
+      "turnusplan",
+      "rotasjonsplan",
+      "offshore-turnus",
+      "shift-planner"
+    ]
+  },
+  {
+    "slug": "skiftkalender",
+    "lang": "nb",
+    "keyword": "skiftkalender",
+    "title": "Skiftkalender for offshore og turnusarbeid",
+    "description": "Gratis skiftkalender for offshore og turnusarbeid. Se arbeidsdager, reisedager og fridager automatisk, og eksporter kalenderen til PDF, iPhone eller Google.",
+    "h1": "Skiftkalender for offshore og turnusarbeid",
+    "lede": "En skiftkalender gir deg full oversikt over arbeidsdager og fridager i en gjentakende rotasjon, slik at du alltid vet hvilke dager som er jobb og hvilke som er fri – uten å telle manuelt.",
+    "sections": [
+      {
+        "h2": "Hva er en skiftkalender?",
+        "paragraphs": [
+          "En skiftkalender er en kalender bygget spesielt for turnusarbeid og offshore rotasjon. I stedet for en vanlig kalender der hver dag må vurderes for seg, viser en skiftkalender automatisk hvilke dager som er arbeidsdager, reisedager eller fridager, basert på det gjentakende mønsteret ditt. Du legger inn mønsteret – for eksempel fjorten dager på jobb og tjueåtte dager fri – og startdatoen for en kjent arbeidsperiode, og resten beregnes automatisk.",
+          "Fordi offshore rotasjon og mange andre turnusordninger gjentar seg uendret over lang tid, er en skiftkalender spesielt nyttig sammenlignet med en vanlig kalender: du slipper å oppdatere den manuelt for hver ny syklus, og kan se langt frem i tid med ett blikk."
+        ]
+      },
+      {
+        "h2": "Hvorfor en digital skiftkalender er bedre enn en papirkalender",
+        "paragraphs": [
+          "En papirkalender krever at man teller dager manuelt for hver ny periode, noe som fort blir feilutsatt over flere år. En digital skiftkalender regner i stedet ut hele rotasjonen automatisk fra ett ankerpunkt, og oppdaterer seg selv når man bytter mellom måneds-, to-måneders-, seks-måneders- og årsvisning.",
+          "I tillegg kan en digital skiftkalender eksporteres, skrives ut, deles og synkroniseres med mobilkalenderen din, noe som ikke er mulig med en papirkalender. Endringer som bytter, kurs eller sykdom kan også legges inn som unntak, uten at hele rotasjonsmønsteret må skrives om."
+        ]
+      },
+      {
+        "h2": "Hva skiftkalenderen viser",
+        "paragraphs": [
+          "Skiftkalenderen viser for hver dag om det er en arbeidsdag, reisedag eller fridag, i tillegg til om det er dag- eller nattskift der det er relevant. Du kan også se hvor langt du har kommet i inneværende periode, og når neste skifte mellom arbeid og fri inntreffer.",
+          "For de som har partner, familie eller kolleger på en annen rotasjon, kan en partnerrotasjon vises side om side med din egen skiftkalender, slik at felles fridager blir enkle å se."
+        ]
+      },
+      {
+        "h2": "Vanlige skiftmønstre i offshorebransjen",
+        "paragraphs": [
+          "Noen av de vanligste mønstrene en skiftkalender settes opp med, er:"
+        ],
+        "list": [
+          [
+            "14/28",
+            "fjorten dager på jobb og tjueåtte dager fri."
+          ],
+          [
+            "2/4",
+            "to uker på jobb og fire uker fri."
+          ],
+          [
+            "3/3",
+            "tre uker på jobb og tre uker fri."
+          ],
+          [
+            "2/3",
+            "to uker på jobb og tre uker fri, eller kortere varianter av samme forhold."
+          ]
+        ],
+        "after": [
+          "Alle disse mønstrene – og egendefinerte varianter – kan settes opp på under ett minutt, uten at du trenger å forstå hvordan beregningen gjøres i bakgrunnen."
+        ]
+      },
+      {
+        "h2": "Eksporter skiftkalenderen din",
+        "paragraphs": [
+          "Når skiftkalenderen er satt opp, kan du laste den ned som PDF for utskrift, eller bruke den separate utskriftsknappen. Du kan også eksportere opptil fem år av kalenderen som en ICS-fil, og importere den i Apple Kalender på iPhone, Google Calendar eller Outlook, slik at skiftene dine vises sammen med resten av avtalene dine.",
+          "Skiftkalenderen er selve den visuelle kalenderen, mens rotasjonsplanen beskriver mønsteret den bygger på. Bruk turnusplanleggeren for å sette opp mønsteret fra bunnen av."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Hva er en skiftkalender?",
+        "En skiftkalender viser arbeidsdager, reisedager og fridager i en gjentakende arbeidsrotasjon, basert på et mønster og en startdato du legger inn én gang."
+      ],
+      [
+        "Kan skiftkalenderen vise flere år frem i tid?",
+        "Ja. Fordi kalenderen bygger på ett fast mønster, kan den vise og eksportere arbeidsrotasjonen flere år frem i tid, inkludert skuddår."
+      ],
+      [
+        "Kan jeg bruke skiftkalenderen på mobilen?",
+        "Ja. Eksporter kalenderen som en ICS-fil og importer den i Apple Kalender, Google Calendar eller Outlook på mobilen."
+      ]
+    ],
+    "related": [
+      "turnusplanlegger",
+      "rotasjonsplan",
+      "skiftplan",
+      "offshore-turnus",
+      "offshore-rotation-calendar"
+    ]
+  },
+  {
+    "slug": "rotasjonsplan",
+    "lang": "nb",
+    "keyword": "rotasjonsplan",
+    "title": "Rotasjonsplan for offshore arbeid",
+    "description": "Sett opp en rotasjonsplan for offshore arbeid. Se arbeidsperioder, reisedager og friperioder for hele året, og eksporter planen til PDF eller mobilkalenderen.",
+    "h1": "Rotasjonsplan for offshore arbeid",
+    "lede": "En rotasjonsplan beskriver det faste mønsteret av arbeid og fri som offshore rotasjon bygger på. Sett opp planen én gang, og se hele arbeidsåret – arbeidsperioder, reisedager og friperioder – i én samlet oversikt.",
+    "sections": [
+      {
+        "h2": "Hva er en rotasjonsplan?",
+        "paragraphs": [
+          "En rotasjonsplan er beskrivelsen av hvor lenge man jobber og hvor lenge man har fri i en fast, gjentakende syklus. Offshore rotasjon er den vanligste bruken av begrepet, men samme prinsipp gjelder for andre turnusbaserte yrker på land, som industri og helsevesen. Planen angis vanligvis som to tall, for eksempel 14/28, der det første tallet er lengden på arbeidsperioden og det andre er lengden på friperioden.",
+          "Ved å sette opp rotasjonsplanen digitalt får man en fullstendig oversikt over hele arbeidsåret med én gang, i stedet for å planlegge måned for måned. Dette gjør det enklere å se langt frem i tid, uten å måtte regne manuelt fra siste kjente arbeidsdag."
+        ]
+      },
+      {
+        "h2": "Vanlige offshore rotasjonsplaner",
+        "paragraphs": [
+          "Offshore rotasjon varierer mellom selskap, kontrakt og stilling, men noen rotasjonsplaner går igjen i bransjen:"
+        ],
+        "list": [
+          [
+            "14/28",
+            "fjorten dager på jobb og tjueåtte dager fri, en lang rotasjon med en hel måned fri etter hver arbeidsperiode."
+          ],
+          [
+            "2/4",
+            "to uker på jobb etterfulgt av fire uker fri, en av de mest brukte offshore rotasjonene."
+          ],
+          [
+            "3/3",
+            "tre uker på jobb og tre uker fri, en jevn fordeling som gir forutsigbare overleveringer mellom skift."
+          ],
+          [
+            "2/3",
+            "to uker på jobb og tre uker fri, eller kortere sykluser med samme forhold mellom arbeid og fri."
+          ]
+        ],
+        "after": [
+          "Felles for alle disse rotasjonsplanene er at de bygger på ett fast, gjentakende mønster. Når mønsteret først er lagt inn sammen med en kjent startdato, genereres alle fremtidige – og tidligere – perioder automatisk."
+        ]
+      },
+      {
+        "h2": "Slik setter du opp en rotasjonsplan",
+        "paragraphs": [
+          "Oppsettet krever kun tre valg: om mønsteret telles i dager eller uker, lengden på hver arbeids- og friperiode, og datoen en kjent arbeidsperiode startet. Du kan i tillegg velge dag- eller nattskift, egendefinert arbeidslokasjon og reisemåte for overgangen mellom arbeid og fri.",
+          "Når rotasjonsplanen er lagret, kan du bytte mellom måneds-, to-måneders-, seks-måneders- og årsvisning, og raskt se hvilken dag som helst – enten den ligger neste uke eller om flere år – uten å regne manuelt."
+        ]
+      },
+      {
+        "h2": "Hvorfor en god rotasjonsplan er viktig",
+        "paragraphs": [
+          "En tydelig rotasjonsplan gjør det lettere å planlegge ferie, reise, kurs og familiehendelser rundt arbeidet, fordi fremtidige friperioder er kjent god tid i forveien. Det gjør det også enklere å koordinere med en partner eller familie som har en annen turnus, ved å sammenligne to rotasjonsplaner side om side.",
+          "For arbeidsgivere og team kan en delt rotasjonsplan – uten personlige hendelser eller notater – gjøre det enklere å koordinere overleveringer, uten å dele sensitiv informasjon."
+        ]
+      },
+      {
+        "h2": "Eksporter rotasjonsplanen din",
+        "paragraphs": [
+          "Rotasjonsplanen kan lastes ned som PDF for utskrift, eller skrives ut direkte med den separate utskriftsknappen. Du kan også eksportere opptil fem år av planen som en ICS-fil, og importere den i Apple Kalender, Google Calendar eller Outlook.",
+          "Rotasjonsplanen er selve mønsteret – den ferdige visningen kalles en skiftkalender. Bruk turnusplanleggeren for å sette opp mønsteret fra bunnen av."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Hva er en rotasjonsplan?",
+        "En rotasjonsplan beskriver hvor lenge man jobber og hvor lenge man har fri i en fast, gjentakende syklus, for eksempel 14/28 eller 2/4 for offshore rotasjon."
+      ],
+      [
+        "Hvordan setter jeg opp en offshore rotasjonsplan?",
+        "Velg om mønsteret skal telles i dager eller uker, angi lengden på hver arbeids- og friperiode, og oppgi startdatoen for en kjent arbeidsperiode. Resten beregnes automatisk."
+      ],
+      [
+        "Kan jeg se rotasjonsplanen flere år frem i tid?",
+        "Ja. Rotasjonsplanen kan vises i måneds-, to-måneders-, seks-måneders- og årsvisning, og eksporteres opptil fem år frem i tid."
+      ]
+    ],
+    "related": [
+      "turnusplanlegger",
+      "skiftkalender",
+      "2-4-rotasjon",
+      "14-21-rotasjon",
+      "nordsjoen-turnus"
+    ]
+  },
+  {
+    "slug": "offshore-turnus",
+    "lang": "nb",
+    "keyword": "offshore turnus",
+    "title": "Offshore Turnus",
+    "description": "Hold oversikt over offshore turnus med reisedager, helikopter, dag- og nattskift og friperioder. Gratis kalender med eksport til PDF og mobilkalender.",
+    "h1": "Offshore turnus – oversikt over tur, reise og friperiode",
+    "lede": "Offshore turnus handler om mer enn arbeidsdager. Reise ut og hjem, dag- og nattskift og lange friperioder må henge sammen. Med en turnuskalender ser du hele turen samlet, fra utreise til hjemreise.",
+    "sections": [
+      {
+        "h2": "Hvordan offshore turnus fungerer",
+        "paragraphs": [
+          "På en offshore installasjon jobber mannskapet i faste perioder, ofte kalt turer, før de reiser hjem for en lengre friperiode. Fordi installasjonen er i drift hele døgnet, deles arbeidet i dag- og nattskift, og mannskapene avløser hverandre etter et fast mønster.",
+          "Det faste mønsteret gjør det mulig å regne ut alle fremtidige turer på forhånd. Når du kjenner startdatoen for én tur og lengden på arbeid og fri, kan kalenderen vise hver eneste tur flere år frem i tid."
+        ]
+      },
+      {
+        "h2": "Reisedager og transport",
+        "paragraphs": [
+          "Overgangen mellom fri og arbeid er ofte en egen dag med reise – på norsk sokkel vanligvis med helikopter, ellers med fly, båt, bil, buss eller tog. I kalenderen velger du reisemåte for turnusen, og første og siste dag i hver arbeidsperiode markeres med reiseikon og retning ut eller hjem.",
+          "Du kan også legge inn et reisenotat, for eksempel fast avgangsterminal eller oppmøtetid. Notatet vises når du klikker på en reisedag, slik at praktisk informasjon ligger samlet der du trenger den."
+        ]
+      },
+      {
+        "h2": "Vanlige offshore turnuser",
+        "paragraphs": [
+          "Turnusen avhenger av sokkel, selskap og stilling. Noen av de vanligste er:"
+        ],
+        "list": [
+          [
+            "2-4",
+            "to uker på og fire uker fri, en vanlig turnus på norsk sokkel."
+          ],
+          [
+            "2-3",
+            "to uker på og tre uker fri, ofte brukt i britisk sektor og på enkelte fartøy."
+          ],
+          [
+            "3-3",
+            "tre uker på og tre uker fri, vanlig på enkelte fartøy og internasjonale kontrakter."
+          ],
+          [
+            "Egen turnus",
+            "alle mønstre med flere blokker, for eksempel delte turer eller avspaseringsperioder."
+          ]
+        ],
+        "after": [
+          "Er du usikker på hva som gjelder for deg, er det avtalen eller kontrakten din som avgjør – kalenderen følger mønsteret du legger inn."
+        ]
+      },
+      {
+        "h2": "Livet hjemme mellom turene",
+        "paragraphs": [
+          "Lange friperioder er en av fordelene med offshore turnus, men de krever planlegging. Med friperiodene synlige et helt år frem kan du booke ferie i god tid, avtale foreldremøter og planlegge store hendelser rundt turene.",
+          "Har partneren også turnus eller skiftarbeid, kan begge rotasjonene vises i samme kalender. Kalenderen finner da neste periode der dere begge er hjemme, og hvor mange dager den varer."
+        ]
+      },
+      {
+        "h2": "Turnusen alltid tilgjengelig",
+        "paragraphs": [
+          "På en installasjon eller et fartøy er dekningen ikke alltid god. Etter første besøk med nett fungerer kalenderen også uten internett, og på mobilen kan den legges på hjemskjermen som en app. Da har du turnusen tilgjengelig både offshore og hjemme.",
+          "Turnusdata og innstillinger lagres i nettleseren din og sendes ikke til noen applikasjonsserver. Last ned en JSON-sikkerhetskopi hvis du vil flytte planen til en annen enhet."
+        ]
+      },
+      {
+        "h2": "Endringer underveis i turen",
+        "paragraphs": [
+          "Værforsinkelser, forlenget tur, kurs eller beredskap kan flytte enkeltdager. Slike endringer legger du inn som unntak for de aktuelle dagene, med et valgfritt notat. Grunnturnusen påvirkes ikke, og kalenderen viser både den opprinnelige planen og endringen.",
+          "Når turnusen er oppdatert, kan du eksportere den på nytt som PDF eller ICS, slik at mobilkalenderen alltid viser riktige datoer."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Kan jeg markere helikopterreise i turnusen?",
+        "Ja. Velg helikopter som reisemåte, så markeres første og siste dag i hver arbeidsperiode som reise ut og reise hjem."
+      ],
+      [
+        "Hva er vanlig offshore turnus i Norge?",
+        "To uker på og fire uker fri er en vanlig turnus på norsk sokkel, men avtaler varierer mellom selskaper og stillinger."
+      ],
+      [
+        "Hvordan legger jeg inn en forsinket hjemreise?",
+        "Klikk på dagene det gjelder og legg inn et unntak. Resten av turnusen fortsetter etter det opprinnelige mønsteret."
+      ],
+      [
+        "Fungerer kalenderen offshore uten nett?",
+        "Ja. Etter første besøk med nett fungerer kalenderen uten internett, så du kan sjekke turnusen også med dårlig dekning."
+      ]
+    ],
+    "related": [
+      "2-4-rotasjon",
+      "nordsjoen-turnus",
+      "14-21-rotasjon",
+      "rotasjonsplan",
+      "offshore-rotation"
+    ]
+  },
+  {
+    "slug": "offshore-rotation",
+    "lang": "en",
+    "keyword": "offshore rotation",
+    "title": "Offshore Rotation Explained",
+    "description": "What is an offshore rotation? Learn how hitches, back-to-back crews and common patterns like 2/2, 2/3 and 2/4 work, and plan your own rotation for free.",
+    "h1": "Offshore rotation explained: hitches, crews and patterns",
+    "lede": "An offshore rotation is the fixed cycle of time on an installation or vessel followed by time at home. This guide explains the terms used offshore, how common patterns compare, and how to turn your rotation into a calendar.",
+    "sections": [
+      {
+        "h2": "What is an offshore rotation?",
+        "paragraphs": [
+          "Offshore platforms, drilling rigs and many vessels operate around the clock, so crews work in fixed blocks and then hand over to a relief crew. One block of work is usually called a hitch or a trip, and the full cycle of one hitch plus one home period is the rotation.",
+          "Rotations are written as two numbers: weeks or days on, then weeks or days off. A 2/4 rotation means two weeks on and four weeks off, while 14/21 means fourteen days on and twenty-one days off. The same pattern repeats for months or years, which is what makes it possible to calculate future hitches in advance."
+        ]
+      },
+      {
+        "h2": "Common offshore rotation terms",
+        "paragraphs": [
+          "A few terms come up again and again in offshore work:"
+        ],
+        "list": [
+          [
+            "Hitch",
+            "one continuous period of work offshore, typically two or three weeks."
+          ],
+          [
+            "Back-to-back",
+            "the colleague who holds the same position on the opposite rotation, taking over when you go home."
+          ],
+          [
+            "Crew change",
+            "the day when the outgoing and incoming crews swap, usually by helicopter or vessel."
+          ],
+          [
+            "Equal time",
+            "a rotation where time on equals time off, such as 2/2 or 3/3."
+          ],
+          [
+            "Swing",
+            "a change between day and night shifts in the middle of a hitch."
+          ]
+        ]
+      },
+      {
+        "h2": "How common rotations compare",
+        "paragraphs": [
+          "The share of the year spent offshore depends on the ratio between time on and time off. A 2/4 rotation is a 42-day cycle, so a worker spends about one third of the year offshore, roughly 122 days. A 2/3 rotation is a 35-day cycle and comes to about 146 days offshore per year, while equal-time rotations such as 2/2 or 3/3 mean around half the year offshore.",
+          "Because 35 and 42 are both multiples of seven, hitches on a 2/3 or 2/4 rotation always start on the same weekday. Equal-time rotations measured in whole weeks share that property, which makes travel and childcare easier to plan."
+        ]
+      },
+      {
+        "h2": "Turning a rotation into a calendar",
+        "paragraphs": [
+          "Counting weeks on a wall calendar works for one or two hitches, but errors creep in over a full year. A rotation calendar only needs the pattern and one known start date. From that anchor it calculates every past and future hitch, including leap years, and shows them in month, two-month, six-month or full-year views.",
+          "Travel days can be marked with the transport you use, and each work day can be set as a day or night shift. Single-day exceptions cover changes such as training, standby or a delayed crew change without altering the underlying rotation."
+        ]
+      },
+      {
+        "h2": "Sharing your rotation with family",
+        "paragraphs": [
+          "Family members often need the rotation as much as the worker does. The calendar can be exported as a one-page PDF to put on the fridge, or as an ICS file that imports into Apple Calendar, Google Calendar or Outlook on a partner's phone.",
+          "If a partner also works shifts, both rotations can be shown in the same calendar, and it highlights the next period when you are both at home."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "What does 2/4 mean in offshore work?",
+        "It means two weeks working offshore followed by four weeks at home, repeating continuously. It is the same cycle as 14/28 counted in days."
+      ],
+      [
+        "What is a back-to-back?",
+        "Your back-to-back is the person in the same role on the opposite rotation, who covers your position while you are at home."
+      ],
+      [
+        "How many days a year do you work on a 2/3 rotation?",
+        "A 2/3 rotation is a 35-day cycle with 14 working days, which comes to about 146 days offshore per year."
+      ]
+    ],
+    "related": [
+      "offshore-rotation-calendar",
+      "crew-rotation",
+      "offshore-work-schedule",
+      "offshore-shift-plan",
+      "offshore-turnus"
+    ]
+  },
+  {
+    "slug": "2-4-rotasjon",
+    "lang": "nb",
+    "keyword": "2-4 rotasjon",
+    "title": "2-4 Rotasjon",
+    "description": "Alt om 2-4 rotasjon offshore: to uker på, fire uker fri. Se hvor mange arbeidsdager det blir per år, og sett opp 2-4 turnusen din i en gratis kalender.",
+    "h1": "2-4 rotasjon: to uker på og fire uker fri",
+    "lede": "2-4 rotasjon betyr to uker på jobb etterfulgt av fire uker fri. Det er en vanlig offshore turnus på norsk sokkel, og den gir en svært forutsigbar arbeidshverdag når du først kjenner mønsteret.",
+    "sections": [
+      {
+        "h2": "Hva er 2-4 rotasjon?",
+        "paragraphs": [
+          "I en 2-4 rotasjon jobber du sammenhengende i fjorten dager, for eksempel på en plattform eller et fartøy, og har deretter tjueåtte dager fri. Mønsteret gjentas uten opphold, slik at hver syklus er nøyaktig seks uker lang. Rotasjonen kalles også 14/28 når den telles i dager.",
+          "Fordi friperioden er dobbelt så lang som arbeidsperioden, gir 2-4 rotasjon mye sammenhengende fritid. Til gjengjeld er arbeidsdagene lange, og turen innebærer ofte både dag- og nattskift."
+        ]
+      },
+      {
+        "h2": "Hvor mange arbeidsdager blir det per år?",
+        "paragraphs": [
+          "En syklus i 2-4 rotasjon varer 42 dager. Et år på 365 dager gir dermed omtrent 8,7 turer og rundt 122 arbeidsdager offshore – omtrent en tredjedel av året. Det nøyaktige tallet varierer fra år til år, avhengig av hvor i syklusen året starter.",
+          "Fordi 42 er delelig med sju, starter alle turene dine på samme ukedag. Starter du en tur på en onsdag, starter også neste tur seks uker senere på en onsdag. Det gjør det enkelt å planlegge faste aktiviteter hjemme."
+        ]
+      },
+      {
+        "h2": "Slik setter du opp 2-4 rotasjon i kalenderen",
+        "paragraphs": [
+          "Oppsettet tar under ett minutt:"
+        ],
+        "list": [
+          [
+            "Enhet",
+            "velg uker."
+          ],
+          [
+            "Mønster",
+            "legg inn 2 uker arbeid og 4 uker fri."
+          ],
+          [
+            "Startdato",
+            "velg første dag i en tur du kjenner, for eksempel forrige utreise."
+          ],
+          [
+            "Reise",
+            "velg helikopter eller annen reisemåte, så markeres utreise og hjemreise automatisk."
+          ]
+        ],
+        "after": [
+          "Kalenderen regner deretter ut alle tidligere og fremtidige turer, og du kan se hele året i årsvisning."
+        ]
+      },
+      {
+        "h2": "Planlegg friperiodene",
+        "paragraphs": [
+          "Fire uker fri gir rom for lange reiser, prosjekter hjemme og tid med familien. Når alle friperiodene er synlige et år frem, kan du bestille ferie tidlig, samtidig som du ser nøyaktig hvilken dag du må være tilbake.",
+          "Har partneren din en annen turnus, kan begge mønstrene legges inn. Kalenderen viser da neste periode der dere begge er hjemme, og hvor lang den er."
+        ]
+      },
+      {
+        "h2": "2-4 rotasjon og ferieplanlegging",
+        "paragraphs": [
+          "Med 2-4 rotasjon har du allerede fire uker fri etter hver tur, og mange bruker disse periodene til lengre reiser. I årsvisningen ser du alle friperiodene samtidig, og kan raskt se hvilke som faller i skoleferier, høytider eller andre viktige perioder.",
+          "Reisedagene markeres som første og siste dag i arbeidsperioden. Regner avtalen din reisedagene annerledes, kan du justere startdatoen eller legge reisen inn som egne blokker i mønsteret, slik at kalenderen viser turen slik du faktisk opplever den."
+        ]
+      },
+      {
+        "h2": "Når turnusen endres",
+        "paragraphs": [
+          "Bytter, kurs, beredskap eller værforsinkelser kan endre enkeltdager. Legg dem inn som unntak på de aktuelle dagene. Unntakene påvirker ikke selve 2-4 mønsteret, og kalenderen viser fortsatt grunnrotasjonen når du klikker på en dag.",
+          "Etter endringer kan du eksportere en ny PDF eller ICS-fil, slik at både utskrift og mobilkalender viser riktige datoer."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Er 2-4 rotasjon det samme som 14/28?",
+        "Ja. Begge betyr fjorten dager arbeid og tjueåtte dager fri, bare telt i henholdsvis uker og dager."
+      ],
+      [
+        "Hvor mange turer blir det i året med 2-4 rotasjon?",
+        "Omtrent 8,7 turer per år, siden hver syklus er 42 dager. Det gir rundt 122 arbeidsdager offshore."
+      ],
+      [
+        "Starter turene alltid på samme ukedag?",
+        "Ja. En 2-4 syklus er nøyaktig seks uker, så hver tur starter på samme ukedag som forrige."
+      ],
+      [
+        "Kan jeg se hvilke friperioder som faller i skoleferien?",
+        "Ja. Bruk årsvisningen, så ser du alle friperiodene i året samtidig og kan sammenligne dem med skoleferier og høytider."
+      ]
+    ],
+    "related": [
+      "14-21-rotasjon",
+      "offshore-turnus",
+      "nordsjoen-turnus",
+      "rotasjonsplan",
+      "turnusplan"
+    ]
+  },
+  {
+    "slug": "14-21-rotasjon",
+    "lang": "nb",
+    "keyword": "14-21 rotasjon",
+    "title": "14-21 Rotasjon",
+    "description": "14-21 rotasjon: fjorten dager på og tjueen dager fri. Se syklus, arbeidsdager per år og hvordan du setter opp turnusen i en gratis skiftkalender.",
+    "h1": "14-21 rotasjon: fjorten dager på og tjueen dager fri",
+    "lede": "14-21 rotasjon, også kalt 2-3 rotasjon, betyr fjorten dager på jobb og tjueen dager fri. Rotasjonen er vanlig i britisk sektor av Nordsjøen og på mange fartøy, og gir flere arbeidsdager per år enn 2-4.",
+    "sections": [
+      {
+        "h2": "Hva er 14-21 rotasjon?",
+        "paragraphs": [
+          "I en 14-21 rotasjon jobber du i to uker og har deretter tre uker fri. Hver syklus er dermed fem uker, eller 35 dager. Rotasjonen skrives ofte som 2/3 eller 2-3 når den telles i uker, og som 14/21 når den telles i dager.",
+          "Sammenlignet med 2-4 rotasjon er friperioden én uke kortere, mens arbeidsperioden er like lang. Det gir flere turer i løpet av et år, men fortsatt tre sammenhengende uker hjemme etter hver tur."
+        ]
+      },
+      {
+        "h2": "Arbeidsdager og turer per år",
+        "paragraphs": [
+          "Med en syklus på 35 dager blir det omtrent 10,4 turer per år, og rundt 146 arbeidsdager. Det tilsvarer omtrent 40 prosent av året, mot omtrent en tredjedel i en 2-4 rotasjon.",
+          "Siden 35 er delelig med sju, starter hver tur på samme ukedag. Det gjør det enklere å planlegge faste avtaler, barnehagehenting og reise rundt turnusen."
+        ]
+      },
+      {
+        "h2": "14-21 sammenlignet med andre rotasjoner",
+        "paragraphs": [
+          "Slik står 14-21 rotasjon seg mot andre vanlige mønstre:"
+        ],
+        "list": [
+          [
+            "14-21 (2-3)",
+            "35 dagers syklus, rundt 146 arbeidsdager per år."
+          ],
+          [
+            "14-28 (2-4)",
+            "42 dagers syklus, rundt 122 arbeidsdager per år."
+          ],
+          [
+            "14-14 (2-2)",
+            "28 dagers syklus, rundt halve året på jobb."
+          ],
+          [
+            "21-21 (3-3)",
+            "42 dagers syklus, rundt halve året på jobb med lengre turer."
+          ]
+        ],
+        "after": [
+          "Tallene er avrundede gjennomsnitt; det nøyaktige antallet avhenger av hvor i syklusen året starter."
+        ]
+      },
+      {
+        "h2": "Sett opp 14-21 rotasjon i kalenderen",
+        "paragraphs": [
+          "Velg dager som enhet, legg inn 14 dager arbeid og 21 dager fri, og angi startdatoen for en tur du kjenner. Alternativt kan du velge uker og legge inn 2 og 3. Resultatet blir det samme.",
+          "Deretter kan du velge dag- eller nattskift, reisemåte for utreise og hjemreise, og eventuelle egne blokker – for eksempel en uke dagskift og en uke nattskift i løpet av turen."
+        ]
+      },
+      {
+        "h2": "Bytte fra 2-4 til 14-21 rotasjon",
+        "paragraphs": [
+          "Mange opplever å bytte turnus når de skifter arbeidsgiver, installasjon eller kontrakt. Går du fra 2-4 til 14-21, endrer du bare mønsteret og angir startdatoen for første tur i den nye turnusen. Kalenderen regner deretter ut alle nye turer automatisk.",
+          "Unntak og personlige hendelser er knyttet til datoer, og beholdes når mønsteret endres. Har du for eksempel lagt inn et kurs eller en ferie, ligger det fortsatt på riktig dato etter byttet.",
+          "Etter byttet bør du eksportere en ny ICS-fil eller PDF, slik at mobilkalenderen og utskriften viser den nye turnusen."
+        ]
+      },
+      {
+        "h2": "Del 14-21 turnusen med familien",
+        "paragraphs": [
+          "En ferdig 14-21 turnus kan lastes ned som PDF, skrives ut eller eksporteres som ICS-fil til Apple Kalender, Google Calendar eller Outlook. Eksporten kan dekke opptil fem år.",
+          "Personlige hendelser og notater holdes utenfor delte eksporter, så du kan dele selve turnusen uten å dele private avtaler."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Er 14-21 og 2-3 rotasjon det samme?",
+        "Ja. Begge betyr to uker eller fjorten dager arbeid, etterfulgt av tre uker eller tjueen dager fri."
+      ],
+      [
+        "Hvor mange arbeidsdager gir 14-21 rotasjon?",
+        "Rundt 146 dager per år, siden hver 35-dagers syklus har fjorten arbeidsdager."
+      ],
+      [
+        "Kan jeg ha dag- og nattskift i en 14-21 rotasjon?",
+        "Ja. Del arbeidsperioden i egne blokker for dagskift og nattskift, så viser kalenderen riktig skift for hver dag."
+      ],
+      [
+        "Hva skjer med unntakene mine hvis jeg bytter turnus?",
+        "Unntak og personlige hendelser er knyttet til datoer og beholdes når du endrer mønsteret."
+      ]
+    ],
+    "related": [
+      "2-4-rotasjon",
+      "nordsjoen-turnus",
+      "offshore-turnus",
+      "skiftplan",
+      "offshore-rotation"
+    ]
+  },
+  {
+    "slug": "nordsjoen-turnus",
+    "lang": "nb",
+    "keyword": "Nordsjøen turnus",
+    "title": "Turnus i Nordsjøen",
+    "description": "Turnus i Nordsjøen: vanlige rotasjoner på norsk og britisk sokkel, helikopterreiser og værforsinkelser. Planlegg turnusen din i en gratis kalender.",
+    "h1": "Turnus i Nordsjøen – planlegg turer, reise og fri",
+    "lede": "Arbeid i Nordsjøen følger faste turnuser, men vær, helikopterlogistikk og skiftbytter gjør hverdagen mindre forutsigbar enn mønsteret tilsier. En turnuskalender gir deg grunnplanen og plass til endringene.",
+    "sections": [
+      {
+        "h2": "Turnus på norsk og britisk sokkel",
+        "paragraphs": [
+          "På norsk sokkel er to uker på og fire uker fri en vanlig turnus for mange stillinger på faste installasjoner. I britisk sektor er to uker på og tre uker fri vanlig, mens fartøy og borerigger ofte har egne avtaler. Turnusen kan også variere mellom fast ansatte, innleide og kontraktører.",
+          "Uansett hvilken sokkel du jobber på, er prinsippet det samme: et fast mønster av arbeid og fri som gjentar seg. Når mønsteret er lagt inn i kalenderen, kan alle fremtidige turer regnes ut automatisk."
+        ]
+      },
+      {
+        "h2": "Helikopter og reisedager",
+        "paragraphs": [
+          "De fleste turer til og fra installasjoner i Nordsjøen går med helikopter fra baser langs kysten. Utreise- og hjemreisedagen er ofte egne dager i turnusen, og kan merkes med helikopterikon og retning i kalenderen.",
+          "Et reisenotat kan inneholde praktisk informasjon, som avgangsbase eller oppmøtetid. Notatet vises når du klikker på reisedagen, slik at du har det for hånden før hver tur."
+        ]
+      },
+      {
+        "h2": "Når været forsinker turen",
+        "paragraphs": [
+          "Tåke, sterk vind og høye bølger kan stoppe helikoptertrafikken, og da kan en tur bli forlenget med én eller flere dager. Slike endringer legger du inn som unntak på de aktuelle dagene, med et notat om årsaken.",
+          "Unntakene endrer ikke grunnturnusen. Neste tur starter fortsatt etter det opprinnelige mønsteret, og kalenderen viser både planen og avviket når du klikker på en dag."
+        ]
+      },
+      {
+        "h2": "Dag- og nattskift på installasjonen",
+        "paragraphs": [
+          "Installasjoner i Nordsjøen er i drift hele døgnet, så mange jobber både dag- og nattskift i løpet av en tur. Kalenderen viser skiftet for hver arbeidsdag, og markerer dagen der du bytter fra dag til natt eller motsatt.",
+          "Kalenderen viser også neste lokale klokkeomstilling. Faller den inn i en nattskiftperiode, blir nattskiftet den natten en time kortere eller lengre."
+        ]
+      },
+      {
+        "h2": "Kontraktører og nye oppdrag",
+        "paragraphs": [
+          "Mange i Nordsjøen jobber som kontraktører, med oppdrag som varierer i lengde og turnus. Når et nytt oppdrag starter, endrer du mønsteret og startdatoen, og kalenderen regner ut alle nye turer. Unntak og personlige hendelser beholdes på sine datoer.",
+          "Enkeltstående avvik, som en forlenget første tur eller en ekstra kursdag, legges inn som unntak på de aktuelle dagene. Grunnmønsteret forblir uendret, slik at neste tur starter etter planen."
+        ]
+      },
+      {
+        "h2": "Planlegg livet på land",
+        "paragraphs": [
+          "Med alle friperiodene synlige et år frem kan du planlegge ferie, høytider og familiebesøk i god tid. Eksporter turnusen som ICS-fil til mobilkalenderen, eller skriv ut en PDF til kjøleskapet, slik at hele familien vet når du er hjemme.",
+          "Har partneren din også turnus, viser kalenderen neste periode der dere begge er hjemme."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Hvilken turnus er vanlig i Nordsjøen?",
+        "På norsk sokkel er to uker på og fire uker fri vanlig, mens to uker på og tre uker fri er vanlig i britisk sektor. Avtaler varierer mellom selskaper og stillinger."
+      ],
+      [
+        "Hvordan registrerer jeg en værforsinket hjemreise?",
+        "Legg inn et unntak på dagene det gjelder, gjerne med et notat. Grunnturnusen og neste tur påvirkes ikke."
+      ],
+      [
+        "Kan kalenderen vise helikopterreiser?",
+        "Ja. Velg helikopter som reisemåte, så markeres utreise og hjemreise med ikon og retning."
+      ],
+      [
+        "Kan jeg bytte turnus midt i året?",
+        "Ja. Endre mønsteret og startdatoen, så regner kalenderen ut alle nye turer. Unntak og personlige hendelser beholdes på sine datoer."
+      ]
+    ],
+    "related": [
+      "offshore-turnus",
+      "2-4-rotasjon",
+      "14-21-rotasjon",
+      "skiftplan",
+      "offshore-calendar"
+    ]
+  },
+  {
+    "slug": "crew-rotation",
+    "lang": "en",
+    "keyword": "crew rotation",
+    "title": "Crew Rotation Calendar",
+    "description": "Plan a crew rotation calendar for offshore, maritime or remote-site work. Track hitches, crew changes, travel days and back-to-back rotations for free.",
+    "h1": "Crew rotation calendar for offshore and remote crews",
+    "lede": "Crew rotation keeps a site running around the clock: one crew works while the other rests at home. A crew rotation calendar shows exactly when you are on, when you travel and when your back-to-back takes over.",
+    "sections": [
+      {
+        "h2": "What is crew rotation?",
+        "paragraphs": [
+          "Crew rotation is the system of alternating crews on sites that never stop, such as offshore installations, drilling rigs, ships, remote mines and construction camps. Each position is usually covered by at least two people on opposite rotations, so that one is always on site while the other is at home.",
+          "Because each crew follows a fixed repeating pattern, the dates of every future crew change can be worked out in advance. That predictability is what makes long-term planning possible, both for the employer and for the people on the rotation."
+        ]
+      },
+      {
+        "h2": "Crew changes and travel days",
+        "paragraphs": [
+          "The crew change is the moment the outgoing and incoming crews swap. Depending on the site, crews travel by helicopter, vessel, plane, bus, train or car. In the calendar you choose the transport used on your rotation, and the first and last day of each work block are marked as travel out and travel home.",
+          "A travel note can hold details such as the departure terminal or check-in time, and appears when you open a travel day."
+        ]
+      },
+      {
+        "h2": "Working with your back-to-back",
+        "paragraphs": [
+          "Your back-to-back is the colleague who covers your position while you are at home. On equal-time rotations such as 2/2 or 3/3, your work blocks fit exactly into each other's home blocks. On rotations like 2/4, a position is often shared between three people, or covered by relief staff.",
+          "Knowing the exact dates of your crew changes makes handovers easier to prepare, and helps when arranging swaps. Swaps are entered as exceptions on the affected days, so the base rotation stays intact."
+        ]
+      },
+      {
+        "h2": "Common crew rotation patterns",
+        "paragraphs": [
+          "Patterns differ between industries and regions. Some of the most common are:"
+        ],
+        "list": [
+          [
+            "2/2",
+            "two weeks on, two weeks off, common on vessels and international contracts."
+          ],
+          [
+            "2/3",
+            "two weeks on, three weeks off, widely used in the UK North Sea."
+          ],
+          [
+            "2/4",
+            "two weeks on, four weeks off, common on the Norwegian continental shelf."
+          ],
+          [
+            "3/3 and 4/4",
+            "longer equal-time hitches, typical for some vessels and remote sites."
+          ]
+        ],
+        "after": [
+          "Any of these, or a custom multi-block pattern, can be entered in days or weeks."
+        ]
+      },
+      {
+        "h2": "Sharing the rotation at home",
+        "paragraphs": [
+          "A crew rotation affects the whole household. Export the calendar as a PDF for the fridge, or as an ICS file covering up to five years that imports into Apple Calendar, Google Calendar or Outlook. Personal events stay out of shared exports.",
+          "If your partner also works shifts, add their pattern to the same calendar to see the next period when you are both at home."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "What is a crew change?",
+        "A crew change is the day the outgoing crew hands over to the incoming crew and travels home, usually by helicopter or vessel offshore."
+      ],
+      [
+        "Can I record a swap with my back-to-back?",
+        "Yes. Enter the swapped days as exceptions. Only those days change, and the rest of the rotation follows the original pattern."
+      ],
+      [
+        "Does the calendar work for onshore remote sites?",
+        "Yes. Any repeating pattern can be entered, and the work location can be set to onshore."
+      ]
+    ],
+    "related": [
+      "offshore-rotation",
+      "rotation-calendar",
+      "work-rotation",
+      "offshore-work-schedule",
+      "offshore-rotation-calendar"
+    ]
+  },
+  {
+    "slug": "shift-planner",
+    "lang": "en",
+    "keyword": "shift planner",
+    "title": "Free Shift Planner",
+    "description": "Free shift planner for day and night shifts, swings and exceptions. Build your rotation once and export it to PDF, Google Calendar, iPhone or Outlook.",
+    "h1": "Free shift planner for day, night and rotating shifts",
+    "lede": "A shift planner turns a repeating shift pattern into a clear calendar. Set up day and night shifts, see every shift change at a glance and keep track of exceptions without rewriting your schedule.",
+    "sections": [
+      {
+        "h2": "What does a shift planner do?",
+        "paragraphs": [
+          "A shift planner calculates which days you work and which shift you are on, based on one repeating pattern and a known start date. Instead of copying shifts into a calendar week by week, you describe the pattern once and the planner generates every future shift automatically.",
+          "That works for offshore hitches, continuous process plants, hospitals, emergency services and any other workplace that runs around the clock. The pattern can be counted in days or weeks and can contain as many blocks as needed."
+        ]
+      },
+      {
+        "h2": "Day shifts, night shifts and swings",
+        "paragraphs": [
+          "Many rotations split a work period into day and night shifts. In the planner you add separate blocks for day shifts and night shifts, followed by the time off. Each work day then shows a sun or moon icon for its shift.",
+          "The day you switch from days to nights, or back, is highlighted as a shift change. That makes it easy to spot the most demanding days and plan sleep, meals and travel around them."
+        ]
+      },
+      {
+        "h2": "Handling exceptions",
+        "paragraphs": [
+          "Real schedules change: a training course, standby duty, on-call period, leave or sick day can replace a planned shift. Each day can carry an exception with an optional note. The exception applies to that day only, and the rest of the plan keeps following the original pattern.",
+          "Opening a day shows both the base rotation and any exception, so it is always clear what was planned and what changed."
+        ]
+      },
+      {
+        "h2": "Daylight saving and night shifts",
+        "paragraphs": [
+          "The planner shows the next local clock change for your time zone. When the clocks change during a night shift, that shift becomes an hour shorter or longer, which matters for pay, rest time and handovers.",
+          "Knowing the date in advance helps you check whether one of your night shifts is affected, long before it happens."
+        ]
+      },
+      {
+        "h2": "Planning ahead with the year view",
+        "paragraphs": [
+          "The month view is ideal for the coming weeks, but the full-year view shows the rhythm of your shifts at a glance. Long stretches of time off, clusters of night shifts and upcoming shift changes are easy to spot, which helps when booking holidays or agreeing on family plans months in advance.",
+          "Because the pattern is calculated rather than typed in, the year view is always correct, including leap years, no matter how far ahead you look."
+        ]
+      },
+      {
+        "h2": "Export and print your shifts",
+        "paragraphs": [
+          "Download a one-page PDF or print the plan directly. Export an ICS file covering up to five years to add your shifts to Apple Calendar, Google Calendar or Outlook, with different colours for day and night shifts.",
+          "Shift data is stored in your browser and is never sent to an application server. No account is needed."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Can I plan both day and night shifts?",
+        "Yes. Add day and night shifts as separate blocks in the pattern, and the planner shows the right shift for each work day."
+      ],
+      [
+        "Do I need an account?",
+        "No. The shift planner works in your browser without an account, and your data stays in the browser."
+      ],
+      [
+        "Can I export my shifts to my phone?",
+        "Yes. Download the ICS file and import it into Apple Calendar, Google Calendar or Outlook."
+      ],
+      [
+        "How far ahead can I see my shifts?",
+        "As far as you like. The calendar calculates every shift from the pattern, and ICS export covers up to five years at a time."
+      ]
+    ],
+    "related": [
+      "offshore-shift-plan",
+      "rotation-calendar",
+      "free-shift-calendar",
+      "work-rotation",
+      "skiftplan"
+    ]
+  },
+  {
+    "slug": "rotation-calendar",
+    "lang": "en",
+    "keyword": "rotation calendar",
+    "title": "Rotation Calendar",
+    "description": "Rotation calendar for any repeating work pattern. Enter your rotation once and see every work and rest period in month, six-month or full-year views.",
+    "h1": "Rotation calendar for any repeating work pattern",
+    "lede": "A rotation calendar shows a repeating work schedule as real dates. Whether you work 2/4 offshore, 7 on 7 off onshore or a custom pattern, the calendar fills in every work and rest period for years ahead.",
+    "sections": [
+      {
+        "h2": "How a rotation calendar works",
+        "paragraphs": [
+          "Every rotation calendar starts from two pieces of information: the repeating pattern and one known date in it. The pattern describes how long each block of work and rest lasts. The known date anchors the pattern to the real calendar, for example the first day of your current work block.",
+          "From that anchor, the calendar calculates every block forwards and backwards in time. Leap years and month lengths are handled automatically, so the schedule stays correct no matter how far ahead you look."
+        ]
+      },
+      {
+        "h2": "Patterns you can enter",
+        "paragraphs": [
+          "The pattern can be counted in days or in weeks, and can contain several blocks. Examples include:"
+        ],
+        "list": [
+          [
+            "Simple two-block rotations",
+            "such as 2/2, 2/3, 2/4, 3/3 or 7 on 7 off."
+          ],
+          [
+            "Split work blocks",
+            "such as one week of day shifts, one week of nights, then time off."
+          ],
+          [
+            "Long cycles",
+            "such as 4 weeks on and 4 weeks off on remote sites."
+          ],
+          [
+            "Mixed blocks",
+            "with travel, training or standby built into the cycle."
+          ]
+        ],
+        "after": [
+          "Each block has a status and an optional label, so the calendar can show exactly what each day means."
+        ]
+      },
+      {
+        "h2": "Views for every planning horizon",
+        "paragraphs": [
+          "Switch between month, two-month, six-month and full-year views. The month view is best for the coming weeks, while the year view shows the whole rhythm of the rotation and makes long home periods easy to find.",
+          "The progress panel shows where you are in the current block, for example day 9 of 14, and how much of the period is complete."
+        ]
+      },
+      {
+        "h2": "Comparing two rotations",
+        "paragraphs": [
+          "When two people in the same household work different rotations, finding shared time off is surprisingly hard. Add a partner pattern to the calendar, and every day shows whether your partner is at work or at home.",
+          "The calendar also shows the next stretch of shared home days and how long it lasts, looking up to two years ahead."
+        ]
+      },
+      {
+        "h2": "Changing your rotation",
+        "paragraphs": [
+          "Rotations change when you start a new contract, move to another site or swap crews. In the calendar you simply edit the pattern and the start date, and every future period is recalculated immediately.",
+          "Day exceptions and personal events are stored against their dates, so they stay in place when the pattern changes. After a change, export a fresh ICS file or PDF so that your phone and printouts match the new rotation."
+        ]
+      },
+      {
+        "h2": "Keeping your rotation calendar",
+        "paragraphs": [
+          "The calendar runs in your browser, works offline after the first visit and can be installed on a phone like an app. Keep a JSON backup, print a PDF, or export an ICS file covering up to five years for Apple Calendar, Google Calendar or Outlook.",
+          "The calendar is free and open source, and no account is required."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "What information do I need to start?",
+        "Only your repeating pattern and the start date of one known work block. Everything else is calculated automatically."
+      ],
+      [
+        "Can the rotation calendar handle custom patterns?",
+        "Yes. Patterns can have several blocks counted in days or weeks, each with its own status and label."
+      ],
+      [
+        "Does it work offline?",
+        "Yes. After the first online visit, the installed app and calendar work offline."
+      ],
+      [
+        "What happens to my exceptions if I change the pattern?",
+        "They stay on their dates. Exceptions and personal events are stored by date and are kept when the rotation changes."
+      ]
+    ],
+    "related": [
+      "offshore-rotation-calendar",
+      "offshore-calendar",
+      "crew-rotation",
+      "shift-planner",
+      "free-shift-calendar"
+    ]
+  },
+  {
+    "slug": "offshore-calendar",
+    "lang": "en",
+    "keyword": "offshore calendar",
+    "title": "Offshore Calendar",
+    "description": "An offshore calendar for platform, rig and vessel crews. See hitches, helicopter travel days, day and night shifts and home time in one free calendar.",
+    "h1": "Offshore calendar for platform, rig and vessel crews",
+    "lede": "An offshore calendar shows your whole working life at sea in one place: hitches, crew-change travel, day and night shifts and the time at home in between. Set it up once and it keeps itself up to date.",
+    "sections": [
+      {
+        "h2": "What an offshore calendar shows",
+        "paragraphs": [
+          "Each day in the calendar is coloured by its status: offshore work, travel, or home. Work days carry a sun or moon icon for the day or night shift, and travel days show the transport you use, such as helicopter, vessel or plane, with the direction of travel.",
+          "Personal events can be added on top of the rotation, and day exceptions such as training, standby, leave or sick days are shown with their own colour, so the calendar always reflects reality."
+        ]
+      },
+      {
+        "h2": "Built around your hitch",
+        "paragraphs": [
+          "Offshore life is organised around hitches, not calendar months. The calendar therefore shows where you are in the current hitch, for example day 6 of 14, together with a progress bar and the date of the next change between work and home.",
+          "That answers the most common question at a glance, both for you and for family at home: how many days until the next crew change?"
+        ]
+      },
+      {
+        "h2": "Travel offshore and home",
+        "paragraphs": [
+          "Choose your usual transport and the first and last day of each work block are marked as travel out and travel home. A travel note can hold details such as the heliport, check-in time or vessel name.",
+          "If weather or logistics move a crew change, mark the affected days as exceptions. The base rotation is not changed, so the next hitch still starts on the planned date."
+        ]
+      },
+      {
+        "h2": "Time zones and clock changes",
+        "paragraphs": [
+          "The calendar shows the current local time and the next daylight saving clock change for your time zone. Night shifts that span the clock change are an hour shorter or longer, which can affect rest time and handovers.",
+          "Knowing the date in advance makes it easy to check whether a night shift will be affected."
+        ]
+      },
+      {
+        "h2": "Your partner’s rotation in the same calendar",
+        "paragraphs": [
+          "Offshore households often juggle two schedules. Add your partner’s rotation, counted in days or weeks, and every day in the calendar shows whether your partner is at work or at home.",
+          "The calendar also finds the next stretch of days when you are both at home, looking up to two years ahead, and tells you how long it lasts – ideal for planning holidays together."
+        ]
+      },
+      {
+        "h2": "Take the offshore calendar with you",
+        "paragraphs": [
+          "Install the calendar on your phone as a web app and it works offline after the first visit – useful on installations with limited connectivity. Export an ICS file for Apple Calendar, Google Calendar or Outlook, or print a one-page PDF.",
+          "Your data stays in the browser and is not sent to an application server."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Can the offshore calendar work without internet?",
+        "Yes. After the first online visit, the installed calendar works offline, which suits installations with limited connectivity."
+      ],
+      [
+        "Can I mark helicopter travel days?",
+        "Yes. Choose helicopter as transport, and the first and last day of each hitch are marked as travel out and travel home."
+      ],
+      [
+        "Does the calendar show daylight saving changes?",
+        "Yes. It shows the next local clock change, so you can see whether a night shift is affected."
+      ],
+      [
+        "Can I see when my partner and I are both at home?",
+        "Yes. Add your partner’s rotation, and the calendar shows the next shared home period and how many days it lasts."
+      ]
+    ],
+    "related": [
+      "offshore-rotation-calendar",
+      "offshore-work-schedule",
+      "offshore-shift-plan",
+      "crew-rotation",
+      "nordsjoen-turnus"
+    ]
+  },
+  {
+    "slug": "offshore-work-schedule",
+    "lang": "en",
+    "keyword": "offshore work schedule",
+    "title": "Offshore Work Schedule Planner",
+    "description": "Plan your offshore work schedule. Compare 2/2, 2/3, 2/4 and 3/3 rotations by days worked per year, and build your own schedule in a free calendar.",
+    "h1": "Offshore work schedule: compare rotations and plan ahead",
+    "lede": "An offshore work schedule decides how much of the year you spend at sea and how much at home. Compare the most common rotations, see what they mean in days per year, and turn your own schedule into a calendar.",
+    "sections": [
+      {
+        "h2": "How offshore work schedules are built",
+        "paragraphs": [
+          "Most offshore work schedules consist of one block of work followed by one block at home, repeated without a break. The length of each block depends on the region, the employer, the type of installation and the role. Some schedules also split the work block into day and night shifts.",
+          "Because the blocks repeat exactly, the whole schedule can be calculated from one known start date. That is what allows you to see every hitch and every home period years ahead."
+        ]
+      },
+      {
+        "h2": "Days offshore per year by rotation",
+        "paragraphs": [
+          "The ratio between time on and time off decides how many days a year you spend offshore. Rounded averages:"
+        ],
+        "list": [
+          [
+            "2/4 (14/28)",
+            "42-day cycle, about 122 days offshore per year."
+          ],
+          [
+            "2/3 (14/21)",
+            "35-day cycle, about 146 days offshore per year."
+          ],
+          [
+            "2/2 (14/14)",
+            "28-day cycle, about 183 days offshore per year."
+          ],
+          [
+            "3/3 (21/21)",
+            "42-day cycle, about 183 days offshore per year, in longer hitches."
+          ]
+        ],
+        "after": [
+          "The exact number varies from year to year depending on where the cycle falls on 1 January."
+        ]
+      },
+      {
+        "h2": "Planning life around the schedule",
+        "paragraphs": [
+          "With every home period visible a year ahead, it becomes easier to book holidays early, plan school events and arrange family visits. The full-year view shows the rhythm of the schedule at a glance, while the month view shows the coming weeks in detail.",
+          "If your partner also works a rotation, adding their pattern shows the next stretch of days when you are both at home."
+        ]
+      },
+      {
+        "h2": "When the schedule changes",
+        "paragraphs": [
+          "A delayed crew change, extra training or an extended hitch changes individual days but not the underlying rotation. Mark those days as exceptions with an optional note. When you open a day, the calendar shows both the planned rotation and the change.",
+          "If your rotation itself changes, for example when you start a new contract, edit the pattern and start date and the whole calendar is recalculated."
+        ]
+      },
+      {
+        "h2": "Weekdays and travel planning",
+        "paragraphs": [
+          "The cycle length also decides whether your hitches start on the same weekday. Cycles of 28, 35 and 42 days are all multiples of seven, so on 2/2, 2/3, 2/4 and 3/3 rotations every hitch starts on the same weekday as the last one.",
+          "That makes recurring commitments at home, such as school runs, sports or training, much easier to plan, and helps when booking regular travel to the heliport or port."
+        ]
+      },
+      {
+        "h2": "Exporting your work schedule",
+        "paragraphs": [
+          "Export the schedule as an ICS file for Apple Calendar, Google Calendar or Outlook, covering one to five years. You can choose to include only work periods or both work and home periods. A one-page PDF and direct printing are also available.",
+          "Personal events stay out of shared exports, so only the work schedule itself is shared."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Which offshore rotation gives the most time at home?",
+        "Of the common patterns, 2/4 gives the most time at home: about 122 days offshore per year, or roughly one third."
+      ],
+      [
+        "Can I export only my work days?",
+        "Yes. The ICS export can include only work periods, or both work and home periods."
+      ],
+      [
+        "What if I change contract?",
+        "Edit the pattern and start date, and the calendar recalculates every future period automatically."
+      ],
+      [
+        "Do my hitches always start on the same weekday?",
+        "On 2/2, 2/3, 2/4 and 3/3 rotations, yes, because the cycle lengths of 28, 35 and 42 days are multiples of seven."
+      ]
+    ],
+    "related": [
+      "offshore-rotation",
+      "offshore-calendar",
+      "crew-rotation",
+      "2-4-rotasjon",
+      "14-21-rotasjon"
+    ]
+  },
+  {
+    "slug": "work-rotation",
+    "lang": "en",
+    "keyword": "work rotation",
+    "title": "Work Rotation Schedule",
+    "description": "Create a work rotation schedule for offshore, FIFO mining, construction or healthcare. Enter any repeating pattern and see every work and rest period.",
+    "h1": "Work rotation schedule for offshore, FIFO and shift workers",
+    "lede": "A work rotation is any fixed cycle of working time and time off. Offshore crews, fly-in fly-out miners, construction teams and hospital staff all live by one – and all benefit from seeing it as real dates.",
+    "sections": [
+      {
+        "h2": "What is a work rotation?",
+        "paragraphs": [
+          "A work rotation is a schedule in which a block of work is followed by a block of rest, and the cycle repeats. Unlike a weekly roster that is drawn up a few weeks at a time, a rotation is defined once and can be extended indefinitely.",
+          "That makes rotations easy to plan with, as long as you have a tool that turns the pattern into dates. Once the pattern and one start date are known, every future work period follows automatically."
+        ]
+      },
+      {
+        "h2": "Where work rotations are used",
+        "paragraphs": [
+          "Rotations are common wherever work happens far from home or around the clock:"
+        ],
+        "list": [
+          [
+            "Offshore oil, gas and wind",
+            "two- or three-week hitches on installations and vessels."
+          ],
+          [
+            "FIFO mining",
+            "fly-in fly-out rosters such as 8 days on and 6 off, or 2 weeks on and 1 off."
+          ],
+          [
+            "Construction and remote camps",
+            "multi-week rotations on large projects."
+          ],
+          [
+            "Healthcare and emergency services",
+            "repeating cycles of day, evening and night shifts."
+          ]
+        ],
+        "after": [
+          "The calendar works the same way for all of them: enter the pattern in days or weeks and choose an onshore or offshore work location."
+        ]
+      },
+      {
+        "h2": "Building a rotation with several blocks",
+        "paragraphs": [
+          "Not every rotation is a simple on-off pair. A rotation can include separate blocks for day shifts, night shifts, travel, training or standby, each with its own status and optional label. The calendar repeats the whole sequence of blocks in order.",
+          "This makes it possible to model rosters such as four days, four nights and six days off, or a hitch with a built-in training day, exactly as they are worked."
+        ]
+      },
+      {
+        "h2": "Balancing work and home",
+        "paragraphs": [
+          "The biggest challenge of rotational work is planning life at home. Seeing every home period a year ahead makes it easier to commit to holidays, events and family plans. In households where both partners work rotations, the calendar can show both schedules together and find the next shared days off.",
+          "Exceptions for swaps, leave or sickness are entered per day, so the plan stays accurate without rewriting the rotation."
+        ]
+      },
+      {
+        "h2": "Onshore and offshore work locations",
+        "paragraphs": [
+          "Each rotation can be marked as onshore or offshore work. The setting is carried into the ICS export, where onshore and offshore work periods, and day and night shifts, get different colours in your phone calendar.",
+          "That keeps mixed careers easy to read, for example when moving between an onshore project and an offshore contract."
+        ]
+      },
+      {
+        "h2": "Export, print and share",
+        "paragraphs": [
+          "Export an ICS file for up to five years and import it into Apple Calendar, Google Calendar or Outlook. Print a one-page PDF for home, or download a JSON backup of your settings.",
+          "The calendar is free, open source and runs in your browser without an account."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Can I use the calendar for a FIFO roster?",
+        "Yes. Enter the roster in days, for example 8 days on and 6 off, set the work location to onshore, and choose plane as transport."
+      ],
+      [
+        "Can a rotation have more than two blocks?",
+        "Yes. Add as many blocks as needed, such as days, nights and time off, and the calendar repeats them in order."
+      ],
+      [
+        "Is the work rotation calendar free?",
+        "Yes. It is free to use, open source and needs no account."
+      ],
+      [
+        "Can I mark my rotation as onshore work?",
+        "Yes. Set the work location to onshore, and the ICS export uses onshore colours for your work periods."
+      ]
+    ],
+    "related": [
+      "rotation-calendar",
+      "crew-rotation",
+      "shift-planner",
+      "free-shift-calendar",
+      "turnusplan"
+    ]
+  },
+  {
+    "slug": "offshore-shift-plan",
+    "lang": "en",
+    "keyword": "offshore shift plan",
+    "title": "Offshore Shift Plan",
+    "description": "Build an offshore shift plan with day and night shifts, swing changes and crew-change travel. Free calendar with PDF, Google Calendar and iPhone export.",
+    "h1": "Offshore shift plan with day, night and swing shifts",
+    "lede": "On most installations, a hitch is not just days at work – it is a sequence of day shifts, night shifts and a swing between them. An offshore shift plan shows exactly which shift you are on, every day of every hitch.",
+    "sections": [
+      {
+        "h2": "Shifts on an offshore installation",
+        "paragraphs": [
+          "Offshore installations run 24 hours a day, so production, drilling and maintenance crews are usually split into day and night shifts, often of twelve hours each. A worker may spend the whole hitch on one shift, or switch from days to nights halfway through.",
+          "An offshore shift plan captures that detail. Instead of only marking a hitch as work, it shows the shift for each day, so you know in advance when your body needs to adjust."
+        ]
+      },
+      {
+        "h2": "Planning a swing hitch",
+        "paragraphs": [
+          "A swing hitch switches between day and night shifts during the same trip. A typical two-week swing can be built from blocks like these:"
+        ],
+        "list": [
+          [
+            "Block 1",
+            "7 days of day shifts."
+          ],
+          [
+            "Block 2",
+            "7 days of night shifts."
+          ],
+          [
+            "Block 3",
+            "21 or 28 days at home, depending on the rotation."
+          ]
+        ],
+        "after": [
+          "The calendar repeats the blocks in order and highlights the swing day where the shift changes, so it is easy to plan rest before the first night."
+        ]
+      },
+      {
+        "h2": "Night shifts and clock changes",
+        "paragraphs": [
+          "The calendar shows the next local daylight saving clock change. If it falls on a night shift, that shift is an hour shorter or longer than normal, which can matter for rest periods, handovers and pay.",
+          "Seeing the date in advance helps you check whether the change lands in your hitch or at home."
+        ]
+      },
+      {
+        "h2": "Travel, exceptions and notes",
+        "paragraphs": [
+          "Mark crew-change days with your transport, such as helicopter or vessel, and add a travel note with check-in details. Training days, standby, on-call duty, leave or sickness can be entered as exceptions on individual days, each with an optional note.",
+          "Exceptions never change the base shift plan, so the next hitch still follows the original pattern."
+        ]
+      },
+      {
+        "h2": "Knowing where you are in the hitch",
+        "paragraphs": [
+          "The status panel shows today’s shift and where you are in the current block, for example day 9 of 14, with a progress bar and percentage. It answers the question everyone at home asks: how many days until the crew change?",
+          "Opening any day in the calendar shows the base rotation, the shift, any exception and travel details, so the full picture of a day is one tap away."
+        ]
+      },
+      {
+        "h2": "Getting the shift plan onto your phone",
+        "paragraphs": [
+          "Export the plan as an ICS file covering up to five years. Day and night shifts are given different colours, and the file imports into Apple Calendar, Google Calendar or Outlook. A one-page PDF and direct printing are also available.",
+          "The plan is stored in your browser, works offline after the first visit and requires no account."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "How do I set up a swing between day and night shifts?",
+        "Add one block of day shifts and one block of night shifts before the home block. The calendar highlights the day the shift changes."
+      ],
+      [
+        "Are day and night shifts shown differently in the export?",
+        "Yes. The ICS export uses different colours for day and night shifts."
+      ],
+      [
+        "Can I add a training course during a hitch?",
+        "Yes. Mark the day as an exception with the training status and an optional note."
+      ],
+      [
+        "Can I see how many days are left of my hitch?",
+        "Yes. The status panel shows the current day of the block, such as day 9 of 14, and a progress bar."
+      ]
+    ],
+    "related": [
+      "shift-planner",
+      "offshore-calendar",
+      "offshore-rotation",
+      "skiftplan",
+      "offshore-work-schedule"
+    ]
+  },
+  {
+    "slug": "free-shift-calendar",
+    "lang": "en",
+    "keyword": "free shift calendar",
+    "title": "Free Shift Calendar",
+    "description": "A free shift calendar with no account and no installation. Open source, works offline, and exports to PDF, Google Calendar, iPhone and Outlook.",
+    "h1": "Free shift calendar – no account, open source, works offline",
+    "lede": "This shift calendar is completely free: no account, no subscription and no installation required. It is open source, runs in your browser and keeps your schedule on your own device.",
+    "sections": [
+      {
+        "h2": "What you get for free",
+        "paragraphs": [
+          "Every feature is available without payment: unlimited rotation patterns counted in days or weeks, day and night shifts, travel days, day exceptions, personal events, a partner overlay and month, two-month, six-month and full-year views.",
+          "Exports are free too. Download a PDF, print directly, export an ICS file for up to five years, or save a JSON backup of your settings."
+        ]
+      },
+      {
+        "h2": "No account, no tracking of your schedule",
+        "paragraphs": [
+          "You do not need to sign up or log in. Calendar data and preferences are stored in your browser and are never sent to an application server. If you choose to export directly to Google Calendar, Google only receives the schedule events you select, after you authorise it.",
+          "To keep a copy of your calendar, download a JSON backup and restore it later in any browser."
+        ]
+      },
+      {
+        "h2": "Open source under GPL-3.0",
+        "paragraphs": [
+          "The calendar is released under the GNU General Public License version 3. Anyone can read the source code, check how the rotation is calculated, run their own copy or suggest improvements.",
+          "Being open source also means the calendar does not depend on a single company's business model to stay available."
+        ]
+      },
+      {
+        "h2": "Works offline and installs like an app",
+        "paragraphs": [
+          "After the first online visit, the calendar works offline. On a phone or tablet it can be installed to the home screen as a progressive web app, so it opens like a native app – useful offshore or on remote sites with poor connectivity.",
+          "The interface is available in eight languages: Norwegian, English, Lithuanian, Spanish, Portuguese, Danish, Dutch and Swedish."
+        ]
+      },
+      {
+        "h2": "Who uses a free shift calendar?",
+        "paragraphs": [
+          "The calendar was built for offshore crews, but any repeating schedule works. Platform and vessel crews use it for two- and three-week hitches, fly-in fly-out workers for site rosters, and nurses, process operators and emergency staff for rotating day and night shifts.",
+          "Families use it too. A printed PDF on the fridge or an ICS file in a partner’s phone calendar means everyone at home knows when the next crew change is.",
+          "Because there is no account, getting a colleague or family member started is as simple as sharing the link to the calendar."
+        ]
+      },
+      {
+        "h2": "Getting started",
+        "paragraphs": [
+          "Open the calendar, choose whether your pattern is counted in days or weeks, enter the length of each work and rest block, and pick the start date of a work block you know. The full schedule appears immediately.",
+          "From there you can add shifts, travel, exceptions and a partner rotation, or export the result straight away."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Is the shift calendar really free?",
+        "Yes. All features, including PDF and ICS export, are free and need no account."
+      ],
+      [
+        "Where is my schedule stored?",
+        "In your own browser. It is not sent to an application server. Use JSON export to keep a backup."
+      ],
+      [
+        "Can I use it on my phone?",
+        "Yes. Open it in the phone browser, and install it to the home screen to use it offline."
+      ],
+      [
+        "Can I use the free shift calendar for nursing or factory shifts?",
+        "Yes. Any repeating pattern works, with day and night shifts and an onshore work location."
+      ],
+      [
+        "Can I export to Google Calendar for free?",
+        "Yes. Download the free ICS file and import it into Google Calendar, Apple Calendar or Outlook."
+      ]
+    ],
+    "related": [
+      "shift-planner",
+      "rotation-calendar",
+      "work-rotation",
+      "online-turnusplan",
+      "offshore-rotation-calendar"
+    ]
+  },
+  {
+    "slug": "digital-turnusplan",
+    "lang": "nb",
+    "keyword": "digital turnusplan",
+    "title": "Digital Turnusplan",
+    "description": "Bytt ut papir og regneark med en digital turnusplan. Se hele turnusen automatisk, bruk den uten nett og synkroniser den med mobilkalenderen.",
+    "h1": "Digital turnusplan – slutt på papir og regneark",
+    "lede": "Mange holder fortsatt oversikt over turnusen med papirkalender eller regneark. En digital turnusplan regner ut alle arbeids- og fridager automatisk, viser dem på mobilen og fungerer også uten nett.",
+    "sections": [
+      {
+        "h2": "Problemet med papir og regneark",
+        "paragraphs": [
+          "En papirkalender må fylles ut for hånd for hver ny periode, og en feil i én uke kan forplante seg gjennom resten av året. Regneark er bedre, men krever formler som må vedlikeholdes, og er tungvinte å bruke på mobilen.",
+          "Begge løsningene blir dessuten fort utdaterte når det skjer endringer, som bytter, kurs eller sykdom. Da må hele planen rettes manuelt, og det er lett å glemme en dag."
+        ]
+      },
+      {
+        "h2": "Hva en digital turnusplan gjør annerledes",
+        "paragraphs": [
+          "En digital turnusplan lagrer selve mønsteret i stedet for de enkelte dagene. Når du har lagt inn hvor lenge du jobber, hvor lenge du har fri og én kjent startdato, regner kalenderen ut alle perioder – frem og tilbake i tid – inkludert skuddår.",
+          "Endringer på enkeltdager legges inn som unntak. Selve mønsteret forblir uendret, så det er ingen risiko for at en enkelt endring forskyver resten av turnusen."
+        ]
+      },
+      {
+        "h2": "Fordeler med en digital turnusplan",
+        "paragraphs": [
+          "En digital turnusplan gir deg blant annet:"
+        ],
+        "list": [
+          [
+            "Automatisk utregning",
+            "alle fremtidige arbeids- og fridager uten manuell telling."
+          ],
+          [
+            "Flere visninger",
+            "måned, to måneder, seks måneder og hele året."
+          ],
+          [
+            "Mobilkalender",
+            "eksport til Apple Kalender, Google Calendar og Outlook via ICS-fil."
+          ],
+          [
+            "Partnervisning",
+            "se din egen og partnerens turnus sammen, med neste felles friperiode."
+          ]
+        ],
+        "after": [
+          "Alt dette er tilgjengelig gratis, uten konto."
+        ]
+      },
+      {
+        "h2": "Fungerer uten nett",
+        "paragraphs": [
+          "Etter første besøk med nett fungerer turnusplanen også uten internett. På mobil og nettbrett kan den installeres på hjemskjermen som en app, slik at den åpnes raskt – også på en installasjon eller et fartøy med dårlig dekning.",
+          "Turnusdata og innstillinger lagres i nettleseren din og sendes ikke til noen applikasjonsserver. Last ned en JSON-sikkerhetskopi hvis du vil ta vare på planen."
+        ]
+      },
+      {
+        "h2": "Del turnusen uten å dele alt",
+        "paragraphs": [
+          "En digital turnusplan gjør det enkelt å dele turnusen med familie, venner eller kolleger. Last ned en PDF til kjøleskapet, eller send ICS-filen til partneren, slik at turnusen vises i partnerens mobilkalender.",
+          "Personlige hendelser og notater holdes utenfor delte eksporter. Det er bare selve turnusen – arbeidsdager, reisedager og fridager – som følger med når du deler planen.",
+          "Velger du ICS-eksport, kan du også bestemme om bare arbeidsperiodene skal være med, eller både arbeids- og friperioder."
+        ]
+      },
+      {
+        "h2": "Fra digital plan til utskrift",
+        "paragraphs": [
+          "Selv om planen er digital, er papir fortsatt nyttig på kjøleskapet. Last ned turnusplanen som en PDF på én side, eller skriv den ut direkte. Personlige hendelser holdes utenfor delte eksporter.",
+          "Når turnusen endres, oppdaterer du bare mønsteret eller legger inn et unntak, og skriver ut en ny versjon."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Hvorfor er en digital turnusplan bedre enn et regneark?",
+        "Den lagrer mønsteret i stedet for enkeltdager, regner ut alle perioder automatisk og kan brukes direkte på mobilen."
+      ],
+      [
+        "Fungerer den digitale turnusplanen uten internett?",
+        "Ja. Etter første besøk med nett fungerer den uten nett, og den kan installeres på hjemskjermen."
+      ],
+      [
+        "Kan jeg fortsatt skrive ut turnusen?",
+        "Ja. Last ned en PDF på én side eller bruk utskriftsknappen."
+      ],
+      [
+        "Kan jeg dele turnusen uten personlige avtaler?",
+        "Ja. Personlige hendelser og notater holdes utenfor delte eksporter, så bare selve turnusen deles."
+      ],
+      [
+        "Kan partneren min få turnusen i sin mobilkalender?",
+        "Ja. Send ICS-filen, så kan den importeres i Apple Kalender, Google Calendar eller Outlook."
+      ]
+    ],
+    "related": [
+      "online-turnusplan",
+      "turnusplan",
+      "turnusplanlegger",
+      "skiftkalender",
+      "free-shift-calendar"
+    ]
+  },
+  {
+    "slug": "online-turnusplan",
+    "lang": "nb",
+    "keyword": "online turnusplan",
+    "title": "Online Turnusplan",
+    "description": "Gratis online turnusplan rett i nettleseren. Ingen konto og ingen nedlasting – lag turnusen på ett minutt og eksporter til PDF eller mobilkalenderen.",
+    "h1": "Online turnusplan – rett i nettleseren, uten konto",
+    "lede": "Med en online turnusplan trenger du verken program, app-butikk eller konto. Åpne kalenderen i nettleseren, legg inn turnusen og se hele arbeidsåret med en gang – på PC, nettbrett eller mobil.",
+    "sections": [
+      {
+        "h2": "Kom i gang på ett minutt",
+        "paragraphs": [
+          "Åpne kalenderen, velg om turnusen telles i dager eller uker, legg inn lengden på arbeids- og friperiodene og velg startdatoen for en tur du kjenner. Turnusplanen vises med en gang, med alle tidligere og fremtidige perioder.",
+          "Vil du prøve først, viser kalenderen et eksempel på en 2-4 turnus før du har lagt inn din egen. Eksempelet lagres ikke."
+        ]
+      },
+      {
+        "h2": "Ingen konto, ingen nedlasting",
+        "paragraphs": [
+          "Turnusplanen krever ingen registrering. Turnusdata og innstillinger lagres i nettleseren din, og sendes ikke til noen applikasjonsserver. Det betyr at ingen andre har tilgang til planen din.",
+          "Vil du flytte planen til en annen nettleser, eller ta vare på den, kan du laste ned en JSON-sikkerhetskopi og importere den igjen senere."
+        ]
+      },
+      {
+        "h2": "Fungerer på alle enheter",
+        "paragraphs": [
+          "Den online turnusplanen tilpasser seg skjermen, enten du bruker PC, nettbrett eller mobil. På mobil kan den legges på hjemskjermen som en app, og etter første besøk fungerer den også uten nett.",
+          "Kalenderen finnes på åtte språk: norsk, engelsk, litauisk, spansk, portugisisk, dansk, nederlandsk og svensk. Bytter du språk, beholdes turnusen."
+        ]
+      },
+      {
+        "h2": "Alt du trenger i én turnusplan",
+        "paragraphs": [
+          "Den online turnusplanen gir deg blant annet:"
+        ],
+        "list": [
+          [
+            "Fleksible mønstre",
+            "telt i dager eller uker, med så mange blokker som trengs."
+          ],
+          [
+            "Skift og reise",
+            "dag- og nattskift, og reisedager med valgt transportmiddel."
+          ],
+          [
+            "Unntak",
+            "kurs, beredskap, permisjon eller sykdom på enkeltdager."
+          ],
+          [
+            "Partnerturnus",
+            "neste felles friperiode med partneren din."
+          ]
+        ]
+      },
+      {
+        "h2": "Online turnusplan for hele familien",
+        "paragraphs": [
+          "Turnusarbeid påvirker hele familien, ikke bare den som jobber. Med en online turnusplan kan alle hjemme se når neste tur starter og når du kommer hjem. Skriv ut en PDF til kjøleskapet, eller send ICS-filen til partneren, slik at turnusen også vises i partnerens mobilkalender.",
+          "Jobber partneren også turnus, kan begge mønstrene legges inn i samme kalender. Hver dag viser da om partneren er på jobb eller hjemme, og kalenderen finner neste periode der dere begge har fri, og hvor mange dager den varer.",
+          "Kalenderen viser også dagens status øverst – for eksempel hvilken dag i turen du er på – slik at familien raskt ser hvor langt det er til neste hjemreise.",
+          "Personlige hendelser og notater holdes utenfor delte eksporter, så du kan dele turnusen uten å dele private avtaler."
+        ]
+      },
+      {
+        "h2": "Eksporter turnusplanen",
+        "paragraphs": [
+          "Når turnusen er klar, kan du laste den ned som PDF, skrive den ut eller eksportere den som en ICS-fil for opptil fem år. ICS-filen kan importeres i Apple Kalender på iPhone, Google Calendar eller Outlook.",
+          "Personlige hendelser og notater holdes utenfor delte eksporter."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Må jeg lage en konto for å bruke turnusplanen?",
+        "Nei. Turnusplanen fungerer rett i nettleseren uten konto, og dataene lagres hos deg."
+      ],
+      [
+        "Kan jeg bruke den online turnusplanen på mobilen?",
+        "Ja. Den fungerer i mobilnettleseren og kan installeres på hjemskjermen for bruk uten nett."
+      ],
+      [
+        "Hvordan tar jeg vare på turnusen?",
+        "Last ned en JSON-sikkerhetskopi, eller eksporter turnusen som PDF eller ICS-fil."
+      ],
+      [
+        "Kan familien min se turnusen?",
+        "Ja. Del en PDF eller send ICS-filen, så kan familien se turnusen på papir eller i sin egen mobilkalender."
+      ],
+      [
+        "Kan jeg se partnerens turnus i samme kalender?",
+        "Ja. Legg inn partnerens mønster, så viser kalenderen neste periode der dere begge er hjemme."
+      ]
+    ],
+    "related": [
+      "digital-turnusplan",
+      "turnusplan",
+      "turnusplanlegger",
+      "skiftplan",
+      "free-shift-calendar"
+    ]
+  },
+  {
+    "slug": "offshore-rotation-calendar",
+    "lang": "en",
+    "keyword": "offshore rotation calendar",
+    "title": "Offshore Rotation Calendar & Shift Planner",
+    "description": "Free offshore rotation calendar and planner. Build a crew rotation calendar or work rotation schedule for 14/28, 2/4, 3/3 or a custom pattern, and export to PDF or your phone.",
+    "h1": "Offshore Rotation Calendar & Shift Planner",
+    "lede": "An offshore rotation calendar turns a repeating work pattern into a full schedule of work days, travel days and home days, built once from a single start date and reused automatically for as many years ahead as needed.",
+    "sections": [
+      {
+        "h2": "What is an offshore rotation calendar?",
+        "paragraphs": [
+          "An offshore rotation calendar, also called an offshore rotation planner, is a tool built specifically for crews and workers who follow a repeating work and rest cycle. Instead of marking days by hand on a regular calendar, you enter the rotation once – for example fourteen days on and twenty-eight days off – together with the date a known work period began. From that single anchor date, the planner calculates every past and future period automatically.",
+          "This makes it a practical crew rotation calendar for platforms, vessels and onshore rotation sites where the same pattern repeats for months or years without changing. Because the whole schedule is generated from one pattern and one date, it remains accurate many years into the future, including across leap years."
+        ]
+      },
+      {
+        "h2": "Why use a dedicated offshore rotation planner",
+        "paragraphs": [
+          "A general-purpose calendar app can show appointments, but it cannot work out a repeating work rotation on its own – every future cycle would need to be entered by hand. An offshore rotation planner removes that manual work: once the pattern is set, the entire work rotation schedule is generated, and switching between month, two-month, six-month or full-year views takes a single click.",
+          "This also makes it easier to plan around the rotation – booking travel, holidays, training or family events against known future home periods, rather than estimating from the last known work date."
+        ]
+      },
+      {
+        "h2": "Common offshore rotation patterns",
+        "paragraphs": [
+          "Offshore and shift work rotations vary by region, employer and role, but a handful of patterns are used most often:"
+        ],
+        "list": [
+          [
+            "2/3",
+            "two weeks on duty and three weeks off, or shorter day-based cycles with the same ratio."
+          ],
+          [
+            "2/4",
+            "two weeks on duty followed by four weeks off, one of the most common offshore rotations."
+          ],
+          [
+            "3/3",
+            "three weeks on duty and three weeks off, an even split that keeps handovers between crews predictable."
+          ],
+          [
+            "14/28",
+            "fourteen days on duty and twenty-eight days off, giving a full month of rest after each work period."
+          ]
+        ],
+        "after": [
+          "Whichever pattern a contract follows, it only needs to be configured once – choose days or weeks, the length of each block and the start date – and every future period is generated automatically."
+        ]
+      },
+      {
+        "h2": "Planning a work rotation schedule",
+        "paragraphs": [
+          "Planning around a work rotation schedule starts with one known date: the first day of work, or the day a current hitch began. From that anchor date, the planner works out every past and future work and rest period using the chosen pattern, so it is always clear whether a given day is a work day, a travel day or a day at home.",
+          "Once configured, the rotation can include day or night shifts, a custom work location, and notes on how crew travel between work and home – by helicopter, vessel, car or other transport – so the full picture of a hitch is captured in one place."
+        ]
+      },
+      {
+        "h2": "Exporting your crew rotation calendar",
+        "paragraphs": [
+          "A finished rotation can be downloaded as a one-page PDF for printing, or sent to a printer directly with the separate Print button. It can also be exported as an ICS file covering up to five years, ready to import into Apple Calendar on iPhone, Google Calendar or Outlook – so work days appear alongside the rest of a worker's schedule.",
+          "Personal notes and private events stay out of shared exports, so only the rotation itself – work, travel and home periods – is included when a schedule is shared or imported elsewhere."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "What is an offshore rotation calendar?",
+        "An offshore rotation calendar is a calendar built around a repeating work rotation, such as 14/28 or 2/4, that shows every work period, travel day and home period automatically."
+      ],
+      [
+        "What rotation patterns does the planner support?",
+        "Common patterns such as 2/3, 2/4, 3/3 and 14/28, as well as fully custom day or week based rotations."
+      ],
+      [
+        "Can I export my rotation schedule?",
+        "Yes. Download the schedule as a PDF for printing, or export it as an ICS file to import into Apple Calendar, Google Calendar or Outlook."
+      ]
+    ],
+    "related": [
+      "offshore-rotation",
+      "crew-rotation",
+      "offshore-calendar",
+      "turnusplanlegger",
+      "skiftkalender"
+    ]
+  }
+]

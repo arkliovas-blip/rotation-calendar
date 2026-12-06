@@ -90,6 +90,7 @@ test('the Norwegian and English homepages include expanded SEO content and FAQ s
     assert.ok(scripts.some(s => s['@type'] === 'SoftwareApplication'));
     const faqPage = scripts.find(s => s['@type'] === 'FAQPage');
     assert.ok(faqPage, `${language}: missing FAQPage structured data`);
+    assert.equal(scripts.filter(s => s['@type'] === 'FAQPage').length, 1, `${language}: duplicate FAQPage structured data`);
     assert.ok(faqPage.mainEntity.length >= 5);
     for (const question of faqPage.mainEntity) {
       assert.equal(question['@type'], 'Question');
@@ -155,4 +156,54 @@ test('new SEO landing pages have unique long-form content, FAQ schema and intern
     assert.ok(faqPage, `${slug}: missing FAQPage structured data`);
     assert.ok(faqPage.mainEntity.length >= 3);
   }
+});
+
+test('every page in seo-keywords.json is generated with rich content, schema, CTA and sitemap entry', () => {
+  const base = 'https://arkliovas-blip.github.io/rotation-calendar/';
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-keywords.json'), 'utf8'));
+  const sitemap = fs.readFileSync(path.join(__dirname, 'sitemap.xml'), 'utf8');
+  const required = ['turnusplan', 'turnusplanlegger', 'skiftplan', 'skiftkalender', 'rotasjonsplan', 'offshore-turnus',
+    'offshore-rotation', '2-4-rotasjon', '14-21-rotasjon', 'nordsjoen-turnus', 'crew-rotation', 'shift-planner',
+    'rotation-calendar', 'offshore-calendar', 'offshore-work-schedule', 'work-rotation', 'offshore-shift-plan',
+    'free-shift-calendar', 'digital-turnusplan', 'online-turnusplan'];
+  const slugs = config.map(page => page.slug);
+  assert.ok(config.length >= 20);
+  for (const slug of required) assert.ok(slugs.includes(slug), `seo-keywords.json missing ${slug}`);
+  const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.equal(new Set(sitemapLocs).size, sitemapLocs.length, 'sitemap has duplicate URLs');
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const page of config) {
+    const pageUrl = base + page.slug + '/';
+    const home = page.lang === 'nb' ? '../' : '../en/';
+    assert.ok(sitemapLocs.includes(pageUrl), `sitemap missing ${page.slug}`);
+    const html = fs.readFileSync(path.join(__dirname, page.slug, 'index.html'), 'utf8');
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/)[1];
+    titles.add(title);
+    descriptions.add(description);
+    assert.match(title, / \| Borelytics$/);
+    assert.ok(html.includes(`<link rel="canonical" href="${pageUrl}">`), `${page.slug}: canonical`);
+    assert.equal((html.match(/<h1>/g) || []).length, 1, `${page.slug}: one H1`);
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const words = main.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 600 && words <= 1000, `${page.slug}: expected 600-1000 words, found ${words}`);
+    const h2Count = (main.match(/<h2>/g) || []).length;
+    assert.ok(h2Count >= 6 && h2Count <= 8, `${page.slug}: expected 4-6 content H2s plus FAQ and related, found ${h2Count}`);
+    assert.match(main, new RegExp(`<div class="seo-callout">[\\s\\S]*?<a class="seo-cta" href="${home.replace(/[./]/g, '\\$&')}">`), `${page.slug}: CTA to main calendar`);
+    for (const [, href] of main.matchAll(/href="\.\.\/([^"]*)"/g)) {
+      const target = path.join(__dirname, href, 'index.html');
+      assert.ok(fs.existsSync(target), `${page.slug}: broken internal link ../${href}`);
+    }
+    assert.ok(page.related.every(slug => main.includes(`href="../${slug}/"`)), `${page.slug}: missing related links`);
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)].map(m => JSON.parse(m[1]));
+    const faqPage = scripts.find(s => s['@type'] === 'FAQPage');
+    assert.ok(faqPage, `${page.slug}: FAQPage schema`);
+    assert.deepEqual(faqPage.mainEntity.map(q => q.name), page.faq.map(([q]) => q), `${page.slug}: FAQ schema matches content`);
+    const breadcrumb = scripts.find(s => s['@type'] === 'BreadcrumbList');
+    assert.ok(breadcrumb, `${page.slug}: BreadcrumbList schema`);
+    assert.deepEqual(breadcrumb.itemListElement.map(item => [item.position, item.item]), [[1, base + home.slice(3)], [2, pageUrl]]);
+  }
+  assert.equal(titles.size, config.length, 'SEO titles must be unique');
+  assert.equal(descriptions.size, config.length, 'SEO descriptions must be unique');
 });

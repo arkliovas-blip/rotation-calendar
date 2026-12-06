@@ -40,7 +40,10 @@ const files = {
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/seo-pages.css': ['seo-pages.css', 'text/css; charset=utf-8']
 };
-for (const page of ['turnusplanlegger', 'skiftkalender', 'rotasjonsplan', 'offshore-rotation-calendar']) {
+const seoSlugs = JSON.parse(require('node:fs').readFileSync(path.join(__dirname, 'seo-keywords.json'), 'utf8'))
+  .map(page => page.slug)
+  .filter(slug => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug));
+for (const page of seoSlugs) {
   files['/' + page + '/'] = [page + '/index.html', 'text/html; charset=utf-8'];
   files['/' + page + '/index.html'] = files['/' + page + '/'];
 }

@@ -21,7 +21,8 @@ test('serves the application and license but rejects uploads and server files', 
   for (const path of ['/pdf.css', '/calendar-export.js', '/local-time.js', '/google-config.js', '/manifest.webmanifest', '/sw.js', '/icons/icon-192.png', '/icons/icon-512.png', '/sitemap.xml', '/vendor/html2canvas.min.js', '/vendor/jspdf.umd.min.js', '/seo-pages.css']) {
     assert.equal((await fetch(origin + path)).status, 200);
   }
-  for (const page of ['turnusplanlegger', 'skiftkalender', 'rotasjonsplan', 'offshore-rotation-calendar']) {
+  const seoSlugs = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, 'seo-keywords.json'), 'utf8')).map(page => page.slug);
+  for (const page of seoSlugs) {
     const response = await fetch(origin + '/' + page + '/');
     assert.equal(response.status, 200);
     assert.match(await response.text(), /<h1>/);
@@ -47,7 +48,7 @@ test('serves the application and license but rejects uploads and server files', 
   assert.equal(grid.headers.get('content-type'), 'image/svg+xml');
   assert.equal((await fetch(origin + '/LICENSE')).status, 200);
   assert.equal((await fetch(origin + '/robots.txt')).status, 200);
-  for (const path of ['/server.js', '/package.json', '/engine.test.js']) {
+  for (const path of ['/server.js', '/package.json', '/engine.test.js', '/seo-keywords.json', '/build-pages.js']) {
     assert.equal((await fetch(origin + path)).status, 404);
   }
   assert.equal((await fetch(origin + '/', { method: 'POST' })).status, 405);

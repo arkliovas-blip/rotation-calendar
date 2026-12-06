@@ -59,9 +59,9 @@ Run `npm install` to install the pinned dependencies when needed,
 then `npm test` for the engine, exports, translations and server tests.
 The application itself uses the checked-in browser bundles in `vendor/`.
 The Norwegian root `index.html` is the shared application template.
-After changing it, `i18n.js` or `build-pages.js`, run `npm run build:pages`
-and commit the generated `en/`, `lt/`, `es/`, `pt/`, `da/`, `nl/` and `sv/`
-pages and sitemap. Each
+After changing it, `i18n.js`, `seo-keywords.json` or `build-pages.js`, run
+`npm run build:pages` and commit the generated `en/`, `lt/`, `es/`, `pt/`,
+`da/`, `nl/` and `sv/` pages, the SEO landing pages and `sitemap.xml`. Each
 page has static localized search content and shares the same application
 scripts and styles. The URL determines the language; switching languages
 keeps the query string and this tab's current calendar. Offline use of all
@@ -70,6 +70,16 @@ Calendar data and preferences are stored in the current browser tab. Use JSON
 export to keep a backup before closing it. No calendar data is sent to the
 application server; Google receives selected schedule events only if the user
 explicitly authorizes Google Calendar export.
+
+SEO landing pages (such as `turnusplan/`, `2-4-rotasjon/` and
+`offshore-rotation/`) are generated entirely from `seo-keywords.json`. Each
+entry defines the slug, language (`nb` or `en`), title, meta description, H1,
+lead paragraph, 4-6 content sections, FAQ and related page slugs. The build
+adds the call-to-action, breadcrumb, internal links and WebPage,
+BreadcrumbList and FAQPage structured data, and fails if a page has fewer
+than 600 or more than 1000 words, duplicate metadata or a broken related
+link. To add a page, add an entry to `seo-keywords.json` and run
+`npm run build:pages`; the sitemap and local server pick it up automatically.
 
 The primary workflow links rotation setup, calendar view and export. The
 optional personal planner, partner overlay and appearance/data settings remain

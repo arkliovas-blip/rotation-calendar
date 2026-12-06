@@ -253,7 +253,7 @@ function render(template, language) {
   }
   const structured = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Borelytics Rotation Calendar', description: page.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: url(language), inLanguage: language, image: base + 'icons/icon-512.png', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' } };
   const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  html = replaceRequired(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n  ${JSON.stringify(structured).replace(/</g, '\\u003c')}\n  </script>\n  <script type="application/ld+json">\n  ${JSON.stringify(faqStructured).replace(/</g, '\\u003c')}\n  </script>`);
+  html = replaceRequired(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>(?:\s*<script type="application\/ld\+json">[\s\S]*?<\/script>)*/, `<script type="application/ld+json">\n  ${JSON.stringify(structured).replace(/</g, '\\u003c')}\n  </script>\n  <script type="application/ld+json">\n  ${JSON.stringify(faqStructured).replace(/</g, '\\u003c')}\n  </script>`);
   html = html.replace(/(<(h1|p|button|span|a|option)\b[^>]*\bdata-i18n-key="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g,
     (_, start, tag, key, end) => start + escape(globalThis.SkiftkalenderI18n.translate(language, key.replace(/&amp;/g, '&'))) + end);
   if (!html.includes('<option value="da">')) html = replaceRequired(html, /<option value="pt">Português<\/option>/, '<option value="pt">Português</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="sv">Svenska</option>');
@@ -285,17 +285,182 @@ function render(template, language) {
   return html;
 }
 
-const template = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const SEO_MIN_PAGES = 20;
+const SEO_MIN_WORDS = 600;
+const SEO_MAX_WORDS = 1000;
+const seoText = {
+  nb: {
+    home: './', homeLabel: 'Skiftkalender', headerCta: 'Lag min turnus',
+    ctaTitle: 'Lag din egen turnusplan gratis',
+    ctaText: 'Åpne kalenderen, legg inn mønster og startdato, og se hele arbeidsåret på under ett minutt. Ingen konto og ingen installasjon.',
+    ctaButton: 'Åpne turnuskalenderen',
+    faqTitle: 'Ofte stilte spørsmål', relatedTitle: 'Flere ressurser',
+    homeLink: 'Gå til skiftkalenderen', otherLanguage: 'engelsk', footer: 'Turnusplanlegger og skiftkalender'
+  },
+  en: {
+    home: 'en/', homeLabel: 'Rotation Calendar', headerCta: 'Create my rotation',
+    ctaTitle: 'Build your rotation for free',
+    ctaText: 'Open the calendar, enter your pattern and start date, and see the whole working year in under a minute. No account or installation needed.',
+    ctaButton: 'Open the rotation calendar',
+    faqTitle: 'Frequently asked questions', relatedTitle: 'More resources',
+    homeLink: 'Open the rotation calendar', otherLanguage: 'Norwegian', footer: 'Offshore rotation calendar'
+  }
+};
+const seoUrl = slug => base + slug + '/';
+const jsonLd = value => `<script type="application/ld+json">\n${JSON.stringify(value).replace(/</g, '\\u003c')}\n</script>`;
+const countWords = html => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').split(/\s+/).filter(Boolean).length;
+
+function loadSeoPages() {
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-keywords.json'), 'utf8'));
+  const fail = message => { throw new Error('seo-keywords.json: ' + message); };
+  if (!Array.isArray(config) || config.length < SEO_MIN_PAGES) fail(`expected at least ${SEO_MIN_PAGES} pages`);
+  const slugs = new Set(config.map(page => page.slug));
+  const seen = { slug: new Set(), title: new Set(), description: new Set() };
+  for (const page of config) {
+    for (const field of ['slug', 'lang', 'keyword', 'title', 'description', 'h1', 'lede']) {
+      if (typeof page[field] !== 'string' || !page[field].trim()) fail(`${page.slug || '?'} is missing "${field}"`);
+    }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug) || languages.includes(page.slug)) fail(`invalid slug "${page.slug}"`);
+    if (!seoText[page.lang]) fail(`${page.slug} has unsupported lang "${page.lang}"`);
+    for (const field of ['slug', 'title', 'description']) {
+      if (seen[field].has(page[field])) fail(`duplicate ${field} "${page[field]}"`);
+      seen[field].add(page[field]);
+    }
+    if (page.description.length < 70 || page.description.length > 200) fail(`${page.slug} description must be 70-200 characters`);
+    if (!Array.isArray(page.sections) || page.sections.length < 4 || page.sections.length > 6) fail(`${page.slug} needs 4-6 sections`);
+    for (const section of page.sections) {
+      if (typeof section.h2 !== 'string' || !Array.isArray(section.paragraphs) || !section.paragraphs.length) fail(`${page.slug} has an incomplete section`);
+    }
+    if (!Array.isArray(page.faq) || page.faq.length < 3 || page.faq.some(item => !Array.isArray(item) || item.length !== 2)) fail(`${page.slug} needs at least 3 FAQ [question, answer] pairs`);
+    if (!Array.isArray(page.related) || page.related.length < 3) fail(`${page.slug} needs at least 3 related links`);
+    for (const target of page.related) {
+      if (target === page.slug || !slugs.has(target)) fail(`${page.slug} has invalid related link "${target}"`);
+    }
+  }
+  return config;
+}
+
+function renderSeoPage(page) {
+  const text = seoText[page.lang];
+  const bySlug = slug => seoPages.find(candidate => candidate.slug === slug);
+  const pageUrl = seoUrl(page.slug);
+  const homeUrl = base + (text.home === './' ? '' : text.home);
+  const homeHref = '../' + (text.home === './' ? '' : text.home);
+  const fullTitle = `${page.title} | Borelytics`;
+  const sections = page.sections.map(section => [
+    `  <h2>${escape(section.h2)}</h2>`,
+    ...section.paragraphs.map(p => `  <p>${escape(p)}</p>`),
+    section.list ? `  <ul>\n${section.list.map(([term, desc]) => `    <li><strong>${escape(term)}</strong> &ndash; ${escape(desc)}</li>`).join('\n')}\n  </ul>` : '',
+    ...(section.after || []).map(p => `  <p>${escape(p)}</p>`)
+  ].filter(Boolean).join('\n')).join('\n\n');
+  const faq = page.faq.map(([q, a]) => `  <h3>${escape(q)}</h3>\n  <p>${escape(a)}</p>`).join('\n');
+  const related = page.related.map(slug => {
+    const target = bySlug(slug);
+    const crossLanguage = target.lang !== page.lang;
+    const label = target.title + (crossLanguage ? ` (${text.otherLanguage})` : '');
+    return `      <li><a href="../${slug}/"${crossLanguage ? ` hreflang="${target.lang}"` : ''}>${escape(label)}</a></li>`;
+  }).join('\n');
+  const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', name: page.h1, description: page.description, url: pageUrl, inLanguage: page.lang, keywords: page.keyword, isPartOf: { '@type': 'WebSite', name: 'Borelytics', url: base } };
+  const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: text.homeLabel, item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: page.title, item: pageUrl }
+  ] };
+  const faqPage = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  return `<!doctype html>
+<html lang="${page.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091522">
+<meta name="description" content="${escape(page.description)}">
+<meta name="robots" content="index,follow">
+<title>${escape(fullTitle)}</title>
+<link rel="canonical" href="${pageUrl}">
+<meta property="og:title" content="${escape(fullTitle)}">
+<meta property="og:description" content="${escape(page.description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${pageUrl}">
+<meta property="og:site_name" content="Borelytics">
+<meta property="og:image" content="${base}icons/icon-512.png">
+<meta property="og:image:alt" content="Borelytics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${escape(fullTitle)}">
+<meta name="twitter:description" content="${escape(page.description)}">
+<meta name="twitter:image" content="${base}icons/icon-512.png">
+<link rel="icon" type="image/svg+xml" href="../borelytics-mark.svg">
+<link rel="stylesheet" href="../seo-pages.css">
+${jsonLd(webPage)}
+${jsonLd(breadcrumb)}
+${jsonLd(faqPage)}
+</head>
+<body>
+<header class="seo-header">
+  <a class="seo-brand" href="${homeHref}"><img src="../borelytics-mark.svg" alt="">Borelytics</a>
+  <a class="seo-cta" href="${homeHref}">${escape(text.headerCta)}</a>
+</header>
+<main class="seo-main">
+  <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="${homeHref}">${escape(text.homeLabel)}</a></li>
+      <li aria-current="page">${escape(page.title)}</li>
+    </ol>
+  </nav>
+  <h1>${escape(page.h1)}</h1>
+  <p class="seo-lede">${escape(page.lede)}</p>
+
+${sections}
+
+  <div class="seo-callout">
+    <h3>${escape(text.ctaTitle)}</h3>
+    <p>${escape(text.ctaText)}</p>
+    <p><a class="seo-cta" href="${homeHref}">${escape(text.ctaButton)}</a></p>
+  </div>
+
+  <h2>${escape(text.faqTitle)}</h2>
+${faq}
+
+  <section class="seo-related" aria-label="${escape(text.relatedTitle)}">
+    <h2>${escape(text.relatedTitle)}</h2>
+    <ul>
+      <li><a href="${homeHref}">${escape(text.homeLink)}</a></li>
+${related}
+    </ul>
+  </section>
+</main>
+<footer class="seo-footer">
+  <p>&copy; Borelytics &middot; <a href="${homeHref}">${escape(text.footer)}</a></p>
+</footer>
+</body>
+</html>
+`;
+}
+
+const seoPages = loadSeoPages();
+const rendered = seoPages.map(page => {
+  const html = renderSeoPage(page);
+  return { page, html, words: countWords(html.slice(html.indexOf('<main'), html.indexOf('</main>'))) };
+});
+const outOfRange = rendered.filter(({ words }) => words < SEO_MIN_WORDS || words > SEO_MAX_WORDS);
+if (outOfRange.length) {
+  throw new Error(`seo-keywords.json: pages must have ${SEO_MIN_WORDS}-${SEO_MAX_WORDS} words: ` + outOfRange.map(({ page, words }) => `${page.slug} (${words})`).join(', '));
+}
+
+// Normalise line endings so builds are identical on CRLF (Windows) checkouts.
+const template = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 for (const language of languages) {
   const output = language === 'nb' ? 'index.html' : path.join(language, 'index.html');
   fs.mkdirSync(path.dirname(path.join(__dirname, output)), { recursive: true });
   fs.writeFileSync(path.join(__dirname, output), render(template, language));
 }
-const seoPages = ['turnusplanlegger/', 'skiftkalender/', 'rotasjonsplan/', 'offshore-rotation-calendar/'];
+for (const { page, html } of rendered) {
+  fs.mkdirSync(path.join(__dirname, page.slug), { recursive: true });
+  fs.writeFileSync(path.join(__dirname, page.slug, 'index.html'), html);
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${languages.map(language => `  <url><loc>${url(language)}</loc></url>`).join('\n')}
-${seoPages.map(p => `  <url><loc>${base}${p}</loc></url>`).join('\n')}
+${seoPages.map(page => `  <url><loc>${seoUrl(page.slug)}</loc></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap);
+console.log(`Generated ${languages.length} language pages, ${seoPages.length} SEO landing pages and sitemap.xml`);
