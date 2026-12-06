@@ -310,6 +310,23 @@ const seoUrl = slug => base + slug + '/';
 const jsonLd = value => `<script type="application/ld+json">\n${JSON.stringify(value).replace(/</g, '\\u003c')}\n</script>`;
 const countWords = html => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').split(/\s+/).filter(Boolean).length;
 
+function generateSitemap(languagePages, seoPages) {
+  const urls = new Set();
+  for (const language of languagePages) urls.add(url(language));
+  for (const page of seoPages) {
+    const indexFile = path.join(__dirname, page.slug, 'index.html');
+    if (!fs.existsSync(indexFile)) {
+      throw new Error(`Cannot add sitemap entry without generated page: ${page.slug}`);
+    }
+    urls.add(seoUrl(page.slug));
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...urls].map(loc => `  <url><loc>${loc}</loc></url>`).join('\n')}
+</urlset>
+`;
+}
+
 function loadSeoPages() {
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-keywords.json'), 'utf8'));
   const fail = message => { throw new Error('seo-keywords.json: ' + message); };
@@ -456,11 +473,6 @@ for (const { page, html } of rendered) {
   fs.mkdirSync(path.join(__dirname, page.slug), { recursive: true });
   fs.writeFileSync(path.join(__dirname, page.slug, 'index.html'), html);
 }
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${languages.map(language => `  <url><loc>${url(language)}</loc></url>`).join('\n')}
-${seoPages.map(page => `  <url><loc>${seoUrl(page.slug)}</loc></url>`).join('\n')}
-</urlset>
-`;
+const sitemap = generateSitemap(languages, seoPages);
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap);
 console.log(`Generated ${languages.length} language pages, ${seoPages.length} SEO landing pages and sitemap.xml`);

@@ -162,6 +162,10 @@ test('every page in seo-keywords.json is generated with rich content, schema, CT
   const base = 'https://arkliovas-blip.github.io/rotation-calendar/';
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'seo-keywords.json'), 'utf8'));
   const sitemap = fs.readFileSync(path.join(__dirname, 'sitemap.xml'), 'utf8');
+  for (const slug of ['turnusplan', 'skiftplan', 'offshore-turnus']) {
+    const loc = `${base}${slug}/`;
+    assert.ok(sitemap.includes(`<loc>${loc}</loc>`), `sitemap missing ${loc}`);
+  }
   const required = ['turnusplan', 'turnusplanlegger', 'skiftplan', 'skiftkalender', 'rotasjonsplan', 'offshore-turnus',
     'offshore-rotation', '2-4-rotasjon', '14-21-rotasjon', 'nordsjoen-turnus', 'crew-rotation', 'shift-planner',
     'rotation-calendar', 'offshore-calendar', 'offshore-work-schedule', 'work-rotation', 'offshore-shift-plan',
