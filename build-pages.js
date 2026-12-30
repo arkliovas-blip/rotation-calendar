@@ -364,6 +364,28 @@ function renderSeoPage(page) {
   const homeUrl = base + (text.home === './' ? '' : text.home);
   const homeHref = '../' + (text.home === './' ? '' : text.home);
   const fullTitle = `${page.title} | Borelytics`;
+
+  // Generate hreflang tags for all language variants of this page
+  const pageHreflang = (() => {
+    const tags = [];
+    // Self-reference for current language
+    tags.push(`  <link rel="alternate" hreflang="${page.lang}" href="${pageUrl}">`);
+    // Add links to related pages in other languages
+    if (Array.isArray(page.related)) {
+      for (const relatedSlug of page.related) {
+        const relatedPage = bySlug(relatedSlug);
+        if (relatedPage && relatedPage.lang !== page.lang) {
+          // Related page exists in another language, link to it
+          tags.push(`  <link rel="alternate" hreflang="${relatedPage.lang}" href="${seoUrl(relatedSlug)}">`);
+        }
+      }
+    }
+    // Add x-default hreflang pointing to Norwegian default
+    if (page.lang === 'nb') {
+      tags.push(`  <link rel="alternate" hreflang="x-default" href="${pageUrl}">`);
+    }
+    return tags.length > 0 ? tags.join('\n') : '';
+  })();
   const sections = page.sections.map(section => [
     `  <h2>${escape(section.h2)}</h2>`,
     ...section.paragraphs.map(p => `  <p>${escape(p)}</p>`),
@@ -393,6 +415,7 @@ function renderSeoPage(page) {
 <meta name="robots" content="index,follow">
 <title>${escape(fullTitle)}</title>
 <link rel="canonical" href="${pageUrl}">
+${pageHreflang}
 <meta property="og:title" content="${escape(fullTitle)}">
 <meta property="og:description" content="${escape(page.description)}">
 <meta property="og:type" content="website">
