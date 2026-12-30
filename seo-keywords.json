@@ -3,8 +3,8 @@
     "slug": "turnusplan",
     "lang": "nb",
     "keyword": "turnusplan",
-    "title": "Gratis Turnusplan",
-    "description": "Lag en gratis turnusplan for offshore, industri eller skiftarbeid. Legg inn mønster og startdato én gang, og se alle arbeids- og fridager flere år frem i tid.",
+    "title": "Gratis Turnusplan – Oversikt Over Arbeids- og Friperioder",
+    "description": "Lag en gratis turnusplan for offshore, industri eller skiftarbeid. Se alle arbeidsdager og fridager automatisk beregnet et helt år fram – uten manuell telling. Eksporter til PDF eller mobilkalender.",
     "h1": "Gratis turnusplan for offshore, industri og skiftarbeid",
     "lede": "En turnusplan viser når du jobber og når du har fri i en fast, gjentakende syklus. Med en digital turnusplan legger du inn mønsteret én gang, og hele arbeidsåret regnes ut automatisk – uten manuell telling av dager.",
     "sections": [
@@ -62,6 +62,13 @@
           "Kalenderen krever ingen konto og ingen installasjon. Turnusdata og innstillinger lagres i nettleseren din, og sendes ikke til noen applikasjonsserver. Vil du ta vare på planen, kan du laste ned en JSON-sikkerhetskopi, en PDF for utskrift eller en ICS-fil til mobilkalenderen.",
           "ICS-filen kan dekke opptil fem år og importeres i Apple Kalender, Google Calendar eller Outlook, slik at turnusen vises side om side med resten av avtalene dine."
         ]
+      },
+      {
+        "h2": "Automatisk beregning av hele året",
+        "paragraphs": [
+          "Det som gjør en digital turnusplan kraftfull, er at du bare trenger å oppgi mønsteret én gang. Systemet bruker da det samme mønsteret for hver dag det hele året – og året etter. Det er dette som gjør det mulig å planlegge langt fremover.",
+          "Hvis turnusen din er 14 dager på og 28 dager fri (14/28), vet systemet nøyaktig hvilken dag om tre år som blir første arbeidsdag i en ny tur. Det kan papirkalenderen ikke, fordi det ville kreve å telle døgn for hver dag."
+        ]
       }
     ],
     "faq": [
@@ -80,6 +87,14 @@
       [
         "Hva skjer hvis jeg bytter en vakt?",
         "Legg inn et unntak for de aktuelle dagene. Unntaket gjelder bare de dagene, og resten av turnusen følger det opprinnelige mønsteret."
+      ],
+      [
+        "Hva er fordelen med automatisk beregning?",
+        "Manuell telling av arbeidsdager år etter år fører lett til feil, spesielt over flere år. En digital turnusplan beregner alle dager én gang og holder seg riktig i flere år – dette gjør ferieplanlegging, reisebooking og familieplanlegging mye lettere."
+      ],
+      [
+        "Kan jeg bruke samme turnusplan flere år?",
+        "Ja. Fordi mønsteret er fast, vil turnusplanen holde seg riktig mange år frem i tid. Du kan bla gjennom hele 2027, 2028, 2029 osv. uten at mønsteret drifter – noe som ikke er mulig med papirkalendere."
       ]
     ],
     "related": [
@@ -158,11 +173,15 @@
     "faq": [
       [
         "Hva er en turnusplanlegger?",
-        "En turnusplanlegger er et verktøy som regner ut alle fremtidige arbeids- og friperioder ut fra ett gjentakende mønster og én startdato, slik at du slipper å telle dager manuelt."
+        "En turnusplanlegger er et verktøy som omgjør et gjentakende arbeidsmønster til en fullstendig kalender med faktiske datoer. Du oppgir mønsteret og startdatoen, så regner den ut alle fremtidige arbejdsdager automatisk."
       ],
       [
         "Kan turnusplanleggeren brukes til offshore rotasjon?",
         "Ja. Den er laget med offshore rotasjon i tankene, med støtte for vanlige mønstre som 14/28, 2/4 og 3/3, i tillegg til egendefinerte turnuser."
+      ],
+      [
+        "Hvor starter jeg?",
+        "Velg om mønsteret skal telles i dager eller uker, angi hvor mange dager/uker du jobber og hvor mange du har fri, velg en kjent startdato, og trykk opprett. Mønsteret lagres i nettleseren din."
       ],
       [
         "Kan jeg eksportere turnusplanen?",
@@ -181,8 +200,8 @@
     "slug": "skiftplan",
     "lang": "nb",
     "keyword": "skiftplan",
-    "title": "Gratis Skiftplan",
-    "description": "Lag en gratis skiftplan med dag- og nattskift, skiftbytter og unntak. Se hele rotasjonen i én kalender og eksporter til PDF, Google Calendar eller iPhone.",
+    "title": "Gratis Skiftplan med Dag- og Nattskift",
+    "description": "Lag en gratis skiftplan som viser dag- og nattskift i samme rotasjon. Se skiftbytter markert tydelig, planlegg søvn og reise rundt skiftendringer, og eksporter til PDF eller mobilkalender.",
     "h1": "Gratis skiftplan med dag- og nattskift",
     "lede": "En skiftplan viser ikke bare når du jobber, men også hvilket skift du går. Her setter du opp dag- og nattskift i samme rotasjon, ser skiftbyttene markert i kalenderen og får full oversikt over arbeidsåret.",
     "sections": [
@@ -259,8 +278,8 @@
     "slug": "skiftkalender",
     "lang": "nb",
     "keyword": "skiftkalender",
-    "title": "Skiftkalender for offshore og turnusarbeid",
-    "description": "Gratis skiftkalender for offshore og turnusarbeid. Se arbeidsdager, reisedager og fridager automatisk, og eksporter kalenderen til PDF, iPhone eller Google.",
+    "title": "Gratis Skiftkalender for Offshore og Turnusarbeid",
+    "description": "Gratis skiftkalender som viser alle arbeidsdager, reisedager og fridager i en gjentakende rotasjon. Se hele året på ett blikk, planlegg ferie og eksporter til PDF, iPhone eller Google Calendar.",
     "h1": "Skiftkalender for offshore og turnusarbeid",
     "lede": "En skiftkalender gir deg full oversikt over arbeidsdager og fridager i en gjentakende rotasjon, slik at du alltid vet hvilke dager som er jobb og hvilke som er fri – uten å telle manuelt.",
     "sections": [
@@ -346,8 +365,8 @@
     "slug": "rotasjonsplan",
     "lang": "nb",
     "keyword": "rotasjonsplan",
-    "title": "Rotasjonsplan for offshore arbeid",
-    "description": "Sett opp en rotasjonsplan for offshore arbeid. Se arbeidsperioder, reisedager og friperioder for hele året, og eksporter planen til PDF eller mobilkalenderen.",
+    "title": "Gratis Rotasjonsplan for Offshore Arbeid",
+    "description": "Sett opp en rotasjonsplan for offshore arbeid. Velg fra vanlige mønstre som 14/28, 2/4 eller 3/3, se arbeidsperioder og friperioder for hele året, og eksporter planen til PDF eller mobilkalenderen.",
     "h1": "Rotasjonsplan for offshore arbeid",
     "lede": "En rotasjonsplan beskriver det faste mønsteret av arbeid og fri som offshore rotasjon bygger på. Sett opp planen én gang, og se hele arbeidsåret – arbeidsperioder, reisedager og friperioder – i én samlet oversikt.",
     "sections": [
@@ -619,8 +638,8 @@
     "slug": "2-4-rotasjon",
     "lang": "nb",
     "keyword": "2-4 rotasjon",
-    "title": "2-4 Rotasjon",
-    "description": "Alt om 2-4 rotasjon offshore: to uker på, fire uker fri. Se hvor mange arbeidsdager det blir per år, og sett opp 2-4 turnusen din i en gratis kalender.",
+    "title": "2-4 Rotasjon: To Uker På, Fire Uker Fri",
+    "description": "Alt om 2-4 rotasjon (14/28) offshore: to uker på jobb, fire uker fri. Se hvor mange arbeidsdager det blir per år, planlegg lange friperioder og sett opp rotasjonen i en gratis kalender.",
     "h1": "2-4 rotasjon: to uker på og fire uker fri",
     "lede": "2-4 rotasjon betyr to uker på jobb etterfulgt av fire uker fri. Det er en vanlig offshore turnus på norsk sokkel, og den gir en svært forutsigbar arbeidshverdag når du først kjenner mønsteret.",
     "sections": [
