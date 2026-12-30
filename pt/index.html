@@ -40,20 +40,21 @@
   <link rel="stylesheet" href="../print.css">
   <link rel="stylesheet" href="../pdf.css">
   <style id="print-page-size">@page { size: A4 landscape; margin: 8mm; }</style>
+  <link rel="preload" as="script" href="../engine.js">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Borelytics Rotation Calendar","description":"Planeie o seu calendário de turnos offshore: rotações 14/28, 14/21, 2/4 ou personalizadas. Descarregue PDF ou ICS.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://arkliovas-blip.github.io/rotation-calendar/pt/","inLanguage":"pt","image":"https://arkliovas-blip.github.io/rotation-calendar/icons/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como criar um calendário offshore 14/28?","acceptedAnswer":{"@type":"Answer","text":"Escolha dias, selecione 14-28 e indique o primeiro dia de trabalho. Para 2/4, escolha semanas."}},{"@type":"Question","name":"Posso descarregar e imprimir o calendário?","acceptedAnswer":{"@type":"Answer","text":"Sim. Descarregue o PDF ou use o botão de impressão separado."}},{"@type":"Question","name":"Posso usar o calendário no iPhone?","acceptedAnswer":{"@type":"Answer","text":"Sim. Descarregue o ficheiro ICS e importe-o no Apple Calendar; também é compatível com Outlook."}},{"@type":"Question","name":"Posso adicionar a rotação ao Google Calendar?","acceptedAnswer":{"@type":"Answer","text":"Importe o ficheiro ICS no Google Calendar na web. A exportação direta exige que o responsável configure o início de sessão Google e não está configurada aqui."}},{"@type":"Question","name":"Funciona sem ligação à internet?","acceptedAnswer":{"@type":"Answer","text":"Depois da primeira visita online, o calendário e a aplicação instalada funcionam sem internet. A exportação para Google precisa de ligação."}},{"@type":"Question","name":"O que posso personalizar?","acceptedAnswer":{"@type":"Answer","text":"Escolha a data de início, turnos diurnos ou noturnos e períodos de trabalho e descanso. A exportação ICS abrange até cinco anos."}}]}
   </script>
-  <script defer src="../engine.js"></script>
+  <script defer fetchpriority="high" src="../engine.js"></script>
   <script defer src="../local-time.js?v=11"></script>
   <script defer src="../i18n.js?v=16"></script>
   <script defer src="../calendar-export.js"></script>
   <script defer src="../google-config.js"></script>
   <script defer src="../vendor/html2canvas.min.js"></script>
   <script defer src="../vendor/jspdf.umd.min.js"></script>
-  <script defer src="../app.js?v=16"></script>
+  <script defer fetchpriority="high" src="../app.js?v=16"></script>
   <script defer src="../pwa.js"></script>
 </head>
 <body>

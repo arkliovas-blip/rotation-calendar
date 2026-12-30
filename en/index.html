@@ -40,20 +40,21 @@
   <link rel="stylesheet" href="../print.css">
   <link rel="stylesheet" href="../pdf.css">
   <style id="print-page-size">@page { size: A4 landscape; margin: 8mm; }</style>
+  <link rel="preload" as="script" href="../engine.js">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Borelytics Rotation Calendar","description":"Free Offshore Rotation Calendar. Create turnusplan, skiftplan and offshore rotation schedules. Export to PDF, Google Calendar and iPhone Calendar.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://arkliovas-blip.github.io/rotation-calendar/en/","inLanguage":"en","image":"https://arkliovas-blip.github.io/rotation-calendar/icons/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an offshore rotation calendar?","acceptedAnswer":{"@type":"Answer","text":"An offshore rotation calendar is a calendar built around a repeating work rotation, such as 14/28 or 2/4. Enter the pattern and a start date once, and it shows every work period, travel day and home period automatically, for as many years as needed."}},{"@type":"Question","name":"How does a turnusplan work?","acceptedAnswer":{"@type":"Answer","text":"Turnusplan is the Norwegian word for a shift or rotation plan. It works the same way as this offshore rotation calendar: choose a repeating pattern and a start date, and the plan generates every future work and rest period from that single anchor date."}},{"@type":"Question","name":"Can I export to Google Calendar?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the ICS file and import it into Google Calendar on the web. A direct one-click export becomes available once the site owner configures Google sign-in; by default this site uses the ICS import method."}},{"@type":"Question","name":"Can I export to iPhone Calendar?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the ICS file and open it on an iPhone, or import it into Apple Calendar; the same file also works with Outlook."}},{"@type":"Question","name":"Can I save my rotation as PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Download PDF button to save a one-page calendar, or use the separate Print button to print it directly."}},{"@type":"Question","name":"Can I use the calendar offline?","acceptedAnswer":{"@type":"Answer","text":"After an initial online visit, the calendar and installed app work offline. Google export needs an internet connection."}},{"@type":"Question","name":"What can I customise?","acceptedAnswer":{"@type":"Answer","text":"Choose the start date, day or night shifts and custom work and rest periods. ICS export covers up to five years."}}]}
   </script>
-  <script defer src="../engine.js"></script>
+  <script defer fetchpriority="high" src="../engine.js"></script>
   <script defer src="../local-time.js?v=11"></script>
   <script defer src="../i18n.js?v=16"></script>
   <script defer src="../calendar-export.js"></script>
   <script defer src="../google-config.js"></script>
   <script defer src="../vendor/html2canvas.min.js"></script>
   <script defer src="../vendor/jspdf.umd.min.js"></script>
-  <script defer src="../app.js?v=16"></script>
+  <script defer fetchpriority="high" src="../app.js?v=16"></script>
   <script defer src="../pwa.js"></script>
 </head>
 <body>
