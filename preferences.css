@@ -96,10 +96,33 @@
   border-radius: 0;
   color: #f3f8fc;
   background-color: #011f32;
-  background-image: linear-gradient(90deg, rgba(2, 20, 32, .9) 0%, rgba(2, 20, 32, .7) 35%, rgba(2, 20, 32, .25) 65%, rgba(2, 20, 32, .1) 100%), url("offshore-scene.png");
-  background-position: center;
-  background-size: 100% 100%, contain;
-  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.intro-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+.intro::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(90deg, rgba(2, 20, 32, .9) 0%, rgba(2, 20, 32, .7) 35%, rgba(2, 20, 32, .25) 65%, rgba(2, 20, 32, .1) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.intro-content,
+.intro-date {
+  position: relative;
+  z-index: 2;
 }
 .intro h1 { color: #f3f8fc; }
 .intro p { color: #b7cfdd; }
@@ -205,9 +228,6 @@
   .intro {
     height: clamp(320px, 112vw, 420px);
     padding: 24px 20px;
-    background-image: linear-gradient(180deg, rgba(2, 20, 32, .92) 0%, rgba(2, 20, 32, .78) 42%, rgba(2, 20, 32, .08) 80%, rgba(2, 20, 32, .06) 100%), url("offshore-scene.png");
-    background-position: center, center bottom;
-    background-size: 100% 100%, contain;
   }
   .intro-date { display: block; left: 20px; bottom: 16px; }
   .clock-panel {

@@ -280,7 +280,7 @@ function render(template, language) {
   ].filter(Boolean).join('\n');
   html = replaceRequired(html, /      <section class="card settings-card seo-section"[\s\S]*?<\/section>/, section);
   if (prefix) {
-    html = html.replace(/(href|src)="(manifest\.webmanifest|icons\/[^"]+|borelytics-mark\.svg|(?:styles|theme|preferences|palettes|print|pdf)\.css|(?:engine|i18n|calendar-export|local-time|google-config|app|pwa)\.js|vendor\/[^"]+|LICENSE)(\?[^"]*)?"/g, `$1="${prefix}$2$3"`);
+    html = html.replace(/(href|src)="(manifest\.webmanifest|icons\/[^"]+|borelytics-mark\.svg|offshore-[a-z-]+\.(?:png|jpg)|(?:styles|theme|preferences|palettes|print|pdf)\.css|(?:engine|i18n|calendar-export|local-time|google-config|app|pwa)\.js|vendor\/[^"]+|LICENSE)(\?[^"]*)?"/g, `$1="${prefix}$2$3"`);
   }
   return html;
 }
